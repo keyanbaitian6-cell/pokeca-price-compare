@@ -3,11 +3,13 @@ name: ポケカ価格表を手動更新
 on:
   workflow_dispatch:
   schedule:
-    # 毎日 13:42 JST (04:42 UTC) に自動実行（毎時00分の混雑回避のためずらす）
-    - cron: "42 4 * * *"
+    # 予備の起動。通常は Vercel Cron（vercel/vercel.json、13時台 JST）が workflow_dispatch で起動する。
+    # GitHub の schedule は開始が数時間〜丸1日近く遅れるため、当日分が更新済みなら check-needed が止める。
+    - cron: "12 5 * * *"
 
 permissions:
   contents: write
+  actions: read
 
 # A second button press waits instead of cancelling an update in progress.
 concurrency:
@@ -15,7 +17,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-needed:
+    # 手動・Vercel Cron からの起動では飛ばし、予備の schedule のときだけ当日分の有無を確かめる。
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      needed: ${{ steps.check.outputs.needed }}
+    steps:
+      - name: 当日分が更新済みか確認
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          # 1日の区切りは 04:00 UTC（13:00 JST）。遅れて翌朝に動いても前日分として数える。
+          since="$(date -u -d '4 hours ago' +%Y-%m-%dT04:00:00Z)"
+          count="$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/manual-update.yml/runs" \
+            -f status=success -f created=">=$since" -f per_page=1 --jq .total_count)"
+          echo "$since 以降に成功した更新: $count 件"
+          if [ "$count" -gt 0 ]; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+
   update-price-sheet:
+    needs: check-needed
+    # 確認そのものが失敗したときは、更新が抜けないように実行する。
+    if: ${{ !cancelled() && needs.check-needed.outputs.needed != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

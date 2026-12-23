@@ -92,7 +92,7 @@ python3 -m card_price_compare \
 
 ## 自動更新・手動更新
 
-GitHub Actions（`.github/workflows/manual-update.yml`）が日次スケジュールおよびVercel手動更新ページ（[MANUAL_UPDATE_SETUP.md](MANUAL_UPDATE_SETUP.md)）から実行され、Googleスプレッドシートと `site/market/data/market_index.json` を同時更新します。更新成功後、`.github/workflows/deploy-pages.yml` が自動連鎖してGitHub Pages（`トレカ損益ラボ`＋`/market/`）を再公開します。
+GitHub Actions（`.github/workflows/manual-update.yml`）がVercel Cron（毎日13時台）およびVercel手動更新ページ（[MANUAL_UPDATE_SETUP.md](MANUAL_UPDATE_SETUP.md)）から実行され、Googleスプレッドシートと `site/market/data/market_index.json` を同時更新します。GitHub Actions自身の定期実行は開始が大きく遅れるため、当日分が未更新のときだけ動く予備です。更新成功後、`.github/workflows/deploy-pages.yml` が自動連鎖してGitHub Pages（`トレカ損益ラボ`＋`/market/`）を再公開します。
 
 ## 保守ポイント
 

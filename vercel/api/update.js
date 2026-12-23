@@ -149,6 +149,9 @@ async function handler(request, response) {
 }
 
 module.exports = handler;
+module.exports.dispatchWorkflow = dispatchWorkflow;
+module.exports.getCooldownMinutes = getCooldownMinutes;
+module.exports.sendJson = sendJson;
 module.exports._test = {
   dispatchWorkflow,
   getCooldownMinutes,
