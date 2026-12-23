@@ -7,6 +7,7 @@ import {
   hasActiveAffiliateLinks,
   getActiveOffers,
 } from './monetization.js';
+import { MAX_YEN } from './calculators.js';
 
 export function formatYen(value, { signed = false } = {}) {
   const n = Math.round(Number(value) || 0);
@@ -25,6 +26,11 @@ export function formatPercent(value, { signed = false, digits = 1 } = {}) {
   return `${fixed}%`;
 }
 
+/** 0.07 → "7"、0.095 → "9.5"（7.000000000000001 のような誤差を出さない） */
+export function formatRate(rate) {
+  return String(Number((Number(rate) * 100).toFixed(2)));
+}
+
 export function escapeHtml(text) {
   return String(text ?? '')
     .replace(/&/g, '&amp;')
@@ -35,7 +41,7 @@ export function escapeHtml(text) {
 }
 
 /**
- * 共通ヘッダー・常設4ツールタブバー・PR表記・フッター・AdSense制御を初期化
+ * 共通ヘッダー・ツールタブ・PR表記・フッター・問い合わせ先・AdSense制御を初期化
  */
 export function initCommonChrome(activePageId) {
   const prBar = document.getElementById('prDisclosureBar');
@@ -71,7 +77,78 @@ export function initCommonChrome(activePageId) {
     }
   });
 
+  document.querySelectorAll('[data-x-row]').forEach((el) => {
+    el.hidden = !SITE_CONFIG.xHandle;
+  });
+
+  document.querySelectorAll('[data-contact-link]').forEach((el) => {
+    if (SITE_CONFIG.contactUrl) el.href = SITE_CONFIG.contactUrl;
+  });
+
+  initNumberInputs();
+  initAccordions();
   initAdSenseSlots();
+}
+
+/** 詳細設定は、入力欄の下に余白があるPCでだけ最初から開く */
+function initAccordions() {
+  if (!window.matchMedia('(min-width: 901px)').matches) return;
+  document.querySelectorAll('.settings-accordion[data-open-on-desktop]').forEach((el) => {
+    el.open = true;
+  });
+}
+
+function numberInputError(input) {
+  if (input.validity.badInput) return '数字で入力してください';
+  if (input.value === '') return '';
+  const value = Number(input.value);
+  const min = input.min === '' ? 0 : Number(input.min);
+  const max = input.max === '' ? MAX_YEN : Number(input.max);
+  if (value < min) return min > 0 ? `${min}以上で入力してください` : 'マイナスは入力できません';
+  if (value > max) return `上限は${max.toLocaleString('ja-JP')}です`;
+  return '';
+}
+
+/**
+ * 数値入力の共通ふるまい
+ * - 大きい入力欄は、タップしたら全選択（消してから打ち直す手間をなくす）
+ * - ホイール操作で値が勝手に変わるのを防ぐ
+ * - マイナスや上限超えは、理由を入力欄のすぐ下に表示する
+ */
+function initNumberInputs() {
+  document.addEventListener('focusin', (e) => {
+    if (e.target.matches?.('input[type="number"]')) e.target.select();
+  });
+  document.addEventListener(
+    'wheel',
+    (e) => {
+      if (e.target === document.activeElement && e.target.matches?.('input[type="number"]')) e.target.blur();
+    },
+    { passive: true }
+  );
+  document.addEventListener('input', (e) => {
+    const input = e.target;
+    if (!input.matches?.('input[type="number"]')) return;
+    const box = input.closest('.input-box');
+    if (!box) return;
+    const message = numberInputError(input);
+    let note = box.nextElementSibling?.classList.contains('field-error') ? box.nextElementSibling : null;
+    if (!message) {
+      note?.remove();
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+      return;
+    }
+    if (!note) {
+      note = document.createElement('p');
+      note.className = 'field-error';
+      note.id = `${input.id || `num-${Math.random().toString(36).slice(2, 8)}`}-error`;
+      box.after(note);
+    }
+    note.textContent = message;
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', note.id);
+  });
 }
 
 /**
@@ -82,22 +159,29 @@ export function bindStickyMobileBar({ targetEl, barEl, scrollToSelector }) {
 
   const observer = new IntersectionObserver(
     (entries) => {
-      const entry = entries[0];
+      const entry = entries[entries.length - 1];
       barEl.classList.toggle('is-visible', !entry.isIntersecting);
+      if (jumpBtn) jumpBtn.textContent = entry.boundingClientRect.top > 0 ? '結果へ ↓' : '結果へ ↑';
     },
     { threshold: 0.15 }
   );
+  const jumpBtn = barEl.querySelector('[data-sticky-jump]');
   observer.observe(targetEl);
 
-  const jumpBtn = barEl.querySelector('[data-sticky-jump]');
   if (jumpBtn) {
     jumpBtn.addEventListener('click', () => {
       const dest = scrollToSelector ? document.querySelector(scrollToSelector) : targetEl;
       if (dest) {
-        dest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToEl(dest);
       }
     });
   }
+}
+
+/** 動きを減らす設定の人には、アニメーションなしで移動する */
+export function scrollToEl(el, block = 'start') {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block });
 }
 
 function initAdSenseSlots() {
@@ -145,11 +229,20 @@ function initAdSenseSlots() {
 
 /**
  * 計算結果に応じた文脈連動おすすめ枠
+ * - 提携リンクが設定済み：結果に合わせたひと言（lead）＋PR表記つきの案件カード
+ * - 未設定：実用ヒント（fallbackTip）＋サイト内の次の行動（links）
  */
-export function renderContextualRecommendation(container, { category, title, fallbackTip }) {
+export function renderContextualRecommendation(container, { category, title, lead = '', fallbackTip, links = [] }) {
   if (!container) return;
   const offers = getActiveOffers(category);
+  const linksHtml = links.length
+    ? `<div class="rec-links">${links
+        .map((l) => `<a class="btn btn-secondary btn-sm" href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a>`)
+        .join('')}</div>`
+    : '';
+  const leadHtml = lead ? `<p class="rec-tip rec-lead">${escapeHtml(lead)}</p>` : '';
 
+  let html;
   if (offers.length > 0) {
     const itemsHtml = offers
       .map(
@@ -160,69 +253,98 @@ export function renderContextualRecommendation(container, { category, title, fal
           <p>${escapeHtml(offer.description)}</p>
         </div>
         <a class="btn btn-primary btn-sm" href="${escapeHtml(offer.url)}" target="_blank" rel="sponsored noopener noreferrer">
-          ${escapeHtml(offer.ctaText)} ↗
+          ${escapeHtml(offer.ctaText)}<span aria-hidden="true"> ↗</span>
         </a>
       </div>`
       )
       .join('');
 
-    container.innerHTML = `
+    html = `
       <div class="rec-head">
         <h3 class="rec-title">${escapeHtml(title)}</h3>
-        <span class="pr-tag">PR</span>
+        <span class="pr-tag">PR・広告</span>
       </div>
+      ${leadHtml}
       <div class="rec-list">${itemsHtml}</div>
+      ${linksHtml}
     `;
   } else {
-    container.innerHTML = `
+    html = `
       <div class="rec-head">
         <h3 class="rec-title">${escapeHtml(title)}</h3>
-        <span class="badge badge-muted">損益改善ヒント</span>
       </div>
+      ${leadHtml}
       <p class="rec-tip">${escapeHtml(fallbackTip)}</p>
+      ${linksHtml}
     `;
+  }
+  // 入力のたびに作り直すと、押そうとしたボタンが消えるため、内容が変わったときだけ描き直す
+  if (container._recHtml !== html) {
+    container._recHtml = html;
+    container.innerHTML = html;
   }
 }
 
-export function buildXShareUrl(text, pagePath = '') {
-  const url = pagePath
-    ? `${SITE_CONFIG.siteUrl.replace(/\/$/, '')}/${pagePath.replace(/^\//, '')}`
-    : window.location.href;
-  const fullText = SITE_CONFIG.xHandle
-    ? `${text}\n${SITE_CONFIG.xHandle} #ポケカ #トレカ損益ラボ`
-    : `${text}\n#ポケカ #トレカ損益ラボ`;
-  const params = new URLSearchParams({ text: fullText, url });
-  return `https://twitter.com/intent/tweet?${params.toString()}`;
+/** 計算条件つきの公開URL。開いた人にも同じ計算結果が表示される */
+export function buildPageUrl(pagePath = '', params = {}) {
+  const query = new URLSearchParams(
+    Object.entries(params).filter(([, v]) => v !== '' && v !== null && v !== undefined)
+  ).toString();
+  return `${SITE_CONFIG.siteUrl.replace(/\/$/, '')}/${pagePath.replace(/^\//, '')}${query ? `?${query}` : ''}`;
+}
+
+/** Xの文字数の数え方（全角2・半角1）で、上限に収まるよう末尾を省略する */
+export function trimForX(text, limit) {
+  let width = 0;
+  let out = '';
+  for (const ch of text) {
+    width += ch.codePointAt(0) <= 0x10ff ? 1 : 2;
+    if (width > limit) return `${out.slice(0, -1)}…`;
+    out += ch;
+  }
+  return out;
+}
+
+export function buildXShareUrl(text, url) {
+  const suffix = `${SITE_CONFIG.xHandle ? `\n@${SITE_CONFIG.xHandle.replace(/^@/, '')}` : ''}\n#ポケカ #トレカ損益ラボ`;
+  // 上限280から、URL（23）・改行・タグの分を除いた幅に本文を収める
+  const body = trimForX(text, 280 - 24 - suffix.length * 2);
+  const params = new URLSearchParams({ text: `${body}${suffix}`, url });
+  return `https://x.com/intent/post?${params.toString()}`;
+}
+
+function copyWithTextarea(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = document.execCommand('copy');
+  ta.remove();
+  return ok;
 }
 
 export async function copyTextWithToast(text, toastEl) {
+  let ok = false;
   try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-    }
-    if (toastEl) {
-      toastEl.textContent = 'コピーしました';
-      clearTimeout(toastEl._timer);
-      toastEl._timer = setTimeout(() => {
-        toastEl.textContent = '';
-      }, 2400);
-    }
-    return true;
+    await navigator.clipboard.writeText(text);
+    ok = true;
   } catch {
-    if (toastEl) {
-      toastEl.textContent = 'コピーに失敗しました';
-    }
-    return false;
+    // アプリ内ブラウザ等でクリップボードAPIが拒否された場合の予備
+    ok = copyWithTextarea(text);
   }
+  showToast(toastEl, ok ? 'コピーしました' : 'コピーできませんでした');
+  return ok;
+}
+
+export function showToast(toastEl, message, duration = 4000) {
+  if (!toastEl) return;
+  toastEl.textContent = message;
+  clearTimeout(toastEl._timer);
+  toastEl._timer = setTimeout(() => {
+    toastEl.textContent = '';
+  }, duration);
 }
 
 export function saveJsonState(key, value) {

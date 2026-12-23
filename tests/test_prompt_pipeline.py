@@ -348,7 +348,7 @@ def test_cli_from_local_data_regenerates_prompts_with_zero_network_calls(
     monkeypatch.setattr(cli, "fetch_rudeya_records", _fail_if_called)
     monkeypatch.setattr(cli, "fetch_runto_records", _fail_if_called)
     monkeypatch.setattr(cli, "fetch_somurie_records", _fail_if_called)
-    monkeypatch.setattr(cli, "fetch_collect_records", _fail_if_called)
+    monkeypatch.setattr(cli, "fetch_collect_image_records", _fail_if_called)
 
     pd.DataFrame(
         [

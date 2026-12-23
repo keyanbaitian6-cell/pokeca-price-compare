@@ -72,6 +72,12 @@ jobs:
       - name: Chromiumを導入
         run: python -m playwright install --with-deps chromium
 
+      - name: 文字認識ソフトを導入（コレクトの価格画像用）
+        # 導入に失敗しても、残りの店舗の更新は続ける。
+        continue-on-error: true
+        timeout-minutes: 5
+        run: sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-jpn
+
       - name: 価格表を取得してGoogleシートと公開相場JSONを更新
         env:
           GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}

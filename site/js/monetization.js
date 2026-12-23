@@ -19,7 +19,7 @@ export const SITE_CONFIG = {
   operatorName: 'トレカ損益ラボ運営',
   xHandle: '', // 例: '@your_x_handle'（設定するとフッターとシェア文に反映）
   contactUrl: '', // 例: 'https://forms.gle/xxxxx'（GoogleフォームやXプロフィールURL）
-  lastUpdated: '2026-11-26',
+  lastUpdated: '2026-12-23',
 };
 
 export const ADSENSE_CONFIG = {
@@ -43,8 +43,8 @@ export const AFFILIATE_OFFERS = {
   buyback: [
     {
       title: 'トレカ専門の宅配買取でまとめて現金化',
-      badge: '送料・査定無料',
-      description: 'フリマの出品・値下げ交渉・発送トラブルをゼロに。BOXや高額シングルを自宅から箱に詰めて送るだけで査定できます。',
+      badge: '宅配で完結',
+      description: '出品や値下げ交渉をせずに売れます。BOXや高額シングルを箱に詰めて送ると、査定を受けられます。送料・返送料の条件は、申し込む前に確かめてください。',
       ctaText: '宅配買取の査定をチェック',
       url: '', // ← A8.net / もしも等のトレカ宅配買取（トレトク・カイトリワールド等）のリンクを貼る
       provider: 'A8.net / もしもアフィリエイト等',
@@ -63,7 +63,7 @@ export const AFFILIATE_OFFERS = {
     {
       title: 'フリマ発送トラブル防止・梱包スターターセット',
       badge: '評価アップ',
-      description: '折れ・濡れ対策の硬質ローダー、OPP袋、プチプチ封筒をまとめ買いすると1発送あたり梱包費を30〜50円に圧縮できます。',
+      description: '折れ・濡れ対策の硬質ローダー、OPP袋、プチプチ封筒。まとめて買うと、1回あたりの梱包費を抑えられます。',
       ctaText: '定番の梱包資材を見る',
       url: '', // ← Amazonアソシエイト / Yahoo!ショッピング等のアフィリエイトリンク
       provider: 'Amazonアソシエイト等',
@@ -71,7 +71,7 @@ export const AFFILIATE_OFFERS = {
     {
       title: '未開封BOX専用 UVカット保護ローダー',
       badge: 'シュリンク保護',
-      description: '角潰れやシュリンク破れは買取価格を数千円下げます。長期保管・発送前の保護に定番の専用ケース。',
+      description: '角のつぶれやシュリンクの破れは、査定が下がる原因になります。長く保管するときや、発送前の保護に使う専用ケースです。',
       ctaText: 'BOX保護ローダーを探す',
       url: '', // ← Amazonアソシエイト等のリンク
       provider: 'Amazonアソシエイト等',
@@ -82,7 +82,7 @@ export const AFFILIATE_OFFERS = {
     {
       title: 'PSA提出の必須アイテム（カードセーバー1＋スリーブ）',
       badge: '提出規格対応',
-      description: 'PSA公式が推奨するセミリジッドホルダー（カードセーバー1）。まとめ買いで1枚あたりの提出コストを抑えられます。',
+      description: 'PSAへの提出で使う、セミリジッドホルダー（カードセーバー1）と透明スリーブ。まとめて買うと、1枚あたりの費用を抑えられます。',
       ctaText: 'PSA提出用サプライを見る',
       url: '', // ← Amazonアソシエイト等のリンク
       provider: 'Amazonアソシエイト等',
@@ -109,7 +109,7 @@ export const AFFILIATE_OFFERS = {
     {
       title: '引き当てた高額カードをすぐ現金化したい場合',
       badge: '出口戦略',
-      description: '相場が下がる前に宅配買取やフリマで利益確定すると、収支が安定します。',
+      description: '当たったカードは、買取とフリマの手取りを比べてから売ると、売り急ぎの損を避けられます。',
       ctaText: '宅配買取の相場を見る',
       url: '', // ← トレカ買取ASPリンク
       provider: 'ASP案件枠',

@@ -4,9 +4,15 @@
  * no-shrink gap, 30-day SVG sparklines, and portfolio calculator mode.
  */
 
+import { initCommonChrome, buildPageUrl, buildXShareUrl, renderContextualRecommendation, scrollToEl } from '../js/common.js';
+import { MARKET_HOLDINGS_KEY as HOLDINGS_STORAGE_KEY, findMarketItem, normalizeBoxName } from '../js/market-data.js';
+
 const DATA_URL = './data/market_index.json';
+// 計算ツールは別サイト（tcg-profit-lab）にある
 const TOOL_SITE_URL = 'https://keyanbaitian6-cell.github.io/tcg-profit-lab/';
-const HOLDINGS_STORAGE_KEY = 'pokeca_market_holdings_v1';
+// スマホでは最初に出す件数を絞り、「もっと見る」で続きを出す
+const CARD_PAGE_SIZE = 20;
+const cardLayout = window.matchMedia('(max-width: 900px)');
 const SERIES_ORDER = ['MEGA', 'SV', 'スペシャルBOX', 'S&S', 'SM', 'XY・BW', '旧裏・その他'];
 
 const state = {
@@ -21,6 +27,8 @@ const state = {
   portfolioMode: false,
   holdings: loadHoldings(),
   modalItemId: null,
+  modalReturnFocus: null,
+  cardLimit: CARD_PAGE_SIZE,
 };
 
 const els = {};
@@ -114,18 +122,25 @@ function setHoldingQty(itemId, nextQty) {
     state.holdings[itemId] = clamped;
   }
   saveHoldings();
-  renderList();
   renderPortfolioDock();
+  if (state.heldOnly) {
+    renderList();
+    return;
+  }
+  // 一覧を作り直すと押していたボタンのフォーカスが外れるため、該当の行だけを直す
+  document.querySelectorAll('[data-stepper-id]').forEach((stepper) => {
+    if (stepper.dataset.stepperId !== itemId) return;
+    stepper.querySelector('[data-qty-input]').value = String(clamped);
+    stepper.closest('tr, .box-card')?.classList.toggle('is-held', clamped > 0);
+  });
 }
 
 function sellCompareUrl(item) {
   const params = new URLSearchParams();
   params.set('type', 'box');
   params.set('name', item.name);
+  // フリマ価格は空のまま渡し、計算機側で「いくらで売れれば得か」を出す
   params.set('buyback', String(item.high_yen));
-  if (item.mercari_break_even_yen) {
-    params.set('flea', String(item.mercari_break_even_yen));
-  }
   if (item.msrp_yen) {
     params.set('cost', String(item.msrp_yen));
   }
@@ -153,7 +168,7 @@ function renderSparklineSvg(points, { width = 92, height = 28 } = {}) {
 
   const first = prices[0];
   const last = prices[prices.length - 1];
-  const stroke = last > first ? '#0c6b53' : last < first ? '#b83227' : '#6c7480';
+  const stroke = last > first ? '#0c6b53' : last < first ? '#b83227' : '#59616c';
   const poly = coords.map(([x, y]) => `${x},${y}`).join(' ');
   const [lastX, lastY] = coords[coords.length - 1];
   const titleText = `${points[0].date} ${fmtYen(first)} → ${points[points.length - 1].date} ${fmtYen(last)}`;
@@ -208,7 +223,7 @@ function renderDetailChartSvg(points) {
       const y = (padTop + innerH * (1 - (val - yMin) / ySpan)).toFixed(1);
       return `
         <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#e2ddd2" stroke-dasharray="3 3"></line>
-        <text x="${padLeft - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="11" fill="#6c7480">${escapeHtml(fmtYen(val))}</text>
+        <text x="${padLeft - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="11" fill="#59616c">${escapeHtml(fmtYen(val))}</text>
       `;
     })
     .join('');
@@ -220,7 +235,7 @@ function renderDetailChartSvg(points) {
   ]
     .map(
       (c) =>
-        `<text x="${c.x}" y="${height - 6}" text-anchor="middle" font-size="11" fill="#6c7480">${escapeHtml(c.date.slice(5))}</text>`
+        `<text x="${c.x}" y="${height - 6}" text-anchor="middle" font-size="11" fill="#59616c">${escapeHtml(c.date.slice(5))}</text>`
     )
     .join('');
 
@@ -251,7 +266,7 @@ function renderSummary() {
   const updatedLabel = payload.fetched_at
     ? payload.fetched_at.replace('T', ' ').slice(0, 16)
     : payload.as_of_date || '—';
-  els.updatedAtBadge.textContent = `更新: ${updatedLabel} JST`;
+  els.updatedAtBadge.textContent = `更新 ${updatedLabel}`;
 
   const mood = s.mood_label || '横ばい';
   els.kpiMoodBadge.textContent = mood;
@@ -269,7 +284,7 @@ function renderSummary() {
   els.kpiMultiBoxes.textContent = `2店以上比較: ${s.multi_store_boxes ?? 0}（3店以上: ${s.three_plus_store_boxes ?? 0}）`;
 
   els.kpiMedianSpread.textContent = fmtPct(s.median_spread_rate ?? 0, 1);
-  els.kpiHighSpread.textContent = `差率5%以上の注目BOX: ${s.high_spread_box_count ?? 0}件`;
+  els.kpiHighSpread.textContent = `差が大きいBOX: ${s.high_spread_box_count ?? 0}件（5%か3,000円以上）`;
 
   els.kpiNoShrinkCount.textContent = `${s.no_shrink_compared_boxes ?? 0} BOX`;
   els.kpiHistoryDays.textContent = `日次アーカイブ: ${s.history_days ?? 0}日分`;
@@ -283,7 +298,7 @@ function renderSummary() {
       ? gainers
           .map(
             (m) => `
-          <button type="button" class="mover-chip" data-mover-query="${escapeHtml(m.product_name)}">
+          <button type="button" class="mover-chip" data-mover-name="${escapeHtml(m.product_name)}">
             <span>${escapeHtml(m.product_name)}</span>
             <span class="mover-chip__delta is-up num">${escapeHtml(fmtSignedYen(m.diff_yen))}</span>
           </button>`
@@ -295,7 +310,7 @@ function renderSummary() {
       ? losers
           .map(
             (m) => `
-          <button type="button" class="mover-chip" data-mover-query="${escapeHtml(m.product_name)}">
+          <button type="button" class="mover-chip" data-mover-name="${escapeHtml(m.product_name)}">
             <span>${escapeHtml(m.product_name)}</span>
             <span class="mover-chip__delta is-down num">${escapeHtml(fmtSignedYen(m.diff_yen))}</span>
           </button>`
@@ -316,14 +331,14 @@ function renderSeriesPills() {
   const availableSeries = SERIES_ORDER.filter((s) => (counts[s] || 0) > 0);
 
   const pillsHtml = [
-    `<button type="button" class="series-pill ${state.series === 'ALL' ? 'is-active' : ''}" data-series="ALL">すべて <span class="series-pill__count num">${total}</span></button>`,
+    `<button type="button" class="series-pill ${state.series === 'ALL' ? 'is-active' : ''}" aria-pressed="${state.series === 'ALL'}" data-series="ALL">すべて <span class="series-pill__count num">${total}</span></button>`,
     ...availableSeries.map(
       (series) => `
-      <button type="button" class="series-pill ${state.series === series ? 'is-active' : ''}" data-series="${escapeHtml(series)}">
+      <button type="button" class="series-pill ${state.series === series ? 'is-active' : ''}" aria-pressed="${state.series === series}" data-series="${escapeHtml(series)}">
         ${escapeHtml(series)} <span class="series-pill__count num">${counts[series]}</span>
       </button>`
     ),
-    `<span class="result-meta num" id="resultCount"></span>`,
+    `<span class="result-meta num" id="resultCount" role="status"></span>`,
   ].join('');
 
   els.seriesPills.innerHTML = pillsHtml;
@@ -331,15 +346,16 @@ function renderSeriesPills() {
 }
 
 function getFilteredItems() {
-  const q = state.query.trim().toLowerCase();
+  // 「ひかる」「151 BOX」などの表記の違いを吸収して探す
+  const q = normalizeBoxName(state.query);
   const list = state.items.filter((item) => {
     if (state.multiOnly && item.store_count < 2) return false;
     if (state.noShrinkOnly && item.no_shrink_high_yen === null) return false;
     if (state.heldOnly && !(state.holdings[item.id] > 0)) return false;
     if (state.series !== 'ALL' && item.series !== state.series) return false;
     if (q) {
-      const hay = `${item.name} ${item.id} ${item.set_code || ''} ${item.series}`.toLowerCase();
-      if (!hay.includes(q)) return false;
+      const hay = [item.name, item.id, item.set_code || '', item.series].map(normalizeBoxName);
+      if (!hay.some((text) => text.includes(q))) return false;
     }
     return true;
   });
@@ -423,17 +439,28 @@ function renderActionCell(item) {
 function renderList() {
   const items = getFilteredItems();
   if (els.resultCount) {
-    els.resultCount.textContent = `${items.length} / ${state.items.length} BOX 表示中`;
+    els.resultCount.textContent = `${state.items.length}BOX中 ${items.length}件`;
   }
   els.actionColHeader.textContent = state.portfolioMode ? '保有箱数' : '売却比較';
 
   if (!items.length) {
-    const emptyMsg = '条件に一致するBOXがありません。検索語やフィルター条件を調整してください。';
+    const emptyMsg = `条件に合うBOXがありません。<br><button type="button" class="btn btn--sm" data-reset-filters>${
+      state.query ? '絞り込みを外して検索し直す' : '絞り込みを外す'
+    }</button>`;
+    els.showMoreBtn.hidden = true;
     els.marketTableBody.innerHTML = `<tr><td colspan="9" class="empty-state">${emptyMsg}</td></tr>`;
-    els.mobileCards.innerHTML = `<div class="table-card empty-state">${emptyMsg}</div>`;
+    els.mobileCards.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
     return;
   }
 
+  // 表とカードは、画面幅に合う方だけを作る
+  if (cardLayout.matches) {
+    els.marketTableBody.innerHTML = '';
+    renderCards(items);
+    return;
+  }
+  els.mobileCards.innerHTML = '';
+  els.showMoreBtn.hidden = true;
   els.marketTableBody.innerHTML = items
     .map((item) => {
       const heldQty = state.holdings[item.id] || 0;
@@ -472,8 +499,14 @@ function renderList() {
       `;
     })
     .join('');
+}
 
+function renderCards(items) {
+  const remaining = items.length - state.cardLimit;
+  els.showMoreBtn.hidden = remaining <= 0;
+  els.showMoreBtn.textContent = `続きを見る（残り${remaining}件）`;
   els.mobileCards.innerHTML = items
+    .slice(0, state.cardLimit)
     .map((item) => {
       const heldQty = state.holdings[item.id] || 0;
       const rangeText =
@@ -547,6 +580,8 @@ function renderPortfolioDock() {
 
   const shouldShow = state.portfolioMode || totalQty > 0;
   els.portfolioDock.hidden = !shouldShow;
+  els.dockActions.hidden = totalQty === 0;
+  els.dockHint.hidden = totalQty > 0;
   els.heldOnlyWrap.hidden = totalQty === 0;
   if (totalQty === 0 && state.heldOnly) {
     state.heldOnly = false;
@@ -600,6 +635,7 @@ function openDetailModal(itemId) {
   const item = state.items.find((i) => i.id === itemId);
   if (!item) return;
   state.modalItemId = itemId;
+  state.modalReturnFocus = document.activeElement;
 
   els.detailSeries.textContent = item.series;
   els.detailSeries.className = `series-badge ${seriesBadgeClass(item.series)}`;
@@ -652,58 +688,119 @@ function openDetailModal(itemId) {
   `;
 
   els.detailSellCompareLink.href = sellCompareUrl(item);
+  const weekText = item.week_diff_yen ? `（7日前比 ${fmtSignedYen(item.week_diff_yen)}）` : '';
+  els.detailShareBtn.href = buildXShareUrl(
+    `【ポケカ未開封BOXの買取相場】\n${item.name}\n参考高値 ${fmtYen(item.high_yen)}${weekText}${item.msrp_ratio ? `\n定価の${item.msrp_ratio.toFixed(1)}倍` : ''}\n${state.payload.as_of_date || ''}時点`,
+    buildPageUrl('market/', { box: item.name })
+  );
   els.detailModal.hidden = false;
   document.body.style.overflow = 'hidden';
+  els.detailCloseBtn.focus({ preventScroll: true });
 }
 
 function closeDetailModal() {
   state.modalItemId = null;
   els.detailModal.hidden = true;
   document.body.style.overflow = '';
+  state.modalReturnFocus?.focus?.({ preventScroll: true });
+  state.modalReturnFocus = null;
+}
+
+/** 詳細を開いているあいだ、Tabキーの移動を詳細の中に閉じ込める */
+function trapModalFocus(event) {
+  const focusable = [...els.detailModal.querySelectorAll('button, a[href]')];
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+function setPortfolioMode(on) {
+  state.portfolioMode = on;
+  els.togglePortfolioBtn.setAttribute('aria-pressed', String(on));
+  els.togglePortfolioBtn.classList.toggle('btn--active', on);
+  els.togglePortfolioBtn.textContent = on ? '箱数の入力を終える' : '持っている箱数を入れる';
+}
+
+/** 検索語や絞り込みを変えたときは、一覧を先頭から出し直す */
+function refreshList() {
+  state.cardLimit = CARD_PAGE_SIZE;
+  renderSeriesPills();
+  renderList();
+}
+
+function resetFilters() {
+  state.series = 'ALL';
+  state.multiOnly = false;
+  state.noShrinkOnly = false;
+  state.heldOnly = false;
+  els.multiOnlyCheck.checked = false;
+  els.noShrinkOnlyCheck.checked = false;
+  els.heldOnlyCheck.checked = false;
+  // 絞り込みを外しても見つからない検索語なら、検索語も消す
+  if (getFilteredItems().length === 0) setQuery('');
+  refreshList();
+}
+
+function setQuery(value) {
+  state.query = value;
+  els.searchInput.value = value;
+  els.searchClearBtn.hidden = !value;
+}
+
+function renderRecommendation() {
+  renderContextualRecommendation(els.marketRecBox, {
+    category: 'buyback',
+    title: '相場を見たあとの売り方',
+    fallbackTip:
+      '参考高値は、集計した店の中でいちばん高い買取価格です。同じBOXでも店によって差があるため、査定に出す前に複数の店の条件を確かめましょう。フリマの方が得になる価格は、各BOXの「詳細」で確認できます。',
+    links: [
+      { href: `${TOOL_SITE_URL}sell-compare.html`, label: 'フリマと買取の手取りを比べる' },
+      { href: `${TOOL_SITE_URL}portfolio.html`, label: '保有BOXの損益を管理' },
+    ],
+  });
 }
 
 function bindEvents() {
   els.searchInput.addEventListener('input', () => {
     state.query = els.searchInput.value;
     els.searchClearBtn.hidden = !state.query;
-    renderList();
+    refreshList();
   });
 
   els.searchClearBtn.addEventListener('click', () => {
-    state.query = '';
-    els.searchInput.value = '';
-    els.searchClearBtn.hidden = true;
-    renderList();
+    setQuery('');
+    refreshList();
     els.searchInput.focus();
   });
 
   els.sortSelect.addEventListener('change', () => {
     state.sort = els.sortSelect.value;
-    renderList();
+    refreshList();
   });
 
   els.multiOnlyCheck.addEventListener('change', () => {
     state.multiOnly = els.multiOnlyCheck.checked;
-    renderSeriesPills();
-    renderList();
+    refreshList();
   });
 
   els.noShrinkOnlyCheck.addEventListener('change', () => {
     state.noShrinkOnly = els.noShrinkOnlyCheck.checked;
-    renderSeriesPills();
-    renderList();
+    refreshList();
   });
 
   els.heldOnlyCheck.addEventListener('change', () => {
     state.heldOnly = els.heldOnlyCheck.checked;
-    renderList();
+    refreshList();
   });
 
   els.togglePortfolioBtn.addEventListener('click', () => {
-    state.portfolioMode = !state.portfolioMode;
-    els.togglePortfolioBtn.setAttribute('aria-pressed', String(state.portfolioMode));
-    els.togglePortfolioBtn.classList.toggle('btn--active', state.portfolioMode);
-    els.togglePortfolioBtn.textContent = state.portfolioMode ? '資産計算モード中 ✓' : '保有BOX資産計算';
+    setPortfolioMode(!state.portfolioMode);
     renderList();
     renderPortfolioDock();
   });
@@ -712,25 +809,30 @@ function bindEvents() {
     const btn = event.target.closest('[data-series]');
     if (!btn) return;
     state.series = btn.dataset.series;
-    renderSeriesPills();
-    renderList();
+    refreshList();
+    els.seriesPills.querySelector('.is-active')?.focus({ preventScroll: true });
   });
 
   els.moversSection.addEventListener('click', (event) => {
-    const chip = event.target.closest('[data-mover-query]');
-    if (!chip) return;
-    const q = chip.dataset.moverQuery;
-    state.query = q;
-    state.series = 'ALL';
-    state.multiOnly = false;
-    els.searchInput.value = q;
-    els.searchClearBtn.hidden = false;
-    els.multiOnlyCheck.checked = false;
-    renderSeriesPills();
-    renderList();
+    const chip = event.target.closest('[data-mover-name]');
+    const item = chip && findMarketItem(state.items, chip.dataset.moverName);
+    if (item) openDetailModal(item.id);
   });
 
+  els.showMoreBtn.addEventListener('click', () => {
+    const firstNew = state.cardLimit;
+    state.cardLimit += CARD_PAGE_SIZE * 2;
+    renderList();
+    els.mobileCards.children[firstNew]?.querySelector('button')?.focus({ preventScroll: true });
+  });
+
+  cardLayout.addEventListener('change', renderList);
+
   function handleListClick(event) {
+    if (event.target.closest('[data-reset-filters]')) {
+      resetFilters();
+      return;
+    }
     const detailBtn = event.target.closest('[data-detail-id]');
     if (detailBtn) {
       openDetailModal(detailBtn.dataset.detailId);
@@ -761,6 +863,7 @@ function bindEvents() {
 
   els.dockCsvBtn.addEventListener('click', exportHoldingsCsv);
   els.dockClearBtn.addEventListener('click', () => {
+    if (!window.confirm('入力した箱数をすべて0に戻しますか？')) return;
     state.holdings = {};
     state.heldOnly = false;
     els.heldOnlyCheck.checked = false;
@@ -775,9 +878,9 @@ function bindEvents() {
     if (event.target === els.detailModal) closeDetailModal();
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !els.detailModal.hidden) {
-      closeDetailModal();
-    }
+    if (els.detailModal.hidden) return;
+    if (event.key === 'Escape') closeDetailModal();
+    else if (event.key === 'Tab') trapModalFocus(event);
   });
 }
 
@@ -809,11 +912,15 @@ async function init() {
     'actionColHeader',
     'marketTableBody',
     'mobileCards',
+    'showMoreBtn',
+    'marketRecBox',
     'portfolioDock',
     'dockQty',
     'dockHighTotal',
     'dockMedianTotal',
     'dockMsrpProfit',
+    'dockActions',
+    'dockHint',
     'dockCsvBtn',
     'dockClearBtn',
     'detailModal',
@@ -825,13 +932,25 @@ async function init() {
     'detailChartContainer',
     'detailBreakEven',
     'detailSellCompareLink',
+    'detailShareBtn',
     'detailCloseBtn',
     'detailCloseBtn2',
   ]) {
     els[id] = $(id);
   }
 
+  initCommonChrome('market');
   bindEvents();
+  renderRecommendation();
+
+  // ?q=検索語 / ?box=商品名（詳細を開く） / ?mode=holdings（箱数入力）で、他のページから呼び出せる
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('q')) {
+    setQuery(params.get('q').slice(0, 60));
+    state.multiOnly = false;
+    els.multiOnlyCheck.checked = false;
+  }
+  setPortfolioMode(params.get('mode') === 'holdings');
 
   try {
     const res = await fetch(DATA_URL, { cache: 'no-cache' });
@@ -843,10 +962,13 @@ async function init() {
     renderSeriesPills();
     renderList();
     renderPortfolioDock();
+    const linkedItem = params.has('box') && findMarketItem(state.items, params.get('box'));
+    if (linkedItem) openDetailModal(linkedItem.id);
+    else if (params.has('q')) scrollToEl(els.searchInput, 'center');
   } catch (err) {
-    const msg = `相場データの読み込みに失敗しました (${err.message})。ページを再読み込みしてください。`;
+    const msg = `相場データを読み込めませんでした（${err.message}）。時間をおいて、ページを再読み込みしてください。`;
     els.marketTableBody.innerHTML = `<tr><td colspan="9" class="empty-state">${escapeHtml(msg)}</td></tr>`;
-    els.mobileCards.innerHTML = `<div class="table-card empty-state">${escapeHtml(msg)}</div>`;
+    els.mobileCards.innerHTML = `<div class="empty-state">${escapeHtml(msg)}</div>`;
   }
 }
 

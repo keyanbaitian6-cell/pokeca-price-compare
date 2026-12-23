@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .collectors.collect_sheet import fetch_collect_records
+from .collectors.collect_image import fetch_collect_image_records, hold_outliers
 from .collectors.homura import fetch_homura_records
 from .collectors.morimori import fetch_morimori_records
 from .collectors.rudeya import fetch_rudeya_records
@@ -46,7 +46,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=",".join(DEFAULT_SOURCES),
         help=(
             f"{','.join(ALL_SOURCE_ORDER)} のカンマ区切り"
-            f"（既定: {','.join(DEFAULT_SOURCES)}。collect は一時中断）"
+            f"（既定: {','.join(DEFAULT_SOURCES)}）"
         ),
     )
     parser.add_argument("--output-dir", default="data", help="CSV保存先")
@@ -54,6 +54,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--runto-max-pages", type=int, default=0, help="0は全ページ")
     parser.add_argument("--no-runto-variants", action="store_true", help="runtoの商品詳細を巡回しない")
     parser.add_argument("--somurie-headed", action="store_true", help="買取ソムリエ取得時にブラウザーを表示")
+    parser.add_argument(
+        "--collect-image-dir",
+        help="コレクトの価格画像をGoogleドライブではなくローカルのフォルダから読む（動作確認用）",
+    )
     parser.add_argument("--strict", action="store_true", help="1サイトの失敗でも終了コード1にする")
     parser.add_argument("--google-spreadsheet-id", help="比較結果を書き込む別のGoogleスプレッドシートID")
     parser.add_argument("--google-credentials", help="GoogleサービスアカウントJSONのパス")
@@ -177,7 +181,13 @@ def run(args: argparse.Namespace) -> int:
             elif source == "rudeya":
                 source_records = fetch_rudeya_records(requester, fetched_at=fetched_at)
             elif source == "collect":
-                source_records = fetch_collect_records(requester, fetched_at=fetched_at)
+                source_records = fetch_collect_image_records(
+                    fetched_at=fetched_at,
+                    credentials_file=args.google_credentials,
+                    image_dir=args.collect_image_dir,
+                )
+                # collect is last in ALL_SOURCE_ORDER, so the other stores are already here.
+                hold_outliers(source_records, records)
             elif source == "runto":
                 source_records = fetch_runto_records(
                     requester,
