@@ -66,7 +66,7 @@ def parse_store_prices(text: object) -> dict[str, int]:
 
 
 def merge_store_prices(texts: Iterable[object]) -> str:
-    """Combine same-day records, keeping each store's highest price like 最高値 does."""
+    """Combine one run's records of the same box, keeping each store's highest price."""
     merged: dict[str, int] = {}
     for text in texts:
         for code, price in parse_store_prices(text).items():

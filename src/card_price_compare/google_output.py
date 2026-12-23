@@ -1321,11 +1321,16 @@ def _trend_history_frame(
 
 
 def _merge_trend_history(existing: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
-    """Keep only the highest observed price for each normalized box on each JST date."""
-    # Place current before existing so stable mergesort keeps current store labels on ties.
+    """Keep one row per normalized box and JST date, preferring the current run.
+
+    A later run on the same day replaces the earlier price, even when it is lower, so
+    the day's record matches the prices on show. Boxes the later run did not find keep
+    their earlier row.
+    """
     combined = pd.concat([current, existing], ignore_index=True)
     if combined.empty:
         return pd.DataFrame(columns=TREND_ARCHIVE_HEADERS)
+    from_current = pd.Series(range(len(combined))) < len(current)
     combined = combined.reindex(columns=TREND_ARCHIVE_HEADERS)
     combined[STORE_PRICES_COLUMN] = combined[STORE_PRICES_COLUMN].fillna("").astype(str)
     combined["日付"] = combined["日付"].astype(str).str.strip()
@@ -1344,6 +1349,10 @@ def _merge_trend_history(existing: pd.DataFrame, current: pd.DataFrame) -> pd.Da
         ["日付", "商品名", "最高値"], ascending=[True, True, False], kind="mergesort"
     )
     box_day = ["日付", "商品名"]
+    is_current = from_current.loc[combined.index]
+    replaced = is_current.groupby([combined[key] for key in box_day]).transform("any")
+    combined = combined[is_current | ~replaced]
+    # Rows still repeated are one run's names that normalize to the same box.
     repeated = combined.duplicated(box_day, keep=False)
     if repeated.any():
         combined.loc[repeated, STORE_PRICES_COLUMN] = (
@@ -1608,7 +1617,7 @@ def _publish_shrink_trends_with_history(
         trend_ws = spreadsheet.add_worksheet(title=TREND_SHEET_TITLE, rows=80, cols=36)
         chart_ids = []
 
-    existing_combined = _merge_trend_history(archive_existing, legacy_existing)
+    existing_combined = _merge_trend_history(legacy_existing, archive_existing)
     current_trend = _shrink_trend_frame(comparison, fetched_at=fetched_at, raw=raw)
     trend = _merge_trend_history(existing_combined, current_trend)
 

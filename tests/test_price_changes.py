@@ -77,7 +77,7 @@ def test_unreadable_store_prices_count_as_not_recorded(value: object) -> None:
     assert parse_store_prices(value) == {}
 
 
-def test_same_day_runs_keep_each_stores_highest_price() -> None:
+def test_records_of_the_same_box_keep_each_stores_highest_price() -> None:
     assert merge_store_prices(["homura:100,runto:90", "", "homura:95,runto:120"]) == (
         "homura:100,runto:120"
     )
@@ -162,6 +162,32 @@ def test_a_box_without_shared_stores_is_left_out_of_market_breadth() -> None:
     assert insights.sentiment.compared_prev_count == 0
     assert insights.prev_gainers == []
     assert _trend_matrix_frame(trend).iloc[0]["前回比"] == ""
+
+
+def test_a_later_run_on_the_same_day_replaces_the_earlier_price() -> None:
+    morning = _history(
+        _day("2026-12-23", homura=13_000, runto=12_500),
+        _day("2026-12-24", homura=13_000, runto=12_500),
+    )
+
+    fallen = _history(morning, _day("2026-12-24", homura=12_000, runto=12_500))
+    assert list(fallen["最高値"]) == [13_000, 12_500]
+    assert list(fallen["最高値の店"]) == ["買取ホムラ", "runto"]
+    assert list(fallen["店舗別価格"])[-1] == "homura:12000,runto:12500"
+    assert _trend_matrix_frame(fallen).iloc[0]["前回比"] == -500
+
+    # A store that failed in the later run is not carried over from the earlier one.
+    failed = _history(morning, _day("2026-12-24", runto=12_600))
+    assert _trend_matrix_frame(failed).iloc[0]["前回比"] == 100
+
+
+def test_a_box_missing_from_the_later_run_keeps_its_earlier_price() -> None:
+    earlier = _day("2026-12-24", homura=13_000)
+    later = _day("2026-12-24", homura=9_000).assign(商品名="151")
+
+    merged = _history(earlier, later)
+
+    assert dict(zip(merged["商品名"], merged["最高値"])) == {"スペースジャグラー": 13_000, "151": 9_000}
 
 
 class _Worksheet:
