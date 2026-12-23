@@ -10,6 +10,13 @@ from .catalog import box_msrp_yen, box_series_label
 from .collectors.collect_sheet import SPREADSHEET_ID as COLLECT_SOURCE_SPREADSHEET_ID
 from .market_analysis import analyze_market
 from .normalize import normalize_product_name
+from .price_changes import (
+    STORE_PRICES_COLUMN,
+    format_store_prices,
+    merge_store_prices,
+    price_change,
+    price_points,
+)
 from .prompt_builder import (
     PROMPT_SHEET_HEADERS,
     TOOL_SITE_BASE_URL,
@@ -133,6 +140,8 @@ PROMPT_SHEET_TITLE = "発信プロンプト"
 TREND_ARCHIVE_SHEET_TITLE = "推移データ（保管用）"
 
 TREND_HEADERS = ["日付", "商品名", "最高値", "最高値の店"]
+# Histories written before 2026-12-24 have only TREND_HEADERS and are read as is.
+TREND_ARCHIVE_HEADERS = TREND_HEADERS + [STORE_PRICES_COLUMN]
 TREND_FIXED_COLUMNS = ["商品名", "最新最高値", "最高値の店", "前回比", "7日前比", "30日推移"]
 TREND_FIXED_COLUMN_WIDTHS = [260, 105, 135, 90, 90, 130]
 TREND_DATE_COLUMN_WIDTH = 80
@@ -216,7 +225,10 @@ DOWN_PRICE_TEXT_HEX = "1967D2"
 FLAT_PRICE_TEXT_HEX = "80868B"
 
 COMPARISON_HEADER_NOTES_BY_NAME = {
-    "前回比": "前回比 ＝ 前日以前の直近記録（シュリンク有の最高値）との差額。上昇は緑、下落は青で表示します。",
+    "前回比": (
+        "前回比 ＝ 前日以前の直近記録（シュリンク有）との差額。両方の日に価格がある店舗だけで最高値を比べるため、"
+        "店舗が増減しても値動きには数えません。共通の店舗がないときは空欄です。上昇は緑、下落は青で表示します。"
+    ),
     "差率": "差率 ＝ 差額 ÷ 最高値。5%以上は赤太字。表はこの列の降順です。",
     "差額": "差額 ＝ 最高値 － 最安値。3,000円以上は金色の太字。率が低くても手取りの差が大きい商品を見落とさないための印です。",
     "定価比": "定価比 ＝ 最高値 ÷ 公式BOX定価（税込）。1.0倍に近いほど定価付近の底値圏、高いほどプレミア相場です。",
@@ -236,8 +248,14 @@ NO_SHRINK_HEADER_NOTES_BY_NAME = {
 }
 TREND_HEADER_NOTES = {
     1: "シュリンク有と明記された買取価格の最新最高値です（状態不明の価格は含みません）。",
-    3: "直近の最高値と、その1回前の記録との差額。上昇は緑、下落は青で表示します。",
-    4: "直近の記録日から7日以上前の最新記録との差額。7日分の履歴がない新商品は空欄になります。",
+    3: (
+        "1回前の記録との差額。両方の日に価格がある店舗だけで最高値を比べるため、店舗が増減した日は"
+        "日付列どうしの差と一致しないことがあります。上昇は緑、下落は青で表示します。"
+    ),
+    4: (
+        "直近の記録日から7日以上前の最新記録との差額（計算方法は前回比と同じ）。"
+        "7日分の履歴がない新商品は空欄になります。"
+    ),
     5: (
         "直近最大30回分の価格推移ミニグラフ（左＝古い日付 → 右＝新しい日付）。"
         f"全期間の履歴は非表示シート「{TREND_ARCHIVE_SHEET_TITLE}」に自動保存されています。"
@@ -352,7 +370,7 @@ def split_comparison(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 def _comparison_sheet_frame(
     frame: pd.DataFrame,
     *,
-    previous_prices: dict[str, int] | None = None,
+    price_changes: dict[str, int] | None = None,
 ) -> pd.DataFrame:
     """Build the 比較 tab from shrink-wrapped rows listed by two or more stores."""
     multi_site, _ = split_comparison(frame)
@@ -369,13 +387,7 @@ def _comparison_sheet_frame(
     for _, record in multi_site.iterrows():
         name = str(record["product_name_normalized"])
         best_price = _optional_int(record["best_price_yen"])
-        prev_diff: object = ""
-        if (
-            previous_prices
-            and isinstance(best_price, int)
-            and name in previous_prices
-        ):
-            prev_diff = best_price - previous_prices[name]
+        prev_diff: object = (price_changes or {}).get(name, "")
         spread = _optional_int(record["spread_yen"])
         spread = 0 if spread == "" else spread
         rate = round(spread / best_price, 6) if isinstance(best_price, int) and best_price else 0.0
@@ -1223,14 +1235,14 @@ def _shrink_trend_frame(
             mask = mask & (raw["stock_status"] == "active")
         explicit = raw[mask].copy()
         if explicit.empty:
-            return pd.DataFrame(columns=TREND_HEADERS)
+            return pd.DataFrame(columns=TREND_ARCHIVE_HEADERS)
         explicit["normalized_name"] = (
             explicit["product_name_normalized"].astype(str).map(normalize_product_name)
         )
         explicit["price_int"] = pd.to_numeric(explicit["price_yen"], errors="coerce")
         explicit = explicit[(explicit["normalized_name"] != "") & explicit["price_int"].notna()]
         if explicit.empty:
-            return pd.DataFrame(columns=TREND_HEADERS)
+            return pd.DataFrame(columns=TREND_ARCHIVE_HEADERS)
         explicit["price_int"] = explicit["price_int"].astype(int)
         per_store = (
             explicit.groupby(["normalized_name", "source"], as_index=False)["price_int"].max()
@@ -1248,25 +1260,41 @@ def _shrink_trend_frame(
                     "商品名": str(product_name),
                     "最高値": best_price,
                     "最高値の店": _store_label(",".join(ordered_winners)),
+                    STORE_PRICES_COLUMN: format_store_prices(
+                        dict(zip(group["source"].astype(str), group["price_int"]))
+                    ),
                 }
             )
-        return pd.DataFrame(rows, columns=TREND_HEADERS)
+        return pd.DataFrame(rows, columns=TREND_ARCHIVE_HEADERS)
 
     if comparison.empty:
-        return pd.DataFrame(columns=TREND_HEADERS)
+        return pd.DataFrame(columns=TREND_ARCHIVE_HEADERS)
     eligible = comparison[
         (comparison["condition"] == "shrink_wrapped")
         & (~comparison["condition_inferred"].fillna(False).astype(bool))
         & comparison["best_price_yen"].notna()
     ].copy()
     if eligible.empty:
-        return pd.DataFrame(columns=TREND_HEADERS)
+        return pd.DataFrame(columns=TREND_ARCHIVE_HEADERS)
+    price_columns = {
+        code: f"{code}_price_yen" for code in SOURCE_ORDER if f"{code}_price_yen" in eligible
+    }
     prepared = pd.DataFrame(
         {
             "日付": day,
             "商品名": eligible["product_name_normalized"].astype(str).map(normalize_product_name),
             "最高値": eligible["best_price_yen"].astype(int),
             "最高値の店": eligible["best_site"].map(_store_label),
+            STORE_PRICES_COLUMN: [
+                format_store_prices(
+                    {
+                        code: int(record[column])
+                        for code, column in price_columns.items()
+                        if pd.notna(record[column])
+                    }
+                )
+                for _, record in eligible.iterrows()
+            ],
         }
     )
     return prepared.sort_values(["商品名", "日付"], kind="mergesort").reset_index(drop=True)
@@ -1275,19 +1303,21 @@ def _shrink_trend_frame(
 def _trend_history_frame(
     rows: list[list[object]], *, sheet_title: str = TREND_SHEET_TITLE
 ) -> pd.DataFrame:
-    """Read a narrow 4-column daily trend history table safely."""
+    """Read the daily trend history table safely, with or without 店舗別価格."""
     if not rows:
-        return pd.DataFrame(columns=TREND_HEADERS)
-    if rows[0][: len(TREND_HEADERS)] != TREND_HEADERS:
+        return pd.DataFrame(columns=TREND_ARCHIVE_HEADERS)
+    width = len(TREND_ARCHIVE_HEADERS)
+    header = [str(value).strip() for value in rows[0][:width] if str(value).strip()]
+    if header not in (TREND_HEADERS, TREND_ARCHIVE_HEADERS):
         raise ValueError(
             f"{sheet_title} の履歴ヘッダーが一致しないため、既存データを保護して更新を中止しました。"
         )
     values = [
-        row[: len(TREND_HEADERS)]
+        (list(row) + [""] * width)[:width]
         for row in rows[1:]
         if any(str(value).strip() for value in row[: len(TREND_HEADERS)])
     ]
-    return pd.DataFrame(values, columns=TREND_HEADERS)
+    return pd.DataFrame(values, columns=TREND_ARCHIVE_HEADERS)
 
 
 def _merge_trend_history(existing: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:
@@ -1295,8 +1325,9 @@ def _merge_trend_history(existing: pd.DataFrame, current: pd.DataFrame) -> pd.Da
     # Place current before existing so stable mergesort keeps current store labels on ties.
     combined = pd.concat([current, existing], ignore_index=True)
     if combined.empty:
-        return pd.DataFrame(columns=TREND_HEADERS)
-    combined = combined.copy()
+        return pd.DataFrame(columns=TREND_ARCHIVE_HEADERS)
+    combined = combined.reindex(columns=TREND_ARCHIVE_HEADERS)
+    combined[STORE_PRICES_COLUMN] = combined[STORE_PRICES_COLUMN].fillna("").astype(str)
     combined["日付"] = combined["日付"].astype(str).str.strip()
     combined["商品名"] = combined["商品名"].astype(str).map(normalize_product_name)
     # Existing Sheet values may be returned as formatted currency strings such
@@ -1312,10 +1343,14 @@ def _merge_trend_history(existing: pd.DataFrame, current: pd.DataFrame) -> pd.Da
     combined = combined.sort_values(
         ["日付", "商品名", "最高値"], ascending=[True, True, False], kind="mergesort"
     )
-    merged = combined.drop_duplicates(["日付", "商品名"], keep="first")
-    return merged.sort_values(["商品名", "日付"], kind="mergesort").reset_index(drop=True)[
-        TREND_HEADERS
-    ]
+    box_day = ["日付", "商品名"]
+    repeated = combined.duplicated(box_day, keep=False)
+    if repeated.any():
+        combined.loc[repeated, STORE_PRICES_COLUMN] = (
+            combined[repeated].groupby(box_day)[STORE_PRICES_COLUMN].transform(merge_store_prices)
+        )
+    merged = combined.drop_duplicates(box_day, keep="first")
+    return merged.sort_values(["商品名", "日付"], kind="mergesort").reset_index(drop=True)
 
 
 def _format_date_headers(iso_dates: list[str]) -> list[str]:
@@ -1368,30 +1403,25 @@ def _trend_matrix_frame(
 
     sortable_rows: list[tuple[tuple[object, ...], dict[str, object]]] = []
     for product_name, group in trend_history.groupby("商品名", sort=True):
-        ordered = group.sort_values("日付", kind="mergesort")
-        records = list(
-            zip(
-                ordered["日付"].astype(str),
-                ordered["最高値"].astype(int),
-                ordered["最高値の店"].astype(str),
-            )
-        )
-        latest_day, latest_price, latest_store = records[-1]
+        records = price_points(group)
+        latest = records[-1]
+        latest_day, latest_price, latest_store, _ = latest
         if cutoff_iso and latest_day < cutoff_iso:
             continue
 
         is_current = latest_day == latest_global_iso
-        prev_diff: int | str = (
-            records[-1][1] - records[-2][1] if is_current and len(records) >= 2 else ""
-        )
+        prev_diff: int | str = ""
+        if is_current and len(records) >= 2:
+            prev_change = price_change(latest, records[-2])
+            prev_diff = prev_change.diff if prev_change else ""
 
         diff_7d: int | str = ""
         if is_current:
             try:
                 target_7d = (date.fromisoformat(latest_day) - timedelta(days=7)).isoformat()
-                older_or_equal = [price for obs_day, price, _ in records if obs_day <= target_7d]
-                if older_or_equal:
-                    diff_7d = latest_price - older_or_equal[-1]
+                older_or_equal = [point for point in records if point.day <= target_7d]
+                week_change = price_change(latest, older_or_equal[-1]) if older_or_equal else None
+                diff_7d = week_change.diff if week_change else ""
             except ValueError:
                 diff_7d = ""
 
@@ -1405,9 +1435,9 @@ def _trend_matrix_frame(
         }
         for header in date_headers:
             row[header] = ""
-        for obs_day, price, _ in records:
-            if obs_day in date_to_header:
-                row[date_to_header[obs_day]] = price
+        for point in records:
+            if point.day in date_to_header:
+                row[date_to_header[point.day]] = point.price
 
         abs_prev = abs(prev_diff) if isinstance(prev_diff, int) else 0
         abs_7d = abs(diff_7d) if isinstance(diff_7d, int) else 0
@@ -1428,26 +1458,19 @@ def _trend_matrix_frame(
     return pd.DataFrame([row for _, row in sortable_rows], columns=columns)
 
 
-def _previous_shrink_prices(
+def _previous_price_changes(
     trend_history: pd.DataFrame,
     comparison: pd.DataFrame,
     *,
     current_day: str,
 ) -> dict[str, int]:
-    """Return prior explicit shrink-wrapped peak for boxes whose comparison peak matches today's."""
+    """Return the 前回比 of boxes whose comparison peak matches today's explicit peak."""
     if trend_history.empty or comparison.empty:
         return {}
-    today_rows = trend_history[trend_history["日付"] == current_day]
-    today_peaks = dict(zip(today_rows["商品名"].astype(str), today_rows["最高値"].astype(int)))
-
-    prior = trend_history[trend_history["日付"] < current_day].sort_values(
-        ["商品名", "日付"], kind="mergesort"
-    )
-    if prior.empty:
-        return {}
-    latest_prior = prior.drop_duplicates(["商品名"], keep="last")
-    prior_map = dict(zip(latest_prior["商品名"].astype(str), latest_prior["最高値"].astype(int)))
-
+    points = {
+        str(name): price_points(group[group["日付"] <= current_day])
+        for name, group in trend_history.groupby("商品名", sort=False)
+    }
     eligible_comp = comparison[
         (comparison["condition"] == "shrink_wrapped") & comparison["best_price_yen"].notna()
     ]
@@ -1455,12 +1478,12 @@ def _previous_shrink_prices(
     for _, record in eligible_comp.iterrows():
         name = str(record["product_name_normalized"])
         comp_best = _optional_int(record["best_price_yen"])
-        if (
-            isinstance(comp_best, int)
-            and name in prior_map
-            and today_peaks.get(name) == comp_best
-        ):
-            result[name] = prior_map[name]
+        history = points.get(name, [])
+        if len(history) < 2 or history[-1].day != current_day or history[-1].price != comp_best:
+            continue
+        change = price_change(history[-1], history[-2])
+        if change is not None:
+            result[name] = change.diff
     return result
 
 
@@ -1541,12 +1564,14 @@ def _publish_shrink_trends_with_history(
     from gspread.utils import ValueRenderOption
 
     archive_ws = None
-    archive_existing = pd.DataFrame(columns=TREND_HEADERS)
+    archive_existing = pd.DataFrame(columns=TREND_ARCHIVE_HEADERS)
     prev_archive_rows = 0
     try:
         archive_ws = spreadsheet.worksheet(TREND_ARCHIVE_SHEET_TITLE)
+        # The tab created before 店舗別価格 existed is exactly four columns wide.
+        last_column = _column_letter(min(archive_ws.col_count, len(TREND_ARCHIVE_HEADERS)) - 1)
         raw_archive_rows = archive_ws.get_values(
-            "A1:D", value_render_option=ValueRenderOption.unformatted
+            f"A1:{last_column}", value_render_option=ValueRenderOption.unformatted
         )
         prev_archive_rows = max(0, len(raw_archive_rows) - 1)
         archive_existing = _trend_history_frame(
@@ -1555,7 +1580,7 @@ def _publish_shrink_trends_with_history(
     except gspread.WorksheetNotFound:
         archive_ws = None
 
-    legacy_existing = pd.DataFrame(columns=TREND_HEADERS)
+    legacy_existing = pd.DataFrame(columns=TREND_ARCHIVE_HEADERS)
     try:
         trend_ws = spreadsheet.worksheet(TREND_SHEET_TITLE)
         chart_ids = _trend_chart_ids(spreadsheet, trend_ws.id)
@@ -1592,17 +1617,20 @@ def _publish_shrink_trends_with_history(
         archive_ws = spreadsheet.add_worksheet(
             title=TREND_ARCHIVE_SHEET_TITLE,
             rows=archive_needed_rows,
-            cols=len(TREND_HEADERS),
+            cols=len(TREND_ARCHIVE_HEADERS),
         )
-    elif archive_ws.row_count < archive_needed_rows or archive_ws.col_count < len(TREND_HEADERS):
+    elif (
+        archive_ws.row_count < archive_needed_rows
+        or archive_ws.col_count < len(TREND_ARCHIVE_HEADERS)
+    ):
         archive_ws.resize(
             rows=max(archive_ws.row_count, archive_needed_rows),
-            cols=max(archive_ws.col_count, len(TREND_HEADERS)),
+            cols=max(archive_ws.col_count, len(TREND_ARCHIVE_HEADERS)),
         )
     # Write merged history without clearing beforehand so a partial failure can never wipe history.
     archive_ws.update(values=_sheet_values(trend), range_name="A1", value_input_option="RAW")
     if prev_archive_rows > len(trend) and hasattr(archive_ws, "batch_clear"):
-        archive_ws.batch_clear([f"A{len(trend) + 2}:D{prev_archive_rows + 1}"])
+        archive_ws.batch_clear([f"A{len(trend) + 2}:E{prev_archive_rows + 1}"])
 
     matrix = _trend_matrix_frame(trend)
     num_dates = max(0, len(matrix.columns) - len(TREND_FIXED_COLUMNS))
@@ -1646,7 +1674,7 @@ def _publish_shrink_trends_with_history(
     spreadsheet.batch_update({"requests": requests})
 
     current_day = datetime.fromisoformat(fetched_at).astimezone(JAPAN_TIME_ZONE).date().isoformat()
-    return _previous_shrink_prices(trend, comparison, current_day=current_day), trend
+    return _previous_price_changes(trend, comparison, current_day=current_day), trend
 
 
 def _publish_shrink_trends(
@@ -1656,14 +1684,14 @@ def _publish_shrink_trends(
     fetched_at: str,
     raw: pd.DataFrame | None = None,
 ) -> dict[str, int]:
-    """Backwards-compatible wrapper returning only previous shrink-wrapped prices."""
-    previous_prices, _ = _publish_shrink_trends_with_history(
+    """Wrapper returning only the 前回比 of each shrink-wrapped box."""
+    price_changes, _ = _publish_shrink_trends_with_history(
         spreadsheet,
         comparison,
         fetched_at=fetched_at,
         raw=raw,
     )
-    return previous_prices
+    return price_changes
 
 
 def _prompt_format_requests(sheet_id: int, row_count: int) -> list[dict[str, object]]:
@@ -2058,7 +2086,7 @@ def publish_frames(
     if not effective_fetched_at:
         effective_fetched_at = datetime.now(JAPAN_TIME_ZONE).isoformat(timespec="seconds")
 
-    previous_prices, trend_history = _publish_shrink_trends_with_history(
+    price_changes, trend_history = _publish_shrink_trends_with_history(
         spreadsheet,
         comparison,
         fetched_at=effective_fetched_at,
@@ -2068,7 +2096,7 @@ def publish_frames(
     sheet_plans = (
         (
             COMPARISON_SHEET_TITLE,
-            _comparison_sheet_frame(comparison, previous_prices=previous_prices),
+            _comparison_sheet_frame(comparison, price_changes=price_changes),
             _comparison_format_requests,
         ),
         (

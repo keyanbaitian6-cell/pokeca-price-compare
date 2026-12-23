@@ -1,15 +1,21 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
 from .catalog import SERIES_SORT_ORDER, lookup_box_metadata
-from .market_analysis import MarketInsights, analyze_market, solve_break_even_selling_price
+from .market_analysis import (
+    MarketInsights,
+    _clean_trend_history,
+    analyze_market,
+    solve_break_even_selling_price,
+)
 from .normalize import normalize_product_name
+from .price_changes import price_change, price_points
 from .prompt_builder import (
     DEFAULT_BOX_MERCARI_FEE_RATE,
     DEFAULT_BOX_PACKING_YEN,
@@ -41,50 +47,29 @@ def _build_trend_series_map(
     trend_history: pd.DataFrame | None,
 ) -> tuple[dict[str, list[dict[str, Any]]], dict[str, int], dict[str, int]]:
     """Build per-box anonymized 30-day sparkline series and prior / 7d price deltas."""
-    if trend_history is None or trend_history.empty:
-        return {}, {}, {}
-    required = {"日付", "商品名", "最高値"}
-    if not required.issubset(trend_history.columns):
-        return {}, {}, {}
-
-    df = trend_history[["日付", "商品名", "最高値"]].copy()
-    df["日付"] = df["日付"].astype(str).str.strip()
-    df["商品名"] = df["商品名"].astype(str).map(normalize_product_name)
-    df["最高値"] = pd.to_numeric(
-        df["最高値"].astype(str).str.replace(r"[^0-9.-]", "", regex=True),
-        errors="coerce",
-    )
-    df = df[(df["日付"] != "") & (df["商品名"] != "") & df["最高値"].notna()].copy()
-    if df.empty:
-        return {}, {}, {}
-    df["最高値"] = df["最高値"].astype(int)
-    df = df[df["最高値"] > 0]
-    df = df.sort_values(["日付", "商品名", "最高値"], ascending=[True, True, False], kind="mergesort")
-    df = df.drop_duplicates(["日付", "商品名"], keep="first")
-
+    df = _clean_trend_history(trend_history)
     series_map: dict[str, list[dict[str, Any]]] = {}
     prev_diff_map: dict[str, int] = {}
     week_diff_map: dict[str, int] = {}
 
     for name, group in df.groupby("商品名", sort=False):
-        ordered = group.sort_values("日付", kind="mergesort")
-        points = [
-            {"date": str(d), "price": int(p)}
-            for d, p in zip(ordered["日付"], ordered["最高値"])
+        points = price_points(group)
+        latest = points[-1]
+        # Only the date and the peak leave this function; store prices stay private.
+        series_map[str(name)] = [
+            {"date": point.day, "price": point.price} for point in points[-SPARKLINE_MAX_POINTS:]
         ]
-        if not points:
-            continue
-        series_map[str(name)] = points[-SPARKLINE_MAX_POINTS:]
-        if len(points) >= 2:
-            prev_diff_map[str(name)] = points[-1]["price"] - points[-2]["price"]
+        prev_change = price_change(latest, points[-2]) if len(points) >= 2 else None
+        if prev_change is not None:
+            prev_diff_map[str(name)] = prev_change.diff
         try:
-            latest_date = datetime.fromisoformat(points[-1]["date"]).date()
-            cutoff = (latest_date - timedelta(days=7)).isoformat()
-            older = [pt["price"] for pt in points if pt["date"] <= cutoff]
-            if older:
-                week_diff_map[str(name)] = points[-1]["price"] - older[-1]
+            cutoff = (date.fromisoformat(latest.day) - timedelta(days=7)).isoformat()
         except ValueError:
-            pass
+            continue
+        older = [point for point in points if point.day <= cutoff]
+        week_change = price_change(latest, older[-1]) if older else None
+        if week_change is not None:
+            week_diff_map[str(name)] = week_change.diff
 
     return series_map, prev_diff_map, week_diff_map
 

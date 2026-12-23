@@ -9,6 +9,7 @@ from typing import Any
 import pandas as pd
 
 from .normalize import normalize_product_name
+from .price_changes import STORE_PRICES_COLUMN, price_change, price_points
 
 
 JAPAN_TIME_ZONE = timezone(timedelta(hours=9), name="JST")
@@ -28,7 +29,11 @@ CONDITION_LABELS = {
 
 @dataclass(slots=True)
 class PriceMover:
-    """One box's price movement relative to a prior observation date (store-anonymized)."""
+    """One box's price movement relative to a prior observation date (store-anonymized).
+
+    ``diff_yen`` and ``reference_price_yen`` cover only stores priced on both days, so
+    ``latest_price_yen`` (today's peak) can differ from their sum when a store joined.
+    """
 
     product_name: str
     latest_price_yen: int
@@ -170,14 +175,19 @@ def _resolve_as_of_date(fetched_at: str | None, trend_dates: list[str]) -> tuple
 
 
 def _clean_trend_history(trend_history: pd.DataFrame | None) -> pd.DataFrame:
-    """Normalize dates, box names, and integer yen prices from a trend history frame."""
-    columns = ["日付", "商品名", "最高値"]
+    """Normalize dates, box names, and integer yen prices from a trend history frame.
+
+    最高値の店 and 店舗別価格 are kept only to compute same-store changes; callers must
+    not publish them.
+    """
+    required = ["日付", "商品名", "最高値"]
+    columns = required + ["最高値の店", STORE_PRICES_COLUMN]
     if trend_history is None or trend_history.empty:
         return pd.DataFrame(columns=columns)
-    if not set(columns).issubset(trend_history.columns):
+    if not set(required).issubset(trend_history.columns):
         return pd.DataFrame(columns=columns)
 
-    cleaned = trend_history[columns].copy()
+    cleaned = trend_history.reindex(columns=columns)
     cleaned["日付"] = cleaned["日付"].astype(str).str.strip()
     cleaned["商品名"] = cleaned["商品名"].astype(str).map(normalize_product_name)
     cleaned["最高値"] = pd.to_numeric(
@@ -423,16 +433,15 @@ def analyze_market(
             target_7d_iso = ""
 
         for product_name, group in cleaned_trend.groupby("商品名", sort=True):
-            ordered = group.sort_values("日付", kind="mergesort")
-            records = list(zip(ordered["日付"].astype(str), ordered["最高値"].astype(int)))
-            latest_day, latest_price = records[-1]
-            if latest_day != latest_global_iso:
+            records = price_points(group)
+            latest = records[-1]
+            if latest.day != latest_global_iso:
                 continue
             tracked_box_count += 1
 
-            if len(records) >= 2:
-                prev_day, prev_price = records[-2]
-                diff_yen = latest_price - prev_price
+            prev_change = price_change(latest, records[-2]) if len(records) >= 2 else None
+            if prev_change is not None:
+                prev_price, diff_yen = prev_change
                 diff_rate = round(diff_yen / prev_price, 4) if prev_price > 0 else 0.0
                 if diff_yen > 0:
                     prev_up += 1
@@ -443,21 +452,19 @@ def analyze_market(
                 prev_movers_all.append(
                     PriceMover(
                         product_name=str(product_name),
-                        latest_price_yen=latest_price,
+                        latest_price_yen=latest.price,
                         reference_price_yen=prev_price,
-                        reference_date=prev_day,
+                        reference_date=records[-2].day,
                         diff_yen=diff_yen,
                         diff_rate=diff_rate,
                     )
                 )
 
             if target_7d_iso:
-                older_or_equal = [
-                    (obs_day, price) for obs_day, price in records if obs_day <= target_7d_iso
-                ]
-                if older_or_equal:
-                    ref_day, ref_price = older_or_equal[-1]
-                    diff_7d = latest_price - ref_price
+                older_or_equal = [point for point in records if point.day <= target_7d_iso]
+                week_change = price_change(latest, older_or_equal[-1]) if older_or_equal else None
+                if week_change is not None:
+                    ref_price, diff_7d = week_change
                     rate_7d = round(diff_7d / ref_price, 4) if ref_price > 0 else 0.0
                     if diff_7d > 0:
                         week_up += 1
@@ -468,9 +475,9 @@ def analyze_market(
                     week_movers_all.append(
                         PriceMover(
                             product_name=str(product_name),
-                            latest_price_yen=latest_price,
+                            latest_price_yen=latest.price,
                             reference_price_yen=ref_price,
-                            reference_date=ref_day,
+                            reference_date=older_or_equal[-1].day,
                             diff_yen=diff_7d,
                             diff_rate=rate_7d,
                         )

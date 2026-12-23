@@ -16,6 +16,7 @@ from card_price_compare.google_output import (
     STORE_GUIDE_COLUMNS,
     SUMMARY_COUNTER_LIMIT,
     SUMMARY_COUNTER_ROWS,
+    TREND_ARCHIVE_HEADERS,
     TREND_ARCHIVE_SHEET_TITLE,
     TREND_FIXED_COLUMNS,
     TREND_HEADERS,
@@ -102,6 +103,8 @@ def test_manual_update_link_points_to_vercel_page() -> None:
 def test_trend_history_refuses_to_overwrite_an_unrecognized_table() -> None:
     with pytest.raises(ValueError, match="既存データを保護"):
         _trend_history_frame([["別の列", "商品名", "最高値", "最高値の店"]])
+    with pytest.raises(ValueError, match="既存データを保護"):
+        _trend_history_frame([TREND_HEADERS + ["手書きのメモ"]])
 
 
 def test_trend_history_keeps_a_currency_formatted_previous_price() -> None:
@@ -112,8 +115,8 @@ def test_trend_history_keeps_a_currency_formatted_previous_price() -> None:
     merged = _merge_trend_history(existing, current)
 
     assert merged.to_dict("records") == [
-        {"日付": "2026-08-24", "商品名": "151", "最高値": 55_000, "最高値の店": "runto"},
-        {"日付": "2026-08-25", "商品名": "151", "最高値": 56_000, "最高値の店": "コレクト"},
+        dict(zip(TREND_ARCHIVE_HEADERS, ["2026-08-24", "151", 55_000, "runto", ""])),
+        dict(zip(TREND_ARCHIVE_HEADERS, ["2026-08-25", "151", 56_000, "コレクト", ""])),
     ]
 
 
@@ -139,12 +142,14 @@ def test_merge_trend_history_normalizes_split_set_code_names_and_prefers_current
             "商品名": "テラスタルフェスex",
             "最高値": 12_500,
             "最高値の店": "買取ソムリエ",
+            "店舗別価格": "",
         },
         {
             "日付": "2026-10-02",
             "商品名": "テラスタルフェスex",
             "最高値": 12_500,
             "最高値の店": "コレクト・買取ソムリエ",
+            "店舗別価格": "",
         },
     ]
 
@@ -183,6 +188,7 @@ def test_shrink_trend_frame_uses_raw_explicit_shrink_wrapped_when_comparison_is_
             "商品名": "白銀のランス",
             "最高値": 17_000,
             "最高値の店": "コレクト",
+            "店舗別価格": "collect:17000",
         }
     ]
 
@@ -301,7 +307,7 @@ def test_trend_publish_migrates_legacy_sheet_to_hidden_archive_and_renders_matri
     )
     fake_spreadsheet = FakeSpreadsheet({TREND_SHEET_TITLE: legacy_trend_ws})
 
-    previous_prices = _publish_shrink_trends(
+    price_changes = _publish_shrink_trends(
         fake_spreadsheet,
         comparison,
         fetched_at="2026-08-25T17:00:00+09:00",
@@ -312,9 +318,15 @@ def test_trend_publish_migrates_legacy_sheet_to_hidden_archive_and_renders_matri
     )
     archive_ws = fake_spreadsheet.worksheets[TREND_ARCHIVE_SHEET_TITLE]
     assert archive_ws.updates[0][1] == [
-        ["日付", "商品名", "最高値", "最高値の店"],
-        ["2026-08-24", "ストームエメラルダ", 17_000, "runto"],
-        ["2026-08-25", "ストームエメラルダ", 18_000, "3店同額"],
+        TREND_ARCHIVE_HEADERS,
+        ["2026-08-24", "ストームエメラルダ", 17_000, "runto", ""],
+        [
+            "2026-08-25",
+            "ストームエメラルダ",
+            18_000,
+            "3店同額",
+            "runto:18000,somurie:18000,collect:18000",
+        ],
     ]
     assert legacy_trend_ws.cleared is True
     matrix_values = legacy_trend_ws.updates[0][1]
@@ -334,7 +346,7 @@ def test_trend_publish_migrates_legacy_sheet_to_hidden_archive_and_renders_matri
             "fields": "hidden",
         }
     } in all_requests
-    assert previous_prices == {"ストームエメラルダ": 17_000}
+    assert price_changes == {"ストームエメラルダ": 1_000}
 
 
 def test_collect_source_sheet_cannot_be_output_target(tmp_path) -> None:
@@ -424,10 +436,10 @@ def test_store_guide_tab_reflects_active_and_missing_stores() -> None:
     assert by_name.loc["コレクト", "取得状態"] == "未取得"
 
 
-def test_comparison_tab_computes_previous_price_deltas(comparison: pd.DataFrame) -> None:
+def test_comparison_tab_shows_price_changes(comparison: pd.DataFrame) -> None:
     prepared = _comparison_sheet_frame(
         comparison,
-        previous_prices={"ストームエメラルダ": 17_200},
+        price_changes={"ストームエメラルダ": 800},
     )
 
     by_name = prepared.set_index("商品名")
@@ -574,7 +586,7 @@ def test_comparison_formatting_marks_high_spread_rates_deltas_and_warnings() -> 
                 ),
             ]
         ),
-        previous_prices={"ステラミラクル": 11_000, "白銀のランス": 18_000},
+        price_changes={"ステラミラクル": 800, "白銀のランス": -500},
     )
     requests = _comparison_format_requests(7, prepared)
     cols = list(prepared.columns)
