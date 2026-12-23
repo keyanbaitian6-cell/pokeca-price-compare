@@ -295,3 +295,12 @@ A9より下は人が管理する領域として触りません。7項目を6行�
 - **主**: Vercel Cron（`42 4 * * *`）が`/api/cron`から`workflow_dispatch`を起動します。無料プランの精度は1時間単位のため、13:00〜13:59 JSTのどこかで始まります。
 - **予備**: `manual-update.yml`の`schedule`を05:12 UTCへずらして残します。04:00 UTC以降に成功した更新があれば取得を行わず終了するため、買取店サイトへのアクセスは増えません。
 - **費用**: 公開リポジトリのため、GitHub Actionsの標準ランナーは無料枠の分数を消費しません。
+
+## 2026-12-23: 計算ツール「トレカ損益ラボ」を tcg-profit-lab に一本化する
+
+同じ計算ツールが `site/` と [tcg-profit-lab](https://github.com/keyanbaitian6-cell/tcg-profit-lab) の2か所で公開され、広告リンク・Search Console の確認ファイル・11/28以降の改良（BOX選択、更新日表示、再訪時の自動更新）は後者にしかありませんでした。検索でも同じ内容が競合するため、後者を本サイトとします。
+
+- **転送**: `site/` 直下の `index`・`sell-compare`・`psa`・`oripa`・`portfolio`・`privacy` は、`?name=` などの値を保って本サイトの同じページへ移動します。ドメインと保存キーが同じなので、ブラウザに保存済みの入力値と保有BOXは本サイトでそのまま使えます。
+- **残すもの**: `site/market/`（相場表と `market_index.json`）、`site/price-kit/`、`site/portfolio-demo/` は今のURLのままです。本サイトも `market_index.json` をここから読みます。
+- **URL定数**: 計算ツールは `TOOL_SITE_BASE_URL`、相場表は `PUBLIC_MARKET_URL` に分けました。以前は後者を前者から組み立てていたため、片方だけを変えられませんでした。
+- **未実施**: 転送後は使われない `site/js/`・`site/css/style.css`・`site/test/calculators.test.js` の削除。計算エンジンの試験は本サイト側でも動いていますが、試験を減らす変更なので利用者の確認を待ちます。

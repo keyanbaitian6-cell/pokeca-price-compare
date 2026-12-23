@@ -1,5 +1,7 @@
 # トレカ損益ラボ 収益化＆生成AI集客ガイド（月額0円・APIキー不要）
 
+> **2026-12-23**: 計算ツールは [tcg-profit-lab](https://github.com/keyanbaitian6-cell/tcg-profit-lab) に一本化した。広告リンクや Search Console の設定は、そちらの `js/monetization.js` と `MONETIZATION_GUIDE.md` で行う。以下は一本化前の記録で、`site/` の計算ページは転送だけになっている。
+
 このドキュメントは、`site/` に構築した無料計算ツールサイト **「トレカ損益ラボ（TCG Profit Lab）」** を公開し、
 **APIキー課金なし・サーバー代0円・楽天ROOM以外** の収益源で実際にお小遣い稼ぎへ繋げるための最短手順書です。
 

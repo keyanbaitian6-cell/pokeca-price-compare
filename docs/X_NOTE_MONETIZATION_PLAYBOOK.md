@@ -38,7 +38,7 @@ flowchart LR
 
 | 柱 | 媒体・導線 | 収益単価の目安 | 役割 |
 | --- | --- | --- | --- |
-| **① 無料ツール送客** | X・note → [トレカ損益ラボ](https://keyanbaitian6-cell.github.io/pokeca-price-compare/)（`site/`） | 文脈連動ASP 1,000〜3,000円/件＋将来AdSense | 売り込み感なくユーザーを集め、計算結果直下の最適ASPへ自然送客 |
+| **① 無料ツール送客** | X・note → [トレカ損益ラボ](https://keyanbaitian6-cell.github.io/tcg-profit-lab/)（`site/`） | 文脈連動ASP 1,000〜3,000円/件＋将来AdSense | 売り込み感なくユーザーを集め、計算結果直下の最適ASPへ自然送客 |
 | **② トレカ専門ASP** | X気づき系リプライ・note末尾・ツール直下（A8.net / もしも / afb / Amazonサプライ） | 宅配買取 1,000〜3,000円/件、オンラインオリパ高単価、保護サプライ紹介料 | 相場に関心が高い顕在層を直接マネタイズ |
 | **③ note有料記事・メンバーシップ** | 週次市況深掘りレポート（単体300〜500円／メンバーシップ月額500〜980円） | ストック型・高利益率 | 定点観測データ×独自の背景考察・出口戦略による継続課金 |
 
@@ -137,7 +137,7 @@ python -m card_price_compare.prompt_builder \
    - `[著者メモ追記枠]` 2箇所に、自分の実体験・店頭で感じた空気感・気になる新弾/再販ニュースへのひと言を追記（**AI文章の均質化を防ぎ、有料で買う理由を作る最重要ステップ**）。
    - 数字を `市況サマリー`（D2）と照合し、特定店舗名や断定表現が混入していないか確認。
 3. **無料パートと有料ラインの配置**：
-   - 無料パート（35〜40%）：今週の地合い総評＋注目1〜2銘柄＋[トレカ損益ラボ](https://keyanbaitian6-cell.github.io/pokeca-price-compare/sell-compare.html) を使った手取り逆算ガイド。
+   - 無料パート（35〜40%）：今週の地合い総評＋注目1〜2銘柄＋[トレカ損益ラボ](https://keyanbaitian6-cell.github.io/tcg-profit-lab/sell-compare.html) を使った手取り逆算ガイド。
    - 有料パート（60〜65%）：7日前比ランキングの背景考察＋「宅配買取 vs フリマ vs 保有継続」3択判断フローチャート＋来週の監視チェックリスト＋`portfolio.html` 棚卸しワーク。
 4. 記事末尾に **D8（note記事末尾 共通フッター）** を貼り付け、公開後にXで3連スレッド告知を投稿する。
 
@@ -147,7 +147,7 @@ python -m card_price_compare.prompt_builder \
 
 ### Phase 0：土台構築（1〜3日目・初期投資0円）
 
-- [ ] **GitHub Pages公開確認**：[トレカ損益ラボ](https://keyanbaitian6-cell.github.io/pokeca-price-compare/) の全4ツールがスマホで開けることを確認。
+- [ ] **GitHub Pages公開確認**：[トレカ損益ラボ](https://keyanbaitian6-cell.github.io/tcg-profit-lab/) の全4ツールがスマホで開けることを確認。
 - [ ] **ASP無料登録＆リンク設定**：A8.net・もしもアフィリエイト・afb等に登録し、トレカ宅配買取・オンラインオリパ・Amazonサプライ案件へ提携申請。承認されたリンクから順次 `site/js/monetization.js` の `AFFILIATE_OFFERS` に貼り付けて push（`PR`表記は自動有効化）。
 - [ ] **Xアカウント整備**：
   - プロフィールに「毎日定時でポケカ未開封BOXの市況トレンドと損しない売り方を発信」と明記。

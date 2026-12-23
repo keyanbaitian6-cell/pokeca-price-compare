@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/calculators.test.js"
+    "test": "node --test test/calculators.test.js test/redirects.test.js"
   }
 }

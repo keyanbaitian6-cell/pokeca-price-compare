@@ -5,6 +5,7 @@
  */
 
 const DATA_URL = './data/market_index.json';
+const TOOL_SITE_URL = 'https://keyanbaitian6-cell.github.io/tcg-profit-lab/';
 const HOLDINGS_STORAGE_KEY = 'pokeca_market_holdings_v1';
 const SERIES_ORDER = ['MEGA', 'SV', 'スペシャルBOX', 'S&S', 'SM', 'XY・BW', '旧裏・その他'];
 
@@ -128,7 +129,7 @@ function sellCompareUrl(item) {
   if (item.msrp_yen) {
     params.set('cost', String(item.msrp_yen));
   }
-  return `../sell-compare.html?${params.toString()}`;
+  return `${TOOL_SITE_URL}sell-compare.html?${params.toString()}`;
 }
 
 function renderSparklineSvg(points, { width = 92, height = 28 } = {}) {

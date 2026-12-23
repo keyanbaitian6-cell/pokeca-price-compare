@@ -3,7 +3,7 @@
 主要6店舗の公開買取価格表から未開封ポケモンカードBOXの価格を自動取得・名寄せし、**個人用の詳細比較Googleスプレッドシート**と、**完全店舗匿名の公開Web相場インデックス（GitHub Pages）**を日次更新します。元サイトへの購入・買取申込やログインは一切行いません。
 
 - 公開Web相場インデックス（店舗匿名・日次更新）: <https://keyanbaitian6-cell.github.io/pokeca-price-compare/market/>
-- 売却手取り計算ツール「トレカ損益ラボ」: <https://keyanbaitian6-cell.github.io/pokeca-price-compare/>
+- 売却手取り計算ツール「トレカ損益ラボ」: <https://keyanbaitian6-cell.github.io/tcg-profit-lab/>
 - 2026年 価格表ソース調査＆再構築設計書: [docs/PRICE_LIST_DEEP_RESEARCH.md](docs/PRICE_LIST_DEEP_RESEARCH.md)
 - 対象サイト・名寄せ・運用判断の記録: [docs/DECISIONS.md](docs/DECISIONS.md)
 

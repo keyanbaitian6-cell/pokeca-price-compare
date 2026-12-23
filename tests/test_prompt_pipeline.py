@@ -7,6 +7,7 @@ import pandas as pd
 
 from card_price_compare import cli
 from card_price_compare.google_output import (
+    PUBLIC_MARKET_URL,
     COMPARISON_SHEET_TITLE,
     HISTORY_HEADERS,
     HISTORY_SHEET_TITLE,
@@ -296,7 +297,9 @@ def test_publish_frames_adds_prompt_tab_without_breaking_existing_tabs_or_cell_p
     assert "+4,000円" in prompt_sheet_blob
     assert "-700円" in prompt_sheet_blob
     assert "32.2%" in prompt_sheet_blob
-    assert "https://keyanbaitian6-cell.github.io/pokeca-price-compare/" in prompt_sheet_blob
+    assert "https://keyanbaitian6-cell.github.io/tcg-profit-lab/" in prompt_sheet_blob
+    # 計算ツールのURLを変えても、相場表は market_index.json と同じサイトを指す
+    assert PUBLIC_MARKET_URL == "https://keyanbaitian6-cell.github.io/pokeca-price-compare/market/"
     # Zero store name leakage inside 発信プロンプト
     assert find_leaked_store_terms(prompt_sheet_blob) == []
 

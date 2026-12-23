@@ -154,7 +154,7 @@ MAX_HISTORY_ROWS = 365
 JAPAN_TIME_ZONE = timezone(timedelta(hours=9), name="JST")
 MANUAL_UPDATE_URL = "https://pokeca-price-update.vercel.app"
 MANUAL_UPDATE_FORMULA = f'=HYPERLINK("{MANUAL_UPDATE_URL}","🔄 価格表を手動更新")'
-PUBLIC_MARKET_URL = f"{TOOL_SITE_BASE_URL.rstrip('/')}/market/"
+PUBLIC_MARKET_URL = "https://keyanbaitian6-cell.github.io/pokeca-price-compare/market/"
 PUBLIC_MARKET_FORMULA = f'=HYPERLINK("{PUBLIC_MARKET_URL}","📊 公開Web相場表（店舗匿名）")'
 
 SUMMARY_COUNTER_RANGE = "A3"

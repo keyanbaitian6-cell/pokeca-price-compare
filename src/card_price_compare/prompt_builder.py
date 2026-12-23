@@ -17,7 +17,8 @@ from .market_analysis import (
 )
 
 
-TOOL_SITE_BASE_URL = "https://keyanbaitian6-cell.github.io/pokeca-price-compare/"
+# 計算ツールは tcg-profit-lab、買取相場表はこのリポジトリの Pages で公開する。
+TOOL_SITE_BASE_URL = "https://keyanbaitian6-cell.github.io/tcg-profit-lab/"
 
 # Default box selling assumptions aligned with site/js/calculators.js ITEM_TYPE_PRESETS.box.
 DEFAULT_BOX_MERCARI_FEE_RATE = 0.10
