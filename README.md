@@ -1,13 +1,13 @@
 # ポケカ未開封BOX 買取価格比較（v2.0）
 
-主要6店舗の公開買取価格表から未開封ポケモンカードBOXの価格を自動取得・名寄せし、**個人用の詳細比較Googleスプレッドシート**と、**完全店舗匿名の公開Web相場インデックス（GitHub Pages）**を日次更新します。元サイトへの購入・買取申込やログインは一切行いません。
+主要7店舗の公開買取価格表から未開封ポケモンカードBOXの価格を自動取得・名寄せし、**個人用の詳細比較Googleスプレッドシート**と、**完全店舗匿名の公開Web相場インデックス（GitHub Pages）**を日次更新します。元サイトへの購入・買取申込やログインは一切行いません。
 
 - 公開Web相場インデックス（店舗匿名・日次更新）: <https://keyanbaitian6-cell.github.io/pokeca-price-compare/market/>
 - 売却手取り計算ツール「トレカ損益ラボ」: <https://keyanbaitian6-cell.github.io/pokeca-price-compare/>
 - 2026年 価格表ソース調査＆再構築設計書: [docs/PRICE_LIST_DEEP_RESEARCH.md](docs/PRICE_LIST_DEEP_RESEARCH.md)
 - 対象サイト・名寄せ・運用判断の記録: [docs/DECISIONS.md](docs/DECISIONS.md)
 
-## 取得元（稼働6店舗＋一時中断1店舗）
+## 取得元（7店舗）
 
 | コード | 店舗名 | 種別 | 取得URL |
 |---|---|---|---|
@@ -17,9 +17,9 @@
 | `runto` | runto | 稼働中（静的HTML） | <https://runto666.com/product-category/card/> |
 | `rudeya` | 買取ルデヤ | 稼働中（静的HTML） | <https://kaitori-rudeya.com/category/detail/114> |
 | `somurie` | 買取ソムリエ | 稼働中（Playwright） | <https://somurie-kaitori.com/products?category=2&subcategory=7> |
-| `collect` | コレクト | **一時中断**（既定外） | <https://docs.google.com/spreadsheets/d/1uNtzhQBeiPmGR8rjqgwNdesCHbD4Nr6Y4ecZAjBE15g/htmlview> |
+| `collect` | コレクト | 稼働中（X投稿画像の文字認識・画像は手動で保存） | <https://x.com/collect_tendo> |
 
-コレクトの参照元シートは読み取り専用です。スクリプトはこのIDをGoogle出力先として拒否します（再開時は `--sources` に `collect` を追加してください）。
+コレクトは価格をXの画像だけで公開しているため、画像を自分でGoogleドライブの「コレクト画像」フォルダへ保存すると、次の更新で読み取ります（手順は [MANUAL_UPDATE_SETUP.md](MANUAL_UPDATE_SETUP.md) の9章）。手元で試す場合は `--sources collect --collect-image-dir 画像フォルダ` を使います（Tesseractと日本語データが必要です）。更新が止まった旧スプレッドシートは読み取り専用で、スクリプトはそのIDをGoogle出力先として拒否します。
 
 ## セットアップ
 
@@ -102,6 +102,7 @@ GitHub Actions（`.github/workflows/manual-update.yml`）がVercel Cron（毎日
 - `collectors/rudeya.py`: `article.pgrid-card`・`.product-card-price-value`・`.product-card-stopped`
 - `collectors/runto.py`: `li.product`・`.price`・`form.variations_form`
 - `collectors/somurie.py`: `.ant-card`
+- `collectors/collect_image.py`: 画像の配色・配置（幅1920px換算）、価格欄の見出し、`MAX_AGE_DAYS`、`OUTLIER_RATIO_RANGE`
 - `normalize.py` / `catalog.py`: 表記揺れ別名・公式BOX定価・シリーズ定義
 - `stores.py`: 店舗条件マスタ・公開禁止語リスト
 

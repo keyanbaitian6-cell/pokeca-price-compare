@@ -413,7 +413,7 @@ def test_no_shrink_tab_computes_shrink_penalty_against_shrink_wrapped_peak() -> 
     assert any("setBasicFilter" in req for req in reqs)
 
 
-def test_store_guide_tab_reflects_active_and_paused_stores() -> None:
+def test_store_guide_tab_reflects_active_and_missing_stores() -> None:
     raw = pd.DataFrame({"source": ["homura", "homura", "runto"]})
     guide = _store_guide_sheet_frame(raw)
 
@@ -421,7 +421,7 @@ def test_store_guide_tab_reflects_active_and_paused_stores() -> None:
     by_name = guide.set_index("店舗名")
     assert by_name.loc["買取ホムラ", "取得状態"] == "稼働中"
     assert by_name.loc["買取ホムラ", "今回取得件数"] == 2
-    assert by_name.loc["コレクト", "取得状態"] == "一時中断"
+    assert by_name.loc["コレクト", "取得状態"] == "未取得"
 
 
 def test_comparison_tab_computes_previous_price_deltas(comparison: pd.DataFrame) -> None:
@@ -714,7 +714,7 @@ def test_ensure_summary_sheet_writes_all_sources_and_unmerges_legacy_rows() -> N
     assert by_store["買取ホムラ"][1:4] == ["稼働中", 2, "○"]
     assert by_store["トレカプロ"][1:4] == ["稼働中", 1, "×"]
     assert by_store["森森買取"][1:3] == ["未取得", 0]
-    assert by_store["コレクト"][1:4] == ["一時中断", 0, "○"]
+    assert by_store["コレクト"][1:4] == ["未取得", 0, "○"]
     assert summary.cleared_ranges == [["A22:F30"]]
     # First batch unmerges legacy merged rows below row 9 (e.g. old A14:F14).
     assert "unmergeCells" in spreadsheet.batches[0]["requests"][0]

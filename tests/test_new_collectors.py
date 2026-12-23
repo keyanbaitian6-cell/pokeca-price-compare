@@ -163,8 +163,7 @@ def test_normalize_and_catalog_cross_store_aliases() -> None:
 
 def test_store_registry_and_multi_store_comparison_metrics() -> None:
     assert len(STORE_REGISTRY) == len(ALL_SOURCE_ORDER) == 7
-    assert "collect" not in DEFAULT_SOURCES
-    assert len(DEFAULT_SOURCES) == 6
+    assert DEFAULT_SOURCES == ALL_SOURCE_ORDER
 
     raw_df = pd.DataFrame(
         [

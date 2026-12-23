@@ -14,13 +14,16 @@ def test_parse_collect_box_columns() -> None:
     assert boxes[1].condition == "no_shrink"
 
 
-def test_default_cli_sources_pause_collect() -> None:
+def test_default_cli_sources_include_collect() -> None:
     from card_price_compare.cli import build_parser
     from card_price_compare.stores import DEFAULT_SOURCES
 
     args = build_parser().parse_args([])
     parsed_sources = args.sources.split(",")
     assert parsed_sources == list(DEFAULT_SOURCES)
-    assert "collect" not in parsed_sources
-    assert set(parsed_sources) == {"homura", "tcgpro", "morimori", "runto", "rudeya", "somurie"}
+    # collect must stay last: its outlier check compares against every other store.
+    assert parsed_sources[-1] == "collect"
+    assert set(parsed_sources) == {
+        "homura", "tcgpro", "morimori", "runto", "rudeya", "somurie", "collect"
+    }
 

@@ -9,7 +9,9 @@ description = "Compare sealed Pokemon card buyback prices across Japanese stores
 requires-python = ">=3.10"
 dependencies = [
   "beautifulsoup4>=4.12,<5",
+  "numpy>=1.26,<3",
   "pandas>=2.2,<4",
+  "pillow>=10.4,<14",
   "playwright>=1.50,<2",
   "requests>=2.32,<3",
 ]

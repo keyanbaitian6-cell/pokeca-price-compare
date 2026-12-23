@@ -1788,7 +1788,7 @@ def _summary_source_rows(raw: pd.DataFrame | None = None) -> list[list[object]]:
     )
     rows.append(
         [
-            "※ 片方のみ状態不明の比較は「比較」タブの注意列に黄色で「状態推定」と表示しています（コレクトは一時中断中）。",
+            "※ 片方のみ状態不明の比較は「比較」タブの注意列に黄色で「状態推定」と表示しています。",
             "",
             "",
             "",

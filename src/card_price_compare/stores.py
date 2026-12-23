@@ -102,14 +102,14 @@ STORE_REGISTRY: tuple[StoreInfo, ...] = (
     StoreInfo(
         code="collect",
         label="コレクト",
-        url="https://docs.google.com/spreadsheets/d/1uNtzhQBeiPmGR8rjqgwNdesCHbD4Nr6Y4ecZAjBE15g/htmlview",
-        default_enabled=False,
+        url="https://x.com/collect_tendo",
+        default_enabled=True,
         shipping_rule="公式案内（X）を確認",
         price_lock_rule="公式案内（X）を確認",
         transfer_fee="公式案内（X）を確認",
         payout_speed="公式案内（X）を確認",
         no_shrink_supported=True,
-        notes="スプレッドシート更新停止に伴い既定取得を一時中断中（--sources collect で手動再開可）。",
+        notes="Xの価格画像をGoogleドライブの「コレクト画像」フォルダに入れると取り込みます（画像の更新日から3日間有効）。",
         forbidden_terms=("コレクト", "collect_sheet", "collect_tendo"),
     ),
 )
