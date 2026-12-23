@@ -3,65 +3,164 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>オリパ還元率・期待値・爆死確率シミュレーター（運試しガチャ付）｜トレカ損益ラボ</title>
-  <meta name="description" content="オリパの1口価格・総口数・当たり本数から、販売相場ベースとリアル現金化ベースの還元率、アド確率、爆死確率を超幾何分布で厳密計算。10連運試しシミュレーター付き。">
+  <title>オリパの還元率・期待値・爆死率計算機（ガチャ体験つき）｜トレカ損益ラボ</title>
+  <meta name="description" content="オリパの1口価格・総口数・当たり枠から、還元率と期待値、全部ハズレ（爆死）の確率を無料で計算。売って現金にしたときに平均でいくら損得が出るかと、引いた場合のガチャ体験もできます。">
   <link rel="canonical" href="https://keyanbaitian6-cell.github.io/pokeca-price-compare/oripa.html">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="theme-color" content="#0C6B53">
 
   <meta property="og:site_name" content="トレカ損益ラボ">
-  <meta property="og:title" content="オリパ還元率・期待値・爆死確率シミュレーター｜トレカ損益ラボ">
-  <meta property="og:description" content="引く前にそのオリパの「実質還元率」と「爆死率」を厳密計算。10連運試しガチャでブレを体感！">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="そのオリパ、引くと平均いくら損する？">
+  <meta property="og:description" content="還元率・期待値・爆死率を計算。売って現金にした場合の損益まで分かります。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://keyanbaitian6-cell.github.io/pokeca-price-compare/oripa.html">
-  <meta property="og:image" content="https://keyanbaitian6-cell.github.io/pokeca-price-compare/assets/ogp.jpg">
+  <meta property="og:image" content="https://keyanbaitian6-cell.github.io/pokeca-price-compare/assets/ogp-oripa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="トレカ損益ラボ。オリパの還元率・爆死率計算">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://keyanbaitian6-cell.github.io/pokeca-price-compare/assets/ogp-oripa.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=Plus+Jakarta+Sans:wght@600..700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=Plus+Jakarta+Sans:wght@600..700&display=swap"></noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "オリパの還元率・爆死率計算",
+    "url": "https://keyanbaitian6-cell.github.io/pokeca-price-compare/oripa.html",
+    "description": "オリパの1口価格・総口数・当たり枠から、還元率と期待値、全部ハズレ（爆死）の確率を無料で計算。売って現金にしたときに平均でいくら損得が出るかと、引いた場合のガチャ体験もできます。",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ja",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "オリパの還元率はどう計算しますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "「当たりの評価額×本数」とハズレの最低保証額をすべて足し、「1口価格×総口数」で割ります。1口1,000円・総口数100口で中身の合計が98,200円なら、還元率は98.2%です。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "還元率が高いのに損をするのはなぜですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "還元率は、カードを店の販売価格で数えていることが多いためです。買取やフリマで売ると、手数料や査定の差で手元に残る額は減ります。このツールは現金化の掛け率を80%として計算し、スライダーで変えられます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "爆死率（全部ハズレの確率）はどう計算していますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "引いたくじを戻さない前提（非復元抽出）で計算しています。100口のうち当たりが16口のオリパを5口引くと、すべてハズレになる確率は「84/100×83/99×82/98×81/97×80/96」で約41%です。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "途中まで引かれたオリパでも使えますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "残り口数と、残っている当たりの本数が分かれば使えます。総口数の欄に残り口数を入れ、当たり枠の本数を残っている数に直してください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "何口引けば当たりますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "「購入口数ごとの確率」の表で、当たりが1回以上出る確率を口数ごとに確認できます。口数を増やすと当たる確率は上がりますが、還元率が100%を下回るオリパでは、平均の損失額も大きくなります。"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "トレカ損益ラボ",
+        "item": "https://keyanbaitian6-cell.github.io/pokeca-price-compare/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "オリパの還元率・爆死率計算",
+        "item": "https://keyanbaitian6-cell.github.io/pokeca-price-compare/oripa.html"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ移動</a>
   <div id="prDisclosureBar" class="pr-bar" hidden>
     <div class="container pr-bar-inner">
       <span class="pr-tag">PR</span>
-      <span>当サイトはアフィリエイト広告を含みます。計算ロジックは中立に算出しています。</span>
+      <span>当サイトはアフィリエイト広告を含みます。広告の有無で計算結果は変わりません。</span>
     </div>
   </div>
 
   <header class="site-header">
     <div class="container header-top">
-      <a class="brand-link" href="./index.html">
+      <a class="brand-link" href="./">
         <img class="brand-mark" src="./assets/favicon.svg" alt="" width="28" height="28">
         <span class="brand-name">トレカ損益ラボ</span>
       </a>
-      <span class="verified-pill">超幾何分布（非復元）</span>
+      <span class="verified-pill">登録不要・無料</span>
     </div>
     <div class="tool-tabs-wrap">
-      <nav class="container tool-tabs" aria-label="計算ツール切替">
-        <a class="tool-tab-link" data-page="home" href="./index.html">売却比較</a>
+      <nav class="container tool-tabs" aria-label="ツール切替">
+        <a class="tool-tab-link" data-page="home" href="./">売却比較</a>
+        <a class="tool-tab-link" data-page="market" href="./market/">BOX相場</a>
         <a class="tool-tab-link" data-page="psa" href="./psa.html">PSA鑑定</a>
-        <a class="tool-tab-link" data-page="oripa" href="./oripa.html">オリパ</a>
+        <a class="tool-tab-link" data-page="oripa" href="./oripa.html" aria-current="page">オリパ</a>
         <a class="tool-tab-link" data-page="portfolio" href="./portfolio.html">BOX管理</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main" class="container">
     <div class="tool-header">
       <div>
-        <h1>オリパ還元率・期待値・爆死確率シミュレーター</h1>
-        <p class="tool-lead">1口価格と総口数を入れるだけ。リアル現金化ベースの実質還元率と爆死確率を厳密計算。</p>
+        <h1>オリパの還元率・期待値・爆死率計算</h1>
+        <p class="tool-lead">引く前に、平均でいくら損得が出るかを確かめられます。</p>
       </div>
     </div>
+    <noscript>
+      <p class="noscript-note">このページの計算にはJavaScriptを使います。ブラウザの設定で有効にしてください。</p>
+    </noscript>
 
     <div class="calc-grid">
-      <section class="card" aria-label="オリパ入力">
-        <div class="segment-row segment-row-3" role="group" aria-label="オリパプリセット">
-          <button type="button" class="segment-btn is-active" data-oripa-preset="mild">王道マイルド</button>
-          <button type="button" class="segment-btn" data-oripa-preset="nibuichi">ニブイチ系</button>
-          <button type="button" class="segment-btn" data-oripa-preset="highrisk">高額ハイリスク</button>
+      <section class="card" aria-label="オリパの設定">
+        <div class="segment-row segment-row-3" role="group" aria-label="設定例">
+          <button type="button" class="segment-btn is-active" data-oripa-preset="mild" aria-pressed="true">王道マイルド</button>
+          <button type="button" class="segment-btn" data-oripa-preset="nibuichi" aria-pressed="false">ニブイチ系</button>
+          <button type="button" class="segment-btn" data-oripa-preset="highrisk" aria-pressed="false">高額ハイリスク</button>
         </div>
 
         <div class="primary-inputs-3">
@@ -87,164 +186,230 @@
             </div>
           </div>
         </div>
+        <p id="oripaDrawNote" class="field-error" role="status" hidden></p>
 
-        <details class="settings-accordion">
+        <details class="settings-accordion" data-open-on-desktop>
           <summary>
             <span id="oripaSettingsSummary" class="settings-summary-text">当たり16口・最低保証300円・現金化80%</span>
             <span class="settings-toggle-label">当たり枠を編集</span>
           </summary>
           <div class="settings-body">
+            <div class="card-head">
+              <span class="settings-subtitle">当たり枠（名前・1枚の評価額・本数）</span>
+              <button id="addPrizeBtn" class="btn btn-secondary btn-sm" type="button">＋ 枠を追加</button>
+            </div>
+            <div id="oripaPrizeList"></div>
+
             <div class="field">
-              <label class="field-label" for="oripaMissValue">ハズレ枠の最低保証額</label>
+              <label class="field-label" for="oripaMissValue">ハズレの最低保証額</label>
               <div class="input-box">
-                <input id="oripaMissValue" class="input-control has-suffix num" type="number" inputmode="numeric" min="0" step="50" value="300">
-                <span class="input-suffix">円</span>
-              </div>
-              <div id="oripaMissCountNote" class="kpi-meta" style="margin-top:5px;"></div>
+                  <input id="oripaMissValue" class="input-control has-suffix num" type="number" inputmode="numeric" min="0" step="50" value="300">
+                  <span class="input-suffix">円</span>
+                </div>
+              <p id="oripaMissCountNote" class="kpi-meta"></p>
             </div>
 
             <div class="field">
               <div class="range-header">
-                <label class="field-label" for="oripaCashoutRate" style="margin:0;">売却時の現金化掛け率</label>
+                <label class="field-label" for="oripaCashoutRate">売ったときに残る割合（現金化率）</label>
                 <span id="oripaCashoutRateLabel" class="range-value">80%</span>
               </div>
               <input id="oripaCashoutRate" class="range-control" type="range" min="50" max="100" step="5" value="80">
             </div>
-
-            <div class="card-head" style="margin-top:14px;margin-bottom:8px;">
-              <span style="font-size:0.84rem;font-weight:700;">当たり枠（賞名 / 評価額 / 本数）</span>
-              <button id="addPrizeBtn" class="btn btn-secondary btn-sm" type="button">＋ 枠を追加</button>
-            </div>
-            <div id="oripaPrizeList"></div>
           </div>
         </details>
       </section>
 
-      <section class="card card-sticky" aria-label="オリパ結果">
+      <section class="card card-sticky" aria-label="計算結果">
         <div id="oripaVerdictBox" class="verdict-card">
           <div class="verdict-top">
             <span id="oripaVerdictKicker" class="verdict-kicker">計算結果</span>
           </div>
-          <h2 id="oripaVerdictHeadline" class="verdict-headline">—</h2>
+          <h2 id="oripaVerdictHeadline" class="verdict-headline" aria-live="polite">—</h2>
           <p id="oripaVerdictSub" class="verdict-sub"></p>
         </div>
 
         <div class="kpi-row">
           <div class="kpi-box">
-            <div class="kpi-label">販売相場ベース還元率</div>
+            <div class="kpi-label">還元率（店の販売価格で計算）</div>
             <div id="oripaReturnRate" class="kpi-value num">—</div>
             <div id="oripaEvMeta" class="kpi-meta">—</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">現金化ベース実質還元率</div>
+            <div class="kpi-label">還元率（売って現金にした場合）</div>
             <div id="oripaCashoutReturn" class="kpi-value num is-gold">—</div>
-            <div class="kpi-meta">買取・フリマ売却後の水準</div>
+            <div class="kpi-meta">買取やフリマで売ったあとの目安</div>
           </div>
         </div>
 
         <div class="kpi-row-3">
           <div class="kpi-box">
-            <div class="kpi-label">1回以上アド率</div>
-            <div id="oripaProbAd" class="kpi-value num is-positive">—</div>
+            <div class="kpi-label">当たり1回以上</div>
+            <div id="oripaProbAd" class="kpi-value num">—</div>
+            <div id="oripaProbAdMeta" class="kpi-meta"></div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">全外れ（爆死）率</div>
+            <div class="kpi-label">全部ハズレ（爆死）</div>
             <div id="oripaProbAllMiss" class="kpi-value num">—</div>
+            
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">トップ賞確率</div>
+            <div class="kpi-label">トップ賞</div>
             <div id="oripaProbTop" class="kpi-value num is-gold">—</div>
+            
           </div>
         </div>
 
         <div class="breakeven-strip">
-          <strong>運試しミニガチャ（設定確率で非復元テスト）</strong>
-          <div class="action-row" style="margin-top:8px;">
-            <button id="gachaDraw1Btn" class="btn btn-primary btn-sm" type="button">1回引く</button>
-            <button id="gachaDraw5Btn" class="btn btn-secondary btn-sm" type="button">5連を引く</button>
-            <button id="gachaDraw10Btn" class="btn btn-gold btn-sm" type="button">10連を引く</button>
+          <strong>試しに引いてみる</strong>
+          <div class="action-row">
+            <button id="gachaDraw1Btn" class="btn btn-secondary btn-sm" type="button">1口引く</button>
+            <button id="gachaDraw5Btn" class="btn btn-secondary btn-sm" type="button">5口引く</button>
+            <button id="gachaDraw10Btn" class="btn btn-primary btn-sm" type="button">10口引く</button>
           </div>
-          <p id="gachaSummary" class="kpi-meta" style="margin:8px 0 0;"></p>
+          <p id="gachaSummary" class="kpi-meta" role="status"></p>
           <div id="gachaResults" class="gacha-results"></div>
         </div>
 
+        <div id="oripaRecBox" class="rec-box"></div>
+
         <div class="action-row">
           <a id="oripaShareBtn" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Xでシェア</a>
-          <button id="oripaCopyBtn" class="btn btn-secondary btn-sm" type="button">結果をコピー</button>
-          <span id="oripaCopyToast" class="copy-toast" role="status" aria-live="polite"></span>
+          <button id="oripaCopyBtn" class="btn btn-secondary btn-sm" type="button">結果とリンクをコピー</button>
+          <span id="oripaCopyToast" class="copy-toast" role="status"></span>
         </div>
-
-        <div id="oripaRecBox" class="rec-box"></div>
       </section>
     </div>
 
     <section class="section-block" aria-labelledby="oripaDrawTableTitle">
       <div class="section-heading">
-        <h2 id="oripaDrawTableTitle">購入口数別 確率＆期待値シミュレーション</h2>
+        <h2 id="oripaDrawTableTitle">購入口数ごとの確率</h2>
       </div>
       <div class="table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>購入口数</th>
-              <th class="num-cell">必要資金</th>
-              <th class="num-cell">期待獲得額</th>
-              <th class="num-cell">1回以上アド</th>
-              <th class="num-cell">全外れ(爆死)</th>
-              <th class="num-cell">トップ賞</th>
+              <th scope="col">口数</th>
+              <th scope="col" class="num-cell">使うお金</th>
+              <th scope="col" class="num-cell col-optional">戻る平均額（現金化）</th>
+              <th scope="col" class="num-cell">当たり1回以上</th>
+              <th scope="col" class="num-cell">全部ハズレ</th>
+              <th scope="col" class="num-cell col-optional">トップ賞</th>
             </tr>
           </thead>
           <tbody id="oripaDrawTableBody"></tbody>
         </table>
       </div>
+      <p class="table-note">「当たり」は、評価額が1口価格以上の枠を指します。</p>
     </section>
 
     <div class="ad-slot" data-ad-slot="midContent" hidden></div>
 
     <article class="content-section">
-      <h2>オリパの「還元率98%」に潜む2つの落とし穴</h2>
+      <h2>還元率の数字だけで選ばない</h2>
+      <p>
+        還元率98%と書かれたオリパでも、当たったカードを売ると手元に残るのは80%前後になることがあります。さらに、還元率が同じでも、トップ賞1口に金額が集まっているほど、多くの人は平均より大きく負けます。
+      </p>
+      <p>引く前に、次の3つを確かめてください。</p>
       <ul>
-        <li><strong>販売価格と現金化価格のギャップ</strong>：ショップの販売表記ベースで還元率98%でも、買取やフリマで現金化すると実質75〜80%前後になるのが一般的です。</li>
-        <li><strong>超高額1点偏重による高い爆死率</strong>：トップ賞1口に予算の大部分が集中しているオリパは、期待値が高く見えても購入者の大半が大幅なマイナスになります。まずは上の10連ガチャで収支のブレを体感してから予算を決めましょう。</li>
+        <li><strong>総口数と残り口数</strong>：書かれていないと、確率を計算できません。</li>
+        <li><strong>当たり枠の本数と評価額</strong>：トップ賞だけでなく、中くらいの当たりが何本あるかを見ます。</li>
+        <li><strong>最低保証</strong>：ハズレでも必ず戻る額です。1口価格との差が、ハズレ1回の損になります。</li>
       </ul>
+
+      <h3>よくある質問</h3>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>オリパの還元率はどう計算しますか？</summary>
+          <p>「当たりの評価額×本数」とハズレの最低保証額をすべて足し、「1口価格×総口数」で割ります。1口1,000円・総口数100口で中身の合計が98,200円なら、還元率は98.2%です。</p>
+        </details>
+        <details class="faq-item">
+          <summary>還元率が高いのに損をするのはなぜですか？</summary>
+          <p>還元率は、カードを店の販売価格で数えていることが多いためです。買取やフリマで売ると、手数料や査定の差で手元に残る額は減ります。このツールは現金化の掛け率を80%として計算し、スライダーで変えられます。</p>
+        </details>
+        <details class="faq-item">
+          <summary>爆死率（全部ハズレの確率）はどう計算していますか？</summary>
+          <p>引いたくじを戻さない前提（非復元抽出）で計算しています。100口のうち当たりが16口のオリパを5口引くと、すべてハズレになる確率は「84/100×83/99×82/98×81/97×80/96」で約41%です。</p>
+        </details>
+        <details class="faq-item">
+          <summary>途中まで引かれたオリパでも使えますか？</summary>
+          <p>残り口数と、残っている当たりの本数が分かれば使えます。総口数の欄に残り口数を入れ、当たり枠の本数を残っている数に直してください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>何口引けば当たりますか？</summary>
+          <p>「購入口数ごとの確率」の表で、当たりが1回以上出る確率を口数ごとに確認できます。口数を増やすと当たる確率は上がりますが、還元率が100%を下回るオリパでは、平均の損失額も大きくなります。</p>
+        </details>
+      </div>
     </article>
+
+    <section class="section-block" aria-labelledby="otherToolsTitle">
+      <div class="section-heading">
+        <h2 id="otherToolsTitle">あわせて使えるツール</h2>
+      </div>
+      <div class="related-tools">
+        <a class="related-card" href="./sell-compare.html">
+          <div>
+            <h3>フリマと買取店の手取り比較</h3>
+            <p>手数料と送料を引いた手取りを、6つのフリマと買取店で比べます。</p>
+          </div>
+          <span class="related-cta">手取りを比べる →</span>
+        </a>
+        <a class="related-card" href="./market/">
+          <div>
+            <h3>未開封BOXの買取相場</h3>
+            <p>複数の買取店の価格を毎日集計。参考高値・定価比・30日の推移をBOXごとに確認できます。</p>
+          </div>
+          <span class="related-cta">相場を見る →</span>
+        </a>
+        <a class="related-card" href="./psa.html">
+          <div>
+            <h3>PSA鑑定の損益計算</h3>
+            <p>鑑定料と送料を含めて、PSA10が何%取れれば黒字になるかを計算します。</p>
+          </div>
+          <span class="related-cta">鑑定の損益を見る →</span>
+        </a>
+      </div>
+    </section>
   </main>
 
-  <div id="oripaStickyBar" class="sticky-verdict-bar" role="status" aria-live="polite">
+  <div id="oripaStickyBar" class="sticky-verdict-bar" aria-hidden="true">
     <div>
       <div id="oripaStickyTitle" class="sticky-verdict-text">—</div>
       <span id="oripaStickySub" class="sticky-verdict-sub"></span>
     </div>
-    <button type="button" class="sticky-jump-btn" data-sticky-jump>結果へ ↑</button>
+    <button type="button" class="sticky-jump-btn" data-sticky-jump tabindex="-1">結果へ ↑</button>
   </div>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-title">トレカ損益ラボ（TCG Profit Lab）</p>
-          <p style="margin:0;">ポケカ・トレカの売却手取り、PSA鑑定、オリパ期待値、BOX資産管理を無料で計算できるWebツール集です。</p>
+          <p class="footer-title">トレカ損益ラボ</p>
+          <p class="footer-about">ポケカ・トレカを売る前、鑑定に出す前、オリパを引く前に損益を確かめられる無料の計算ツール集です。会員登録は不要で、入力した内容はお使いのブラウザの外に送りません。</p>
         </div>
         <div>
-          <p class="footer-title">計算ツール</p>
+          <p class="footer-title">ツール</p>
           <ul class="footer-links">
-            <li><a href="./sell-compare.html">フリマ vs 買取店 手取り比較</a></li>
-            <li><a href="./psa.html">PSA鑑定 損益シミュレーター</a></li>
-            <li><a href="./oripa.html">オリパ還元率・爆死確率計算機</a></li>
-            <li><a href="./portfolio.html">未開封BOX・カード資産管理</a></li>
+            <li><a href="./sell-compare.html">フリマと買取店の手取り比較</a></li>
+            <li><a href="./market/">未開封BOXの買取相場</a></li>
+            <li><a href="./psa.html">PSA鑑定の損益計算</a></li>
+            <li><a href="./oripa.html">オリパの還元率・爆死率計算</a></li>
+            <li><a href="./portfolio.html">保有BOX・カードの損益管理</a></li>
           </ul>
         </div>
         <div>
           <p class="footer-title">サイト情報</p>
           <ul class="footer-links">
+            <li><a href="./about.html">運営者情報・計算の根拠</a></li>
             <li><a href="./privacy.html">プライバシーポリシー・免責事項</a></li>
+            <li><a data-contact-link href="https://github.com/keyanbaitian6-cell/pokeca-price-compare/issues" target="_blank" rel="noopener noreferrer">お問い合わせ</a></li>
             <li><a data-x-link href="#" target="_blank" rel="noopener noreferrer" hidden>公式X</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span data-site-operator>トレカ損益ラボ運営</span></span>
-        <span>最終更新: <span data-site-updated>2026-11-26</span></span>
+        <span>最終更新 <span data-site-updated>2026-12-23</span></span>
       </div>
     </div>
   </footer>

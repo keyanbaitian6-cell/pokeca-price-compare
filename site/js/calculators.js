@@ -1,9 +1,12 @@
 /**
  * トレカ損益ラボ — 純粋計算エンジン（ES Module）
- * 2026年11月 公式手数料・送料・PSA日本支社料金準拠。外部依存ゼロ・APIキー不要。
+ * 2026年12月時点の手数料・送料・PSA日本支社料金に準拠。外部依存ゼロ・APIキー不要。
  */
 
-export const DATA_VERIFIED_LABEL = '2026年11月 公式確認';
+export const DATA_VERIFIED_LABEL = '2026年12月';
+
+/** 入力できる金額の上限（9億9,999万9,999円）。桁あふれで画面が崩れるのを防ぐ */
+export const MAX_YEN = 999_999_999;
 
 export const PLATFORM_PRESETS = [
   {
@@ -32,7 +35,13 @@ export const PLATFORM_PRESETS = [
     name: 'スニダン',
     feeRate: 0.095,
     withdrawalFee: 200,
-    note: '販売手数料9.5%〜7.0%・振込200円（真贋鑑定付き）',
+    // 20万円超は価格を区切りの額まで切り下げてから料率を掛ける。振込は3万円以上で300円
+    feeModel: 'snkrdunk',
+    withdrawalTiers: [
+      { from: 0, fee: 200 },
+      { from: 30000, fee: 300 },
+    ],
+    note: '販売手数料9.5%〜7.0%（会員ランク制）・振込200円（3万円以上300円）・真贋鑑定付き',
   },
   {
     id: 'yahoo_auction',
@@ -97,65 +106,93 @@ export const SHIPPING_PRESETS = [
   { id: 'yupacket', label: 'ゆうパケット（230円・A4/厚さ3cm）', shortLabel: 'ゆうパケット 230円', cost: 230 },
   { id: 'takkyubin_compact', label: '宅急便コンパクト（450円＋専用BOX70円＝520円）', shortLabel: 'コンパクト 520円', cost: 520 },
   { id: 'yupacket_plus', label: 'ゆうパケットプラス（455円＋専用箱65円＝520円）', shortLabel: 'プラス 520円', cost: 520 },
+  { id: 'eco_mercari', label: 'エコメルカリ便（730円・160サイズ/10kgまで・対象地域のみ）', shortLabel: 'エコメルカリ便 730円', cost: 730 },
   { id: 'takkyubin_60', label: '宅急便 60サイズ（750円）', shortLabel: '宅急便60 750円', cost: 750 },
   { id: 'takkyubin_80', label: '宅急便 80サイズ（850円）', shortLabel: '宅急便80 850円', cost: 850 },
   { id: 'custom', label: 'カスタム送料（直接入力）', shortLabel: 'カスタム送料', cost: null },
 ];
 
 /**
- * 2026年11月 PSA日本支社 公式サービスレベル基準
+ * PSA日本支社 サービスレベル（2026年12月2日改定後）
+ * maxValue は申告価格（鑑定後の想定価値）の上限。
  */
 export const PSA_PLAN_PRESETS = [
   {
     id: 'jp_value',
-    label: 'PSA日本支社 バリュー（5,980円｜申告8万円以下・目安24週）',
-    shortLabel: 'バリュー 5,980円',
-    fee: 5980,
+    label: 'バリュー 4,980円（8万円以下）',
+    name: 'バリュー',
+    fee: 4980,
     maxValue: 80000,
-    eta: '約120営業日（約24週間）',
-  },
-  {
-    id: 'jp_standard',
-    label: 'PSA日本支社 スタンダード（9,980円｜申告15万円以下・目安20週）',
-    shortLabel: 'スタンダード 9,980円',
-    fee: 9980,
-    maxValue: 150000,
     eta: '約100営業日（約20週間）',
   },
   {
-    id: 'jp_priority',
-    label: 'PSA日本支社 プライオリティ（11,980円｜申告25万円以下・目安16週）',
-    shortLabel: 'プライオリティ 11,980円',
-    fee: 11980,
-    maxValue: 250000,
+    id: 'jp_standard',
+    label: 'スタンダード 9,980円（15万円以下）',
+    name: 'スタンダード',
+    fee: 9980,
+    maxValue: 150000,
     eta: '約80営業日（約16週間）',
   },
   {
+    id: 'jp_priority',
+    label: 'プライオリティ 11,980円（25万円以下）',
+    name: 'プライオリティ',
+    fee: 11980,
+    maxValue: 250000,
+    eta: '約60営業日（約12週間）',
+  },
+  {
     id: 'jp_express',
-    label: 'PSA日本支社 エクスプレス（29,980円｜申告40万円以下・目安5週）',
-    shortLabel: 'エクスプレス 29,980円',
+    label: 'エクスプレス 29,980円（40万円以下）',
+    name: 'エクスプレス',
     fee: 29980,
     maxValue: 400000,
     eta: '約25営業日（約5週間）',
   },
   {
+    id: 'jp_bulk',
+    label: 'バルク 3,980円（会員限定・15枚〜）',
+    name: 'バルク',
+    fee: 3980,
+    maxValue: 80000,
+    minCards: 15,
+    membersOnly: true,
+    eta: '約120営業日（約24週間）',
+  },
+  {
     id: 'proxy_est',
-    label: '鑑定代行プラン目安（4,000円｜業者・為替で変動）',
-    shortLabel: '代行目安 4,000円',
-    fee: 4000,
+    label: '鑑定代行の目安 5,000円',
+    name: '鑑定代行（目安）',
+    fee: 5000,
     maxValue: 80000,
     eta: '業者により変動',
   },
   {
     id: 'custom',
-    label: 'カスタム鑑定料（直接入力）',
-    shortLabel: 'カスタム',
+    label: '鑑定料を直接入力',
+    name: 'カスタム',
     fee: null,
     maxValue: null,
     eta: '—',
   },
 ];
 
+/**
+ * PSA10の想定価格が選択プランの申告上限を超えていないか確認し、超える場合は収まる最安プランを返す
+ */
+export function checkPsaPlanLimit(planId, expectedValue) {
+  const plan = PSA_PLAN_PRESETS.find((p) => p.id === planId);
+  const value = clampYen(expectedValue);
+  if (!plan || plan.maxValue === null || value <= plan.maxValue) {
+    return { isOver: false, maxValue: plan?.maxValue ?? null, suggestedPlan: null };
+  }
+  const suggestedPlan =
+    PSA_PLAN_PRESETS.filter((p) => p.id.startsWith('jp_') && !p.membersOnly && p.maxValue >= value)
+      .sort((x, y) => x.fee - y.fee)[0] || null;
+  return { isOver: true, maxValue: plan.maxValue, suggestedPlan };
+}
+
+/** 相場データを読み込めないときに使う、BOX名の入力候補 */
 export const POPULAR_POKECA_BOXES = [
   'ポケモンカード151',
   'テラスタルフェスex',
@@ -181,46 +218,123 @@ function clampNumber(value, min = 0, max = Number.POSITIVE_INFINITY) {
   return Math.min(Math.max(n, min), max);
 }
 
+function clampYen(value) {
+  return Math.round(clampNumber(value, 0, MAX_YEN));
+}
+
+/** 浮動小数の誤差（1000×2.9% が 28.999… になる等）を除いてから1円未満を切り捨てる */
+function floorYen(value) {
+  return Math.floor(Number(value.toPrecision(13)));
+}
+
+/** スニダンの手数料計算の基準額。20万円超は10万円、100万円超は100万円、500万円超は500万円単位に切り下げ */
+function snkrdunkFeeBase(price) {
+  if (price <= 200000) return price;
+  const unit = price <= 1000000 ? 100000 : price <= 5000000 ? 1000000 : 5000000;
+  return Math.floor(price / unit) * unit;
+}
+
+/** 販売手数料（1円未満切り捨て） */
+export function calcPlatformFee(price, feeRate, feeModel = 'flat') {
+  const base = feeModel === 'snkrdunk' ? snkrdunkFeeBase(price) : price;
+  return floorYen(base * feeRate);
+}
+
+/** 振込手数料。振込額で変わるサービスは amount（振込申請する額）で判定 */
+export function getWithdrawalFee(platform, amount = 0) {
+  if (!platform) return 0;
+  const tiers = platform.withdrawalTiers;
+  if (!tiers) return platform.withdrawalFee;
+  return tiers.reduce((fee, tier) => (amount >= tier.from ? tier.fee : fee), tiers[0].fee);
+}
+
 /**
  * 切り捨て手数料を考慮した正確な損益分岐出品価格を求める
- * P - Math.floor(P * feeRate) - fixedCosts >= targetNet
+ * P - fee(P) - fixedCosts >= targetNet を満たす最小の P
  */
-export function solveBreakEvenSellingPrice(targetNet, feeRate, fixedCosts = 0) {
+export function solveBreakEvenSellingPrice(targetNet, feeRate, fixedCosts = 0, feeModel = 'flat') {
   const rate = clampNumber(feeRate, 0, 0.99);
   const required = targetNet + fixedCosts;
   if (required <= 0) return 0;
 
   let price = Math.ceil(required / (1 - rate));
-  while (price > 0 && (price - 1) - Math.floor((price - 1) * rate) - fixedCosts >= targetNet) {
+  while (price > 0 && price - 1 - calcPlatformFee(price - 1, rate) >= required) {
     price -= 1;
   }
-  while (price - Math.floor(price * rate) - fixedCosts < targetNet) {
+  while (price - calcPlatformFee(price, rate) < required) {
     price += 1;
   }
+  if (feeModel !== 'snkrdunk' || price <= 200000) return price;
+
+  // 階段状の手数料：区切りの低い方から順に、条件を満たす最小価格を探す
+  let base = 200000;
+  while (base < MAX_YEN * 20) {
+    const unit = base < 1000000 ? 100000 : base < 5000000 ? 1000000 : 5000000;
+    const lowest = base === 200000 ? 200001 : base;
+    const candidate = Math.max(lowest, required + floorYen(base * rate));
+    if (candidate < base + unit) return candidate;
+    base += unit;
+  }
   return price;
+}
+
+/** 1サービス分の手取り内訳 */
+function calcPlatformNet(price, platform, feeRate, sellingCosts, includeWithdrawalFee) {
+  const fee = calcPlatformFee(price, feeRate, platform?.feeModel);
+  const balance = price - fee;
+  const withdrawalFee = includeWithdrawalFee ? getWithdrawalFee(platform, balance) : 0;
+  return { fee, withdrawalFee, net: balance - sellingCosts - withdrawalFee };
+}
+
+/** 買取の手取りに並ぶ最低出品価格 */
+function solvePlatformBreakEven(targetNet, platform, feeRate, sellingCosts, includeWithdrawalFee) {
+  const withdrawalFee = includeWithdrawalFee
+    ? getWithdrawalFee(platform, targetNet + sellingCosts + getWithdrawalFee(platform, 0))
+    : 0;
+  return solveBreakEvenSellingPrice(
+    targetNet,
+    feeRate,
+    sellingCosts + withdrawalFee,
+    platform?.feeModel
+  );
 }
 
 /**
  * ツール1: フリマ vs 買取店 手取り・損益分岐点・値下げ交渉シミュレーター計算
  */
 export function calculateSellComparison(input) {
-  const fleaPrice = Math.round(clampNumber(input.fleaPrice, 0));
+  const fleaPrice = clampYen(input.fleaPrice);
   const platformFeeRate = clampNumber(input.platformFeeRate, 0, 0.95);
-  const shippingCost = Math.round(clampNumber(input.shippingCost, 0));
-  const packingCost = Math.round(clampNumber(input.packingCost, 0));
+  const shippingCost = clampYen(input.shippingCost);
+  const packingCost = clampYen(input.packingCost);
   const includeWithdrawalFee = Boolean(input.includeWithdrawalFee);
-  const withdrawalFee = includeWithdrawalFee
-    ? Math.round(clampNumber(input.withdrawalFee ?? 200, 0))
-    : 0;
-  const buybackPrice = Math.round(clampNumber(input.buybackPrice, 0));
-  const buybackCost = Math.round(clampNumber(input.buybackCost, 0));
-  const purchaseCost = Math.round(clampNumber(input.purchaseCost, 0));
-  const effortCost = Math.round(clampNumber(input.effortCost, 0));
+  // platformId があればそのサービス固有の計算（段階手数料・振込額別手数料）を使う
+  const platform = PLATFORM_PRESETS.find((p) => p.id === input.platformId) || {
+    withdrawalFee: clampYen(input.withdrawalFee ?? 200),
+  };
+  const buybackPrice = clampYen(input.buybackPrice);
+  const buybackCost = clampYen(input.buybackCost);
+  const purchaseCost = clampYen(input.purchaseCost);
+  const effortCost = clampYen(input.effortCost);
 
-  const platformFee = Math.floor(fleaPrice * platformFeeRate);
-  const fixedFleaCosts = shippingCost + packingCost + withdrawalFee;
-  const fleaTotalCost = platformFee + fixedFleaCosts;
-  const fleaNet = fleaPrice - fleaTotalCost;
+  // 片方の価格だけ入力されているときは勝敗ではなく「いくらなら得か」を答える
+  let mode = 'compare';
+  if (fleaPrice === 0 && buybackPrice === 0) mode = 'empty';
+  else if (fleaPrice === 0) mode = 'need_flea';
+  else if (buybackPrice === 0) mode = 'need_buyback';
+
+  const sellingCosts = shippingCost + packingCost;
+  const selected = calcPlatformNet(
+    fleaPrice,
+    platform,
+    platformFeeRate,
+    sellingCosts,
+    includeWithdrawalFee
+  );
+  const platformFee = selected.fee;
+  const withdrawalFee = selected.withdrawalFee;
+  const fleaTotalCost = platformFee + sellingCosts + withdrawalFee;
+  const fleaNet = selected.net;
   const buybackNet = buybackPrice - buybackCost;
 
   const rawDiff = fleaNet - buybackNet;
@@ -237,17 +351,23 @@ export function calculateSellComparison(input) {
   const isCloseCall = Math.abs(rawDiff) <= 300 && buybackPrice > 0 && fleaPrice > 0;
 
   // 損益分岐点（逆算）
-  const breakEvenFleaPriceRaw = solveBreakEvenSellingPrice(
+  const breakEvenFleaPriceRaw = solvePlatformBreakEven(
     buybackNet,
+    platform,
     platformFeeRate,
-    fixedFleaCosts
+    sellingCosts,
+    includeWithdrawalFee
   );
-  const breakEvenFleaPriceWithEffort = solveBreakEvenSellingPrice(
+  const breakEvenFleaPriceWithEffort = solvePlatformBreakEven(
     buybackNet + effortCost,
+    platform,
     platformFeeRate,
-    fixedFleaCosts
+    sellingCosts,
+    includeWithdrawalFee
   );
   const breakEvenBuybackPrice = Math.max(0, fleaNet + buybackCost);
+  // あと何円まで値下げしても買取店に負けないか（マイナスなら既に負けている）
+  const maxDiscount = fleaPrice - breakEvenFleaPriceRaw;
 
   // 仕入れ原価がある場合の純利益・ROI
   const hasPurchaseCost = purchaseCost > 0;
@@ -268,8 +388,13 @@ export function calculateSellComparison(input) {
     .filter((p, idx, arr) => idx === 0 || (p > 0 && p !== arr[idx - 1]))
     .map((price) => {
       const drop = fleaPrice - price;
-      const fee = Math.floor(price * platformFeeRate);
-      const net = price - fee - fixedFleaCosts;
+      const { fee, net } = calcPlatformNet(
+        price,
+        platform,
+        platformFeeRate,
+        sellingCosts,
+        includeWithdrawalFee
+      );
       const diffVsBuyback = net - buybackNet;
       return {
         drop,
@@ -283,14 +408,20 @@ export function calculateSellComparison(input) {
 
   // 全6フリマ・買取店 横断比較リスト
   const platformComparisons = PLATFORM_PRESETS.map((p) => {
-    const fee = Math.floor(fleaPrice * p.feeRate);
-    const wFee = includeWithdrawalFee ? p.withdrawalFee : 0;
-    const net = fleaPrice - fee - shippingCost - packingCost - wFee;
-    const diffVsBuyback = net - buybackNet;
-    const breakEven = solveBreakEvenSellingPrice(
-      buybackNet,
+    const { fee, withdrawalFee: wFee, net } = calcPlatformNet(
+      fleaPrice,
+      p,
       p.feeRate,
-      shippingCost + packingCost + wFee
+      sellingCosts,
+      includeWithdrawalFee
+    );
+    const diffVsBuyback = net - buybackNet;
+    const breakEven = solvePlatformBreakEven(
+      buybackNet,
+      p,
+      p.feeRate,
+      sellingCosts,
+      includeWithdrawalFee
     );
     return {
       id: p.id,
@@ -338,8 +469,10 @@ export function calculateSellComparison(input) {
     effectiveFleaNet,
     rawDiff,
     effectiveDiff,
+    mode,
     winner,
     isCloseCall,
+    maxDiscount,
     breakEvenFleaPriceRaw,
     breakEvenFleaPriceWithEffort,
     breakEvenBuybackPrice,
@@ -358,16 +491,16 @@ export function calculateSellComparison(input) {
  * ツール2: PSA鑑定 損益分岐点＆期待値シミュレーター
  */
 export function calculatePsaSimulation(input) {
-  const rawCardCost = Math.round(clampNumber(input.rawCardCost, 0));
-  const gradingFeePerCard = Math.round(clampNumber(input.gradingFeePerCard, 0));
+  const rawCardCost = clampYen(input.rawCardCost);
+  const gradingFeePerCard = clampYen(input.gradingFeePerCard);
   const cardCount = Math.max(1, Math.round(clampNumber(input.cardCount, 1, 500)));
-  const totalShippingCost = Math.round(clampNumber(input.totalShippingCost, 0));
+  const totalShippingCost = clampYen(input.totalShippingCost);
   const sellFeeRate = clampNumber(input.sellFeeRate, 0, 0.95);
-  const sellShippingPerCard = Math.round(clampNumber(input.sellShippingPerCard, 0));
+  const sellShippingPerCard = clampYen(input.sellShippingPerCard);
 
-  const pricePsa10 = Math.round(clampNumber(input.pricePsa10, 0));
-  const pricePsa9 = Math.round(clampNumber(input.pricePsa9, 0));
-  const pricePsa8OrLower = Math.round(clampNumber(input.pricePsa8OrLower, 0));
+  const pricePsa10 = clampYen(input.pricePsa10);
+  const pricePsa9 = clampYen(input.pricePsa9);
+  const pricePsa8OrLower = clampYen(input.pricePsa8OrLower);
 
   const probPsa10 = clampNumber(input.probPsa10, 0, 100);
   const remaining = Math.max(0, 100 - probPsa10);
@@ -378,7 +511,7 @@ export function calculatePsaSimulation(input) {
   const shippingPerCard = Math.round(totalShippingCost / cardCount);
   const totalCostPerCard = rawCardCost + gradingFeePerCard + shippingPerCard;
 
-  const netFromSale = (price) => price - Math.floor(price * sellFeeRate) - sellShippingPerCard;
+  const netFromSale = (price) => price - calcPlatformFee(price, sellFeeRate) - sellShippingPerCard;
 
   const net10 = netFromSale(pricePsa10);
   const net9 = netFromSale(pricePsa9);
@@ -398,10 +531,13 @@ export function calculatePsaSimulation(input) {
 
   const expectedNetPerCard = Math.round(p10 * net10 + p9 * net9 + p8 * net8);
   const expectedProfitPerCard = Math.round(p10 * profit10 + p9 * profit9 + p8 * profit8);
-  const expectedTotalProfit = expectedProfitPerCard * cardCount;
+  // 送料の按分を丸める前の値で合計し、枚数が多いときの誤差をなくす
+  const totalInvestment = (rawCardCost + gradingFeePerCard) * cardCount + totalShippingCost;
+  const expectedTotalProfit = Math.round((p10 * net10 + p9 * net9 + p8 * net8) * cardCount) - totalInvestment;
   const expectedRoi = totalCostPerCard > 0 ? (expectedProfitPerCard / totalCostPerCard) * 100 : 0;
 
-  const rawSaleNet = netFromSale(rawCardCost);
+  // 素体価格が未入力（0円）のときは「送料だけ払って売る」計算にしない
+  const rawSaleNet = Math.max(0, netFromSale(rawCardCost));
   const advantageOverRawSale = expectedNetPerCard - gradingFeePerCard - shippingPerCard - rawSaleNet;
 
   const breakEvenPsa10Price = solveBreakEvenSellingPrice(
@@ -415,9 +551,9 @@ export function calculatePsaSimulation(input) {
   const non10ExpectedProfit = non10Share9 * profit9 + non10Share8 * profit8;
 
   let requiredPsa10Rate = null;
-  if (non10ExpectedProfit >= 0 && profit10 >= 0) {
+  if (non10ExpectedProfit >= 0) {
     requiredPsa10Rate = 0;
-  } else if (profit10 > non10ExpectedProfit && profit10 > 0) {
+  } else if (profit10 > 0) {
     const ratio = -non10ExpectedProfit / (profit10 - non10ExpectedProfit);
     requiredPsa10Rate = Math.min(100, Math.max(0, ratio * 100));
   }
@@ -427,7 +563,8 @@ export function calculatePsaSimulation(input) {
     const r10 = rate / 100;
     const rNon10 = 1 - r10;
     const ev = Math.round(r10 * profit10 + rNon10 * non10ExpectedProfit);
-    const totalEv = ev * cardCount;
+    const totalEv =
+      Math.round((r10 * net10 + rNon10 * (non10Share9 * net9 + non10Share8 * net8)) * cardCount) - totalInvestment;
     const roi = totalCostPerCard > 0 ? (ev / totalCostPerCard) * 100 : 0;
     return {
       psa10Rate: rate,
@@ -437,14 +574,10 @@ export function calculatePsaSimulation(input) {
     };
   });
 
-  let verdict = 'neutral';
-  if (expectedProfitPerCard > 0 && advantageOverRawSale > 0) {
-    verdict = 'submit';
-  } else if (expectedProfitPerCard <= 0) {
-    verdict = 'skip';
-  } else {
-    verdict = 'caution';
-  }
+  // 利益率5%未満は、返却までの数か月の値動きで赤字に変わりやすいため注意扱いにする
+  let verdict = 'submit';
+  if (expectedProfitPerCard <= 0) verdict = 'skip';
+  else if (expectedRoi < 5) verdict = 'caution';
 
   return {
     rawCardCost,
@@ -453,7 +586,7 @@ export function calculatePsaSimulation(input) {
     totalShippingCost,
     shippingPerCard,
     totalCostPerCard,
-    totalInvestment: totalCostPerCard * cardCount,
+    totalInvestment,
     sellFeeRate,
     sellShippingPerCard,
     probPsa10,
@@ -541,16 +674,29 @@ export const ORIPA_PRESETS = {
  * ツール3: オリパ 還元率・期待値・爆死確率シミュレーター
  */
 export function calculateOripaSimulation(input) {
-  const unitPrice = Math.round(clampNumber(input.unitPrice, 1));
-  const totalPacks = Math.max(1, Math.round(clampNumber(input.totalPacks, 1, 1000000)));
-  const drawCount = Math.max(1, Math.min(totalPacks, Math.round(clampNumber(input.drawCount, 1))));
-  const missValue = Math.round(clampNumber(input.missValue, 0));
+  const unitPrice = clampYen(input.unitPrice);
+  const totalPacks = Math.round(clampNumber(input.totalPacks, 0, 1000000));
+  if (unitPrice < 1 || totalPacks < 1) {
+    return {
+      isValid: false,
+      errorTitle: unitPrice < 1 ? '1口価格を入力してください' : '総口数を入力してください',
+      error: '1口価格と総口数は、どちらも1以上の数字が必要です。',
+      unitPrice,
+      totalPacks,
+      drawCount: 0,
+      totalPrizeCount: 0,
+      missCount: 0,
+    };
+  }
+  const requestedDraws = Math.max(1, Math.round(clampNumber(input.drawCount, 1)));
+  const drawCount = Math.min(totalPacks, requestedDraws);
+  const missValue = clampYen(input.missValue);
   const cashoutRate = clampNumber(input.cashoutRate ?? 1, 0.1, 1.0);
 
   const sanitizedPrizes = (Array.isArray(input.prizes) ? input.prizes : []).map((p, idx) => ({
     name: String(p.name || `当たり枠 ${idx + 1}`).trim(),
-    value: Math.round(clampNumber(p.value, 0)),
-    count: Math.max(0, Math.round(clampNumber(p.count, 0))),
+    value: clampYen(p.value),
+    count: Math.round(clampNumber(p.count, 0, 1000000)),
   }));
 
   const totalPrizeCount = sanitizedPrizes.reduce((acc, p) => acc + p.count, 0);
@@ -560,7 +706,8 @@ export function calculateOripaSimulation(input) {
   if (!isValid) {
     return {
       isValid: false,
-      error: `当たり本数の合計（${totalPrizeCount}口）が総口数（${totalPacks}口）を超えています。`,
+      errorTitle: '当たり本数が総口数を超えています',
+      error: `当たり本数の合計（${totalPrizeCount.toLocaleString('ja-JP')}口）を、総口数（${totalPacks.toLocaleString('ja-JP')}口）以下に減らしてください。`,
       unitPrice,
       totalPacks,
       drawCount,
@@ -616,16 +763,16 @@ export function calculateOripaSimulation(input) {
   }));
 
   let grade = 'C';
-  let gradeLabel = 'ハイリスク・趣味向け';
+  let gradeLabel = '低めの還元率';
   if (returnRate >= 98) {
     grade = 'S';
-    gradeLabel = '超優良還元（アド狙い圏内）';
+    gradeLabel = 'かなり高い還元率';
   } else if (returnRate >= 85) {
     grade = 'A';
-    gradeLabel = '良心的な還元率';
+    gradeLabel = '高めの還元率';
   } else if (returnRate >= 70) {
     grade = 'B';
-    gradeLabel = '標準的なオリパ水準';
+    gradeLabel = '中くらいの還元率';
   }
 
   return {
@@ -633,6 +780,7 @@ export function calculateOripaSimulation(input) {
     unitPrice,
     totalPacks,
     drawCount,
+    isDrawCountClamped: requestedDraws > totalPacks,
     totalSpend: unitPrice * drawCount,
     missValue,
     missCount,
@@ -721,6 +869,9 @@ export const PORTFOLIO_CATEGORIES = {
   other: { label: 'その他グッズ', defaultShipping: 520 },
 };
 
+/** 「現在相場」に入れた金額の種類。買取価格はそのまま手取り、フリマ価格は手数料と送料を引いて手取りにする */
+export const PRICE_BASIS_LABELS = { buyback: '買取', flea: 'フリマ' };
+
 /**
  * ツール4: ポートフォリオ資産・含み損益・手取り換算計算
  */
@@ -728,7 +879,7 @@ export function calculatePortfolioSummary(items) {
   const safeItems = Array.isArray(items) ? items : [];
   let totalCost = 0;
   let totalMarketValue = 0;
-  let totalEstimatedFleaNet = 0;
+  let totalEstimatedNet = 0;
   let totalQuantity = 0;
 
   const categoryTotals = {};
@@ -738,8 +889,8 @@ export function calculatePortfolioSummary(items) {
 
   const enrichedItems = safeItems.map((item) => {
     const qty = Math.max(1, Math.round(clampNumber(item.quantity, 1, 9999)));
-    const buyPrice = Math.round(clampNumber(item.buyPrice, 0));
-    const currentPrice = Math.round(clampNumber(item.currentPrice, 0));
+    const buyPrice = clampYen(item.buyPrice);
+    const currentPrice = clampYen(item.currentPrice);
     const category = PORTFOLIO_CATEGORIES[item.category] ? item.category : 'box';
 
     const costBasis = qty * buyPrice;
@@ -747,15 +898,17 @@ export function calculatePortfolioSummary(items) {
     const pnl = marketValue - costBasis;
     const roi = costBasis > 0 ? (pnl / costBasis) * 100 : 0;
 
+    const priceBasis = item.priceBasis === 'buyback' ? 'buyback' : 'flea';
     const shippingPerUnit = PORTFOLIO_CATEGORIES[category].defaultShipping;
-    const estimatedFleaNet = Math.max(
-      0,
-      marketValue - Math.floor(marketValue * 0.10) - shippingPerUnit * qty
-    );
+    // フリマ価格は1点ずつ売る前提で、手数料の切り捨ても1点ごとに計算する
+    const estimatedNet =
+      priceBasis === 'buyback'
+        ? marketValue
+        : Math.max(0, currentPrice - calcPlatformFee(currentPrice, 0.1) - shippingPerUnit) * qty;
 
     totalCost += costBasis;
     totalMarketValue += marketValue;
-    totalEstimatedFleaNet += estimatedFleaNet;
+    totalEstimatedNet += estimatedNet;
     totalQuantity += qty;
 
     categoryTotals[category].marketValue += marketValue;
@@ -772,13 +925,14 @@ export function calculatePortfolioSummary(items) {
       marketValue,
       pnl,
       roi,
-      estimatedFleaNet,
+      priceBasis,
+      estimatedNet,
     };
   });
 
   const totalPnl = totalMarketValue - totalCost;
   const totalRoi = totalCost > 0 ? (totalPnl / totalCost) * 100 : 0;
-  const netPnlAfterFlea = totalEstimatedFleaNet - totalCost;
+  const netPnl = totalEstimatedNet - totalCost;
 
   const categoryBreakdown = Object.values(categoryTotals)
     .filter((c) => c.count > 0)
@@ -796,19 +950,23 @@ export function calculatePortfolioSummary(items) {
     totalMarketValue,
     totalPnl,
     totalRoi,
-    totalEstimatedFleaNet,
-    netPnlAfterFlea,
+    totalEstimatedNet,
+    netPnl,
     categoryBreakdown,
   };
 }
+
+const CSV_FORMULA_START = /^[=+\-@\t\r]/;
 
 /**
  * ポートフォリオCSV出力（Excel文字化け対策UTF-8 BOM対応用データ生成）
  */
 export function portfolioToCsv(items) {
-  const headers = ['商品名', 'カテゴリ', '状態', '数量', '購入単価', '現在相場', 'メモ'];
+  const headers = ['商品名', 'カテゴリ', '状態', '数量', '購入単価', '現在相場', 'メモ', '相場の基準'];
   const escapeCell = (val) => {
-    const str = String(val ?? '');
+    let str = String(val ?? '');
+    // 「=」「@」等で始まる文字列をExcelが数式として実行しないよう、先頭に ' を付ける
+    if (typeof val === 'string' && CSV_FORMULA_START.test(str)) str = `'${str}`;
     if (/[",\n\r]/.test(str)) {
       return `"${str.replace(/"/g, '""')}"`;
     }
@@ -816,32 +974,60 @@ export function portfolioToCsv(items) {
   };
   const rows = (items || []).map((item) => [
     item.name || '',
-    item.category || 'box',
+    PORTFOLIO_CATEGORIES[item.category]?.label || PORTFOLIO_CATEGORIES.box.label,
     item.condition || 'シュリンク有',
-    item.quantity ?? 1,
-    item.buyPrice ?? 0,
-    item.currentPrice ?? 0,
+    Number(item.quantity ?? 1),
+    Number(item.buyPrice ?? 0),
+    Number(item.currentPrice ?? 0),
     item.note || '',
+    PRICE_BASIS_LABELS[item.priceBasis] || PRICE_BASIS_LABELS.flea,
   ].map(escapeCell).join(','));
 
-  return [headers.join(','), ...rows].join('\n');
+  return [headers.join(','), ...rows].join('\r\n');
 }
 
 /**
- * ポートフォリオCSV読み込み（引用符・カンマ入り値対応）
+ * CSVファイルの文字コードを判定して文字列にする（UTF-8 / UTF-16 / Excel保存のShift_JIS）
  */
-export function parsePortfolioCsv(csvText) {
-  const cleaned = String(csvText || '').replace(/^\uFEFF/, '').trim();
-  if (!cleaned) return [];
+export function decodeCsvBuffer(buffer) {
+  const bytes = new Uint8Array(buffer);
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder('utf-16le').decode(bytes);
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder('utf-16be').decode(bytes);
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return new TextDecoder('shift_jis').decode(bytes);
+  }
+}
 
+/** 「¥5,800」「５８００円」「2箱」のような表記を数値にする。読めなければ null */
+export function parseLooseNumber(value) {
+  const text = String(value ?? '')
+    .normalize('NFKC')
+    .replace(/[¥\\円箱点個枚,\s]/g, '');
+  if (text === '') return null;
+  const n = Number(text);
+  return Number.isFinite(n) ? n : null;
+}
+
+function splitCsvRows(text) {
+  const firstLine = text.split(/\r?\n/, 1)[0];
+  const delimiter = !firstLine.includes(',') && firstLine.includes('\t') ? '\t' : ',';
   const rows = [];
   let row = [];
   let cell = '';
   let inQuotes = false;
 
-  for (let i = 0; i < cleaned.length; i += 1) {
-    const ch = cleaned[i];
-    const next = cleaned[i + 1];
+  const endRow = () => {
+    row.push(cell);
+    if (row.some((c) => c.trim() !== '')) rows.push(row);
+    row = [];
+    cell = '';
+  };
+
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    const next = text[i + 1];
 
     if (inQuotes) {
       if (ch === '"' && next === '"') {
@@ -854,43 +1040,99 @@ export function parsePortfolioCsv(csvText) {
       }
     } else if (ch === '"') {
       inQuotes = true;
-    } else if (ch === ',') {
+    } else if (ch === delimiter) {
       row.push(cell);
       cell = '';
     } else if (ch === '\n' || ch === '\r') {
       if (ch === '\r' && next === '\n') i += 1;
-      row.push(cell);
-      if (row.some((c) => c.trim() !== '')) rows.push(row);
-      row = [];
-      cell = '';
+      endRow();
     } else {
       cell += ch;
     }
   }
-  row.push(cell);
-  if (row.some((c) => c.trim() !== '')) rows.push(row);
+  endRow();
+  return rows;
+}
 
-  if (rows.length <= 1) return [];
+// 自サイトの保有リストCSVと、相場ページの保有BOX CSVの両方の見出しに対応
+const CSV_COLUMN_ALIASES = {
+  name: ['商品名', 'BOX名', 'カード名', '名前'],
+  category: ['カテゴリ'],
+  condition: ['状態'],
+  quantity: ['数量', '保有箱数', '個数', '枚数'],
+  buyPrice: ['購入単価', '取得単価', '定価(単価)', '仕入れ値'],
+  currentPrice: ['現在相場', '参考高値(単価)', '相場'],
+  note: ['メモ', '備考'],
+  priceBasis: ['相場の基準'],
+};
+const CSV_DEFAULT_ORDER = ['name', 'category', 'condition', 'quantity', 'buyPrice', 'currentPrice', 'note'];
 
-  const categoryAliases = {
-    box: 'box',
-    '未開封BOX': 'box',
-    psa: 'psa',
-    'PSA鑑定品': 'psa',
-    single: 'single',
-    'シングルカード': 'single',
-    other: 'other',
-    'その他グッズ': 'other',
-  };
+const CATEGORY_ALIASES = {
+  box: 'box',
+  未開封BOX: 'box',
+  psa: 'psa',
+  PSA鑑定品: 'psa',
+  single: 'single',
+  シングルカード: 'single',
+  シングル: 'single',
+  other: 'other',
+  その他グッズ: 'other',
+  その他: 'other',
+};
 
-  return rows.slice(1).map((cols, idx) => ({
-    id: `imp_${Date.now()}_${idx}`,
-    name: String(cols[0] || '').trim() || `アイテム ${idx + 1}`,
-    category: categoryAliases[String(cols[1] || '').trim()] || 'box',
-    condition: String(cols[2] || '').trim() || 'シュリンク有',
-    quantity: Math.max(1, Math.round(clampNumber(cols[3], 1, 9999))),
-    buyPrice: Math.round(clampNumber(cols[4], 0)),
-    currentPrice: Math.round(clampNumber(cols[5], 0)),
-    note: String(cols[6] || '').trim(),
-  }));
+/**
+ * ポートフォリオCSV読み込み（引用符・カンマ入り値・列の並び替え・見出しなしに対応）
+ */
+export function parsePortfolioCsv(csvText) {
+  const cleaned = String(csvText || '').replace(/^\uFEFF/, '').trim();
+  if (!cleaned) return [];
+  const rows = splitCsvRows(cleaned);
+  if (rows.length === 0) return [];
+
+  const header = rows[0].map((c) => c.normalize('NFKC').trim());
+  const columns = {};
+  for (const [key, aliases] of Object.entries(CSV_COLUMN_ALIASES)) {
+    const idx = header.findIndex((h) => aliases.includes(h));
+    if (idx >= 0) columns[key] = idx;
+  }
+  const hasHeader = columns.name !== undefined;
+  if (!hasHeader) {
+    // 見出しがなく、数量・価格の列も数字でないファイルは別物とみなして取り込まない
+    const looksLikeItem = (cols) => cols.length >= 6 && [3, 4, 5].every((i) => parseLooseNumber(cols[i]) !== null);
+    if (!rows.some(looksLikeItem)) return [];
+    CSV_DEFAULT_ORDER.forEach((key, idx) => {
+      columns[key] = idx;
+    });
+  }
+
+  // 相場ページのCSV（参考高値）は買取価格
+  const isBuybackPriceColumn = header[columns.currentPrice] === '参考高値(単価)';
+
+  return (hasHeader ? rows.slice(1) : rows).map((cols, idx) => {
+    const text = (key) => {
+      const raw = String(cols[columns[key]] ?? '').trim();
+      return raw.startsWith("'") && CSV_FORMULA_START.test(raw.slice(1)) ? raw.slice(1) : raw;
+    };
+    const number = (key) => parseLooseNumber(cols[columns[key]]) ?? 0;
+    return {
+      id: `imp_${Date.now()}_${idx}`,
+      name: text('name') || `アイテム ${idx + 1}`,
+      category: CATEGORY_ALIASES[text('category').normalize('NFKC')] || 'box',
+      condition: text('condition') || 'シュリンク有',
+      quantity: Math.max(1, Math.round(clampNumber(number('quantity'), 1, 9999))),
+      buyPrice: clampYen(number('buyPrice')),
+      currentPrice: clampYen(number('currentPrice')),
+      note: text('note'),
+      priceBasis: isBuybackPriceColumn || text('priceBasis').startsWith('買取') ? 'buyback' : 'flea',
+    };
+  });
+}
+
+/** 保有リストへ追加する。内容がまったく同じ行は二重登録になるため除く */
+export function mergePortfolioItems(current, incoming) {
+  const keyOf = (i) =>
+    [i.name, i.category, i.condition, i.quantity, i.buyPrice, i.currentPrice, i.note || '', i.priceBasis || 'flea'].join('\u0000');
+  const seen = new Set(current.map(keyOf));
+  const added = incoming.filter((item) => !seen.has(keyOf(item)));
+  return { items: [...added, ...current], added: added.length, skipped: incoming.length - added.length };
 }

@@ -36,13 +36,15 @@
 
 - `url` を1件以上設定すると、**景品表示法（ステマ規制）対応の「PR」表記が自動で表示**されます。
 - ユーザーの計算結果（例：買取店が有利／フリマが有利／PSA提出が有利）に応じて、**最も成約しやすい案件カードが自動で切り替わります**。
+- 案件カードの説明文とバッジは、提携した案件の実際の条件（送料・査定料・特典など）に合わせて書き直してください。条件と違う説明は、景品表示法の優良誤認・有利誤認にあたるおそれがあります。
+- push の前に、`site` フォルダで `npm test` と `npm run test:e2e`（Playwrightが必要）を流すと、リンク切れや表示崩れに気づけます。
 
 ---
 
 ## ステップ3：Google Search Console ＆ Google AdSense 審査
 
 1. **Google Search Console** にサイトURLを登録し、`sitemap.xml` を送信（検索インデックスを高速化）。
-2. `site/js/monetization.js` の `SITE_CONFIG.contactUrl` に Google フォーム等の問い合わせ先URL、`xHandle` に自分のXアカウントを設定（`privacy.html` に自動反映され、審査通過率が上がります）。
+2. `site/js/monetization.js` の `SITE_CONFIG.contactUrl` に Google フォーム等の問い合わせ先URL、`xHandle` に自分のXアカウントを設定（全ページのフッター・`about.html`・`privacy.html` に自動反映されます）。空欄のあいだはGitHub Issuesが問い合わせ先になり、GitHubのアカウントがない人は連絡できません。
 3. **Google AdSense** の審査を通過したら、`site/js/monetization.js` の `ADSENSE_CONFIG` で `enabled: true` にし、`clientId` と各 `slotId` を記入するだけで広告枠が自動で有効化されます。
    - ※ GitHub Pages の `*.github.io` サブドメインはAdSense審査で弾かれやすいため、AdSenseを本気で狙う段階になったら安価な独自ドメイン（年1,000円前後）を GitHub Pages や Vercel に紐付けるのがおすすめです（まずはASPアフィリエイトで無料ドメインのまま初収益を作ってからでもOK）。
 

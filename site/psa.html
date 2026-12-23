@@ -3,117 +3,216 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PSA鑑定 損益分岐点＆期待値シミュレーター【2026年最新料金】｜トレカ損益ラボ</title>
-  <meta name="description" content="2026年11月最新PSA日本支社料金（バリュー5,980円〜）対応。素体価格・PSA10相場・提出枚数から、黒字に必要なPSA10最低取得率と期待利益を10秒計算。">
+  <title>PSA鑑定は出すべき？損益計算機【2026年12月の新料金】｜トレカ損益ラボ</title>
+  <meta name="description" content="PSA鑑定に出すと得か損かを無料で計算。2026年12月2日改定のPSA日本支社料金（バリュー4,980円〜）に対応。素体価格とPSA10の売値から、期待損益・損益分岐額・黒字に必要なPSA10率が分かります。">
   <link rel="canonical" href="https://keyanbaitian6-cell.github.io/pokeca-price-compare/psa.html">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="theme-color" content="#0C6B53">
 
   <meta property="og:site_name" content="トレカ損益ラボ">
-  <meta property="og:title" content="PSA鑑定 損益分岐点＆期待値シミュレーター【2026年最新料金】">
-  <meta property="og:description" content="PSA日本支社バリュー5,980円対応。素体売却とPSA提出どっちが得か、必要PSA10率を瞬時に計算。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="そのカード、PSA鑑定に出すと得？損？">
+  <meta property="og:description" content="2026年12月の新料金（バリュー4,980円〜）に対応。黒字に必要なPSA10率を計算します。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://keyanbaitian6-cell.github.io/pokeca-price-compare/psa.html">
-  <meta property="og:image" content="https://keyanbaitian6-cell.github.io/pokeca-price-compare/assets/ogp.jpg">
+  <meta property="og:image" content="https://keyanbaitian6-cell.github.io/pokeca-price-compare/assets/ogp-psa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="トレカ損益ラボ。PSA鑑定の損益計算">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://keyanbaitian6-cell.github.io/pokeca-price-compare/assets/ogp-psa.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css">
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=Plus+Jakarta+Sans:wght@600..700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=Plus+Jakarta+Sans:wght@600..700&display=swap"></noscript>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "PSA鑑定 損益分岐点＆期待値シミュレーター",
+    "name": "PSA鑑定の損益計算",
+    "url": "https://keyanbaitian6-cell.github.io/pokeca-price-compare/psa.html",
+    "description": "PSA鑑定に出すと得か損かを無料で計算。2026年12月2日改定のPSA日本支社料金（バリュー4,980円〜）に対応。素体価格とPSA10の売値から、期待損益・損益分岐額・黒字に必要なPSA10率が分かります。",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+    "inLanguage": "ja",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "PSA日本支社の鑑定料はいくらですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026年12月2日の改定後は、申告価格8万円以下のバリューが1枚4,980円、15万円以下のスタンダードが9,980円、25万円以下のプライオリティが11,980円、40万円以下のエクスプレスが29,980円です。このほかに、送料と保険料がかかります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "申告価格には、いまのカードの値段を書けばよいですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "申告価格は、鑑定後の価値の見込みで考えます。素体が2万円でも、PSA10になると10万円で売れるカードなら、バリュー（8万円以下）では足りません。このツールでは、PSA10の売却予想が選んだプランの上限を超えると、必要なプランを知らせます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "PSA10の取得率は何%で計算すればよいですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "カードの種類と状態で大きく変わるため、決まった数字はありません。同じカードの鑑定枚数とPSA10の枚数は、PSA公式サイトのPopulation Reportで確認できます。中央のずれ・角の白かけ・表面の傷があるカードは、それより低めに見積もってください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "PSA9だと赤字になりますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "多くのカードで、PSA9の価格は素体と大きく変わりません。その場合は、鑑定料と送料のぶんが赤字になります。計算結果の「PSA9のとき」で、このカードならいくらになるかを確認できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "会員限定のバルクは安くなりますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1枚3,980円ですが、有料会員（PSA Collectors Club）への加入と、1回15枚以上の提出が条件です。年会費は計算に含めていないため、提出する枚数で割って鑑定料に足してください。"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "トレカ損益ラボ",
+        "item": "https://keyanbaitian6-cell.github.io/pokeca-price-compare/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "PSA鑑定の損益計算",
+        "item": "https://keyanbaitian6-cell.github.io/pokeca-price-compare/psa.html"
+      }
+    ]
   }
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ移動</a>
   <div id="prDisclosureBar" class="pr-bar" hidden>
     <div class="container pr-bar-inner">
       <span class="pr-tag">PR</span>
-      <span>当サイトはアフィリエイト広告を含みます。計算ロジックは中立に算出しています。</span>
+      <span>当サイトはアフィリエイト広告を含みます。広告の有無で計算結果は変わりません。</span>
     </div>
   </div>
 
   <header class="site-header">
     <div class="container header-top">
-      <a class="brand-link" href="./index.html">
+      <a class="brand-link" href="./">
         <img class="brand-mark" src="./assets/favicon.svg" alt="" width="28" height="28">
         <span class="brand-name">トレカ損益ラボ</span>
       </a>
-      <span class="verified-pill">2026年11月 公式料金</span>
+      <span class="verified-pill">料金は2026年12月改定後</span>
     </div>
     <div class="tool-tabs-wrap">
-      <nav class="container tool-tabs" aria-label="計算ツール切替">
-        <a class="tool-tab-link" data-page="home" href="./index.html">売却比較</a>
-        <a class="tool-tab-link" data-page="psa" href="./psa.html">PSA鑑定</a>
+      <nav class="container tool-tabs" aria-label="ツール切替">
+        <a class="tool-tab-link" data-page="home" href="./">売却比較</a>
+        <a class="tool-tab-link" data-page="market" href="./market/">BOX相場</a>
+        <a class="tool-tab-link" data-page="psa" href="./psa.html" aria-current="page">PSA鑑定</a>
         <a class="tool-tab-link" data-page="oripa" href="./oripa.html">オリパ</a>
         <a class="tool-tab-link" data-page="portfolio" href="./portfolio.html">BOX管理</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main" class="container">
     <div class="tool-header">
       <div>
-        <h1>PSA鑑定 損益分岐点＆期待値シミュレーター</h1>
-        <p class="tool-lead">素体価格とPSA10相場を入れるだけ。PSA日本支社2026年最新料金で「出すべきか」を即判定。</p>
+        <h1>PSA鑑定に出すと得？損？損益計算</h1>
+        <p class="tool-lead">鑑定料と送料を含めた期待損益と、黒字に必要なPSA10率を計算します。</p>
       </div>
     </div>
+    <noscript>
+      <p class="noscript-note">このページの計算にはJavaScriptを使います。ブラウザの設定で有効にしてください。</p>
+    </noscript>
 
     <div class="calc-grid">
-      <section class="card" aria-label="PSA入力">
+      <section class="card" aria-label="カードとプランの入力">
         <div class="primary-inputs">
           <div>
-            <label class="field-label" for="rawCardCost">素体カード価格</label>
+            <label class="field-label" for="rawCardCost">素体の価格</label>
             <div class="input-box">
-              <input id="rawCardCost" class="input-lg" type="number" inputmode="numeric" min="0" step="500" value="12000">
+              <input id="rawCardCost" class="input-lg" type="number" inputmode="numeric" min="0" step="500" value="12000" placeholder="0">
               <span class="input-suffix">円</span>
             </div>
           </div>
           <div>
-            <label class="field-label" for="pricePsa10">PSA10 売却予想</label>
+            <label class="field-label" for="pricePsa10">PSA10の売却予想</label>
             <div class="input-box">
-              <input id="pricePsa10" class="input-lg" type="number" inputmode="numeric" min="0" step="500" value="34000">
+              <input id="pricePsa10" class="input-lg" type="number" inputmode="numeric" min="0" step="500" value="34000" placeholder="未入力可">
               <span class="input-suffix">円</span>
             </div>
           </div>
         </div>
 
         <div class="field">
-          <label class="field-label" for="psaPlanSelect">提出プラン <span id="psaPlanEtaNote" class="field-hint"></span></label>
-          <select id="psaPlanSelect" class="select-control"></select>
+          <label class="field-label" for="psaPlanSelect">提出するプラン</label>
+          <select id="psaPlanSelect" class="select-control" aria-describedby="psaPlanEtaNote"></select>
+          <p id="psaPlanEtaNote" class="kpi-meta"></p>
+          <div id="psaPlanAlert" class="plan-alert" role="status" hidden></div>
         </div>
 
-        <details class="settings-accordion">
+        <div class="field">
+          <div class="range-header">
+            <label class="field-label" for="probPsa10">PSA10になる確率の見込み</label>
+            <span id="probPsa10Label" class="range-value">70%</span>
+          </div>
+          <input id="probPsa10" class="range-control" type="range" min="0" max="100" step="5" value="70">
+          <div id="probBreakdownLabel" class="kpi-meta"></div>
+        </div>
+
+        <details class="settings-accordion" data-open-on-desktop>
           <summary>
-            <span id="psaSettingsSummary" class="settings-summary-text">5枚提出・送料按分500円・PSA10率70%</span>
-            <span class="settings-toggle-label">詳細設定</span>
+            <span id="psaSettingsSummary" class="settings-summary-text">5枚提出・送料500円/枚・PSA10率70%</span>
+            <span class="settings-toggle-label">枚数・送料を変更</span>
           </summary>
           <div class="settings-body">
             <div class="field-row-3">
               <div class="field">
-                <label class="field-label" for="gradingFee">鑑定料/枚</label>
-                <div class="input-box">
-                  <input id="gradingFee" class="input-control has-suffix num" type="number" inputmode="numeric" min="0" step="100" value="5980">
-                  <span class="input-suffix">円</span>
-                </div>
-              </div>
-              <div class="field">
                 <label class="field-label" for="cardCount">提出枚数</label>
                 <div class="input-box">
-                  <input id="cardCount" class="input-control has-suffix num" type="number" inputmode="numeric" min="1" max="500" value="5">
+                  <input id="cardCount" class="input-control has-suffix num" type="number" inputmode="numeric" min="1" max="500" step="1" value="5">
                   <span class="input-suffix">枚</span>
                 </div>
               </div>
               <div class="field">
-                <label class="field-label" for="totalShippingCost">往復送料計</label>
+                <label class="field-label" for="gradingFee">鑑定料/枚</label>
+                <div class="input-box">
+                  <input id="gradingFee" class="input-control has-suffix num" type="number" inputmode="numeric" min="0" step="100" value="4980">
+                  <span class="input-suffix">円</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="totalShippingCost">往復送料の合計</label>
                 <div class="input-box">
                   <input id="totalShippingCost" class="input-control has-suffix num" type="number" inputmode="numeric" min="0" step="100" value="2500">
                   <span class="input-suffix">円</span>
@@ -123,16 +222,16 @@
 
             <div class="field-row-2">
               <div class="field">
-                <label class="field-label" for="pricePsa9">PSA9 売却予想</label>
+                <label class="field-label" for="pricePsa9">PSA9の売却予想</label>
                 <div class="input-box">
-                  <input id="pricePsa9" class="input-control has-suffix num" type="number" inputmode="numeric" min="0" step="500" value="13000">
+                  <input id="pricePsa9" class="input-control has-suffix num" type="number" inputmode="numeric" min="0" step="100" value="13000">
                   <span class="input-suffix">円</span>
                 </div>
               </div>
               <div class="field">
-                <label class="field-label" for="pricePsa8">PSA8以下 予想</label>
+                <label class="field-label" for="pricePsa8">PSA8以下の売却予想</label>
                 <div class="input-box">
-                  <input id="pricePsa8" class="input-control has-suffix num" type="number" inputmode="numeric" min="0" step="500" value="8000">
+                  <input id="pricePsa8" class="input-control has-suffix num" type="number" inputmode="numeric" min="0" step="100" value="8000">
                   <span class="input-suffix">円</span>
                 </div>
               </div>
@@ -140,76 +239,68 @@
 
             <div class="field-row-2">
               <div class="field">
-                <label class="field-label" for="psaSellFeeRate">売却手数料 <span class="field-hint">買取は0%</span></label>
+                <label class="field-label" for="psaSellFeeRate">売却手数料 <span class="field-hint">買取なら0%</span></label>
                 <div class="input-box">
-                  <input id="psaSellFeeRate" class="input-control has-suffix num" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="10">
+                  <input id="psaSellFeeRate" class="input-control has-suffix num" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="10">
                   <span class="input-suffix">%</span>
                 </div>
               </div>
               <div class="field">
-                <label class="field-label" for="psaSellShipping">売却送料/枚</label>
+                <label class="field-label" for="psaSellShipping">売るときの送料/枚</label>
                 <div class="input-box">
                   <input id="psaSellShipping" class="input-control has-suffix num" type="number" inputmode="numeric" min="0" step="10" value="210">
                   <span class="input-suffix">円</span>
                 </div>
               </div>
             </div>
-
-            <div class="field">
-              <div class="range-header">
-                <label class="field-label" for="probPsa10" style="margin:0;">想定PSA10取得率（勝率）</label>
-                <span id="probPsa10Label" class="range-value">70%</span>
-              </div>
-              <input id="probPsa10" class="range-control" type="range" min="10" max="100" step="5" value="70">
-              <div id="probBreakdownLabel" class="kpi-meta"></div>
-            </div>
           </div>
         </details>
       </section>
 
-      <section class="card card-sticky" aria-label="PSA計算結果">
+      <section class="card card-sticky" aria-label="計算結果">
         <div id="psaVerdictBox" class="verdict-card">
           <div class="verdict-top">
             <span id="psaVerdictKicker" class="verdict-kicker">計算結果</span>
+            <span id="psaVerdictBadge" class="badge badge-example" hidden>例の金額で計算中</span>
           </div>
-          <h2 id="psaVerdictHeadline" class="verdict-headline">—</h2>
+          <h2 id="psaVerdictHeadline" class="verdict-headline" aria-live="polite">—</h2>
           <p id="psaVerdictSub" class="verdict-sub"></p>
-        </div>
-
-        <div class="kpi-row">
-          <div class="kpi-box">
-            <div class="kpi-label">1枚あたり総原価</div>
-            <div id="psaTotalCost" class="kpi-value num">—</div>
-            <div id="psaTotalCostMeta" class="kpi-meta">—</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">PSA10 損益分岐額</div>
-            <div id="psaBreakEven10" class="kpi-value num is-gold">—</div>
-            <div class="kpi-meta">この価格以上でPSA10黒字</div>
-          </div>
         </div>
 
         <div class="kpi-row">
           <div class="kpi-box">
             <div class="kpi-label">黒字に必要なPSA10率</div>
             <div id="psaRequiredRate" class="kpi-value num">—</div>
-            <div class="kpi-meta">期待値プラスの最低勝率</div>
+            <div class="kpi-meta">これを下回ると平均で赤字</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">同時提出 期待合計損益</div>
+            <div class="kpi-label">PSA10の損益分岐額</div>
+            <div id="psaBreakEven10" class="kpi-value num is-gold">—</div>
+            <div class="kpi-meta">この額以上で売れれば黒字</div>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-label">1枚あたりの総額</div>
+            <div id="psaTotalCost" class="kpi-value num">—</div>
+            <div id="psaTotalCostMeta" class="kpi-meta">—</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">全枚数の期待損益</div>
             <div id="psaExpectedTotalProfit" class="kpi-value num">—</div>
-            <div class="kpi-meta">提出枚数ベースの期待収支</div>
+            <div class="kpi-meta">確率で平均した見込み</div>
           </div>
         </div>
 
         <div class="kpi-row-3">
           <div class="kpi-box">
-            <div class="kpi-label">PSA10時</div>
+            <div class="kpi-label">PSA10のとき</div>
             <div id="grade10Profit" class="kpi-value num">—</div>
             <div id="grade10Meta" class="kpi-meta">—</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">PSA9時</div>
+            <div class="kpi-label">PSA9のとき</div>
             <div id="grade9Profit" class="kpi-value num">—</div>
             <div id="grade9Meta" class="kpi-meta">—</div>
           </div>
@@ -220,28 +311,28 @@
           </div>
         </div>
 
+        <div id="psaRecBox" class="rec-box"></div>
+
         <div class="action-row">
           <a id="psaShareBtn" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Xでシェア</a>
-          <button id="psaCopyBtn" class="btn btn-secondary btn-sm" type="button">結果をコピー</button>
-          <span id="psaCopyToast" class="copy-toast" role="status" aria-live="polite"></span>
+          <button id="psaCopyBtn" class="btn btn-secondary btn-sm" type="button">結果とリンクをコピー</button>
+          <span id="psaCopyToast" class="copy-toast" role="status"></span>
         </div>
-
-        <div id="psaRecBox" class="rec-box"></div>
       </section>
     </div>
 
     <section class="section-block" aria-labelledby="psaMatrixTitle">
       <div class="section-heading">
-        <h2 id="psaMatrixTitle">PSA10取得率（勝率）別 期待利益マトリクス</h2>
+        <h2 id="psaMatrixTitle">PSA10率が変わると損益はどうなるか</h2>
       </div>
       <div class="table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>想定PSA10率</th>
-              <th class="num-cell">1枚期待利益</th>
-              <th class="num-cell">合計期待利益</th>
-              <th class="num-cell">期待ROI</th>
+              <th scope="col">PSA10率</th>
+              <th scope="col" class="num-cell">1枚あたり</th>
+              <th scope="col" class="num-cell">全枚数の合計</th>
+              <th scope="col" class="num-cell col-optional">利益率</th>
             </tr>
           </thead>
           <tbody id="psaSensitivityBody"></tbody>
@@ -252,64 +343,126 @@
     <div class="ad-slot" data-ad-slot="midContent" hidden></div>
 
     <article class="content-section">
-      <h2>PSA日本支社 公式サービスレベル料金目安（2026年11月確認）</h2>
-      <div class="table-wrap" style="margin:12px 0 16px;">
+      <h2>PSA日本支社の料金と納期（2026年12月2日改定後）</h2>
+      <div class="table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>サービスレベル</th>
-              <th class="num-cell">鑑定料（税込）</th>
-              <th class="num-cell">申告価格上限</th>
-              <th>予定納期目安</th>
+              <th scope="col">プラン</th>
+              <th scope="col" class="num-cell">鑑定料/枚</th>
+              <th scope="col" class="num-cell">申告価格</th>
+              <th scope="col" class="num-cell">納期の目安</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>バリュー</strong></td><td class="num-cell">5,980円</td><td class="num-cell">80,000円以下</td><td>120営業日（約24週）</td></tr>
-            <tr><td><strong>スタンダード</strong></td><td class="num-cell">9,980円</td><td class="num-cell">150,000円以下</td><td>100営業日（約20週）</td></tr>
-            <tr><td><strong>プライオリティ</strong></td><td class="num-cell">11,980円</td><td class="num-cell">250,000円以下</td><td>80営業日（約16週）</td></tr>
-            <tr><td><strong>エクスプレス</strong></td><td class="num-cell">29,980円</td><td class="num-cell">400,000円以下</td><td>25営業日（約5週）</td></tr>
+            <tr><th scope="row">バリュー</th><td class="num-cell">4,980円</td><td class="num-cell">〜8万円</td><td class="num-cell">100営業日</td></tr>
+            <tr><th scope="row">スタンダード</th><td class="num-cell">9,980円</td><td class="num-cell">〜15万円</td><td class="num-cell">80営業日</td></tr>
+            <tr><th scope="row">プライオリティ</th><td class="num-cell">11,980円</td><td class="num-cell">〜25万円</td><td class="num-cell">60営業日</td></tr>
+            <tr><th scope="row">エクスプレス</th><td class="num-cell">29,980円</td><td class="num-cell">〜40万円</td><td class="num-cell">25営業日</td></tr>
+            <tr><th scope="row">バルク<span class="cell-note">会員限定・15枚以上</span></th><td class="num-cell">3,980円</td><td class="num-cell">〜8万円</td><td class="num-cell">120営業日</td></tr>
           </tbody>
         </table>
       </div>
-      <p>※ 上記に加えて枚数・申告価格に応じた保険料・返送料が別途かかります。最新条件は提出前にPSA日本支社公式サイトをご確認ください。</p>
+      <p class="table-note">送料と保険料は別にかかります。PSAは年に何度か料金と納期を見直しているため、提出の前に<a href="https://www.psacard.com/ja-JP/articles/articleview/90088/%E4%B8%80%E9%83%A8%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%83%AC%E3%83%99%E3%83%AB%E3%81%AE%E6%96%99%E9%87%91%E3%83%BB%E4%BA%88%E5%AE%9A%E7%B4%8D%E6%9C%9F%E5%A4%89%E6%9B%B4%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B" target="_blank" rel="noopener noreferrer">PSA日本支社のお知らせ</a>で最新の条件を確かめてください。</p>
+
+      <h3>計算のしかた</h3>
+      <p>
+        1枚あたりの総額は「素体＋鑑定料＋往復送料÷枚数」です。PSA10・PSA9・PSA8以下のそれぞれで、売値から手数料と送料を引いた手取りを出し、取得率で平均したものを期待損益としています。返却までの数か月で相場が動くことは計算に入っていません。
+      </p>
+
+      <h3>よくある質問</h3>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>PSA日本支社の鑑定料はいくらですか？</summary>
+          <p>2026年12月2日の改定後は、申告価格8万円以下のバリューが1枚4,980円、15万円以下のスタンダードが9,980円、25万円以下のプライオリティが11,980円、40万円以下のエクスプレスが29,980円です。このほかに、送料と保険料がかかります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>申告価格には、いまのカードの値段を書けばよいですか？</summary>
+          <p>申告価格は、鑑定後の価値の見込みで考えます。素体が2万円でも、PSA10になると10万円で売れるカードなら、バリュー（8万円以下）では足りません。このツールでは、PSA10の売却予想が選んだプランの上限を超えると、必要なプランを知らせます。</p>
+        </details>
+        <details class="faq-item">
+          <summary>PSA10の取得率は何%で計算すればよいですか？</summary>
+          <p>カードの種類と状態で大きく変わるため、決まった数字はありません。同じカードの鑑定枚数とPSA10の枚数は、PSA公式サイトのPopulation Reportで確認できます。中央のずれ・角の白かけ・表面の傷があるカードは、それより低めに見積もってください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>PSA9だと赤字になりますか？</summary>
+          <p>多くのカードで、PSA9の価格は素体と大きく変わりません。その場合は、鑑定料と送料のぶんが赤字になります。計算結果の「PSA9のとき」で、このカードならいくらになるかを確認できます。</p>
+        </details>
+        <details class="faq-item">
+          <summary>会員限定のバルクは安くなりますか？</summary>
+          <p>1枚3,980円ですが、有料会員（PSA Collectors Club）への加入と、1回15枚以上の提出が条件です。年会費は計算に含めていないため、提出する枚数で割って鑑定料に足してください。</p>
+        </details>
+      </div>
     </article>
+
+    <section class="section-block" aria-labelledby="otherToolsTitle">
+      <div class="section-heading">
+        <h2 id="otherToolsTitle">あわせて使えるツール</h2>
+      </div>
+      <div class="related-tools">
+        <a class="related-card" href="./sell-compare.html">
+          <div>
+            <h3>フリマと買取店の手取り比較</h3>
+            <p>手数料と送料を引いた手取りを、6つのフリマと買取店で比べます。</p>
+          </div>
+          <span class="related-cta">手取りを比べる →</span>
+        </a>
+        <a class="related-card" href="./market/">
+          <div>
+            <h3>未開封BOXの買取相場</h3>
+            <p>複数の買取店の価格を毎日集計。参考高値・定価比・30日の推移をBOXごとに確認できます。</p>
+          </div>
+          <span class="related-cta">相場を見る →</span>
+        </a>
+        <a class="related-card" href="./portfolio.html">
+          <div>
+            <h3>保有BOX・カードの損益管理</h3>
+            <p>取得額と今の相場から含み損益を集計。最新の買取相場にワンタップで更新できます。</p>
+          </div>
+          <span class="related-cta">損益を管理 →</span>
+        </a>
+      </div>
+    </section>
   </main>
 
-  <div id="psaStickyBar" class="sticky-verdict-bar" role="status" aria-live="polite">
+  <div id="psaStickyBar" class="sticky-verdict-bar" aria-hidden="true">
     <div>
       <div id="psaStickyTitle" class="sticky-verdict-text">—</div>
       <span id="psaStickySub" class="sticky-verdict-sub"></span>
     </div>
-    <button type="button" class="sticky-jump-btn" data-sticky-jump>結果へ ↑</button>
+    <button type="button" class="sticky-jump-btn" data-sticky-jump tabindex="-1">結果へ ↑</button>
   </div>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-title">トレカ損益ラボ（TCG Profit Lab）</p>
-          <p style="margin:0;">ポケカ・トレカの売却手取り、PSA鑑定、オリパ期待値、BOX資産管理を無料で計算できるWebツール集です。</p>
+          <p class="footer-title">トレカ損益ラボ</p>
+          <p class="footer-about">ポケカ・トレカを売る前、鑑定に出す前、オリパを引く前に損益を確かめられる無料の計算ツール集です。会員登録は不要で、入力した内容はお使いのブラウザの外に送りません。</p>
         </div>
         <div>
-          <p class="footer-title">計算ツール</p>
+          <p class="footer-title">ツール</p>
           <ul class="footer-links">
-            <li><a href="./sell-compare.html">フリマ vs 買取店 手取り比較</a></li>
-            <li><a href="./psa.html">PSA鑑定 損益シミュレーター</a></li>
-            <li><a href="./oripa.html">オリパ還元率・爆死確率計算機</a></li>
-            <li><a href="./portfolio.html">未開封BOX・カード資産管理</a></li>
+            <li><a href="./sell-compare.html">フリマと買取店の手取り比較</a></li>
+            <li><a href="./market/">未開封BOXの買取相場</a></li>
+            <li><a href="./psa.html">PSA鑑定の損益計算</a></li>
+            <li><a href="./oripa.html">オリパの還元率・爆死率計算</a></li>
+            <li><a href="./portfolio.html">保有BOX・カードの損益管理</a></li>
           </ul>
         </div>
         <div>
           <p class="footer-title">サイト情報</p>
           <ul class="footer-links">
+            <li><a href="./about.html">運営者情報・計算の根拠</a></li>
             <li><a href="./privacy.html">プライバシーポリシー・免責事項</a></li>
+            <li><a data-contact-link href="https://github.com/keyanbaitian6-cell/pokeca-price-compare/issues" target="_blank" rel="noopener noreferrer">お問い合わせ</a></li>
             <li><a data-x-link href="#" target="_blank" rel="noopener noreferrer" hidden>公式X</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span data-site-operator>トレカ損益ラボ運営</span></span>
-        <span>最終更新: <span data-site-updated>2026-11-26</span></span>
+        <span>最終更新 <span data-site-updated>2026-12-23</span></span>
       </div>
     </div>
   </footer>
