@@ -145,7 +145,7 @@ for (const viewport of [PHONE, PC]) {
       assert.equal(await page.locator('#detailTitle').textContent(), target.name);
       const amazon = page.locator('#detailAmazon');
       assert.ok(await amazon.locator('.pr-tag').isVisible());
-      assert.match(await amazon.textContent(), /売れた価格ではありません[\s\S]*Amazon のアソシエイトとして/);
+      assert.match(await amazon.textContent(), /出品価格を見る。売れた価格とは違います[\s\S]*Amazon のアソシエイトとして/);
       const priceLink = new URL(await amazon.locator('a').getAttribute('href'));
       assert.equal(priceLink.searchParams.get('k'), `ポケモンカードゲーム ${target.name} BOX`);
       assert.equal(await amazon.locator('a').getAttribute('rel'), 'sponsored nofollow noopener');

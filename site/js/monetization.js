@@ -48,9 +48,9 @@ const amazonSearch = (keyword) => `https://www.amazon.co.jp/s?k=${encodeURICompo
 
 /** 相場表の下に出す、BOXの保管と発送に使う用品。価格・レビュー・星の数は載せない */
 const AMAZON_SUPPLIES = [
-  { name: '未開封BOX用ケース', icon: 'box', note: '売るまでの保管に。拡張パックなどのBOX用', url: amazonProduct('B0BS226SYW') },
-  { name: 'トレカドライボックス', icon: 'dry', note: '湿度計と、くり返し使える乾燥剤つき', url: amazonSearch('ナカバヤシ トレカドライボックス 27L TKB-27L') },
-  { name: '緩衝材（プチプチ）', icon: 'bubble', note: '送るときに、角とシュリンクを守る', url: amazonSearch('プチプチ 緩衝材 ロール 幅30cm') },
+  { name: '未開封BOX用ケース', icon: 'box', note: '拡張パックなどのBOX用', url: amazonProduct('B0BS226SYW') },
+  { name: 'ドライボックス', icon: 'dry', note: '湿度計と乾燥剤つき', url: amazonSearch('ナカバヤシ トレカドライボックス 27L TKB-27L') },
+  { name: '緩衝材（プチプチ）', icon: 'bubble', note: '角とシュリンクを守る', url: amazonSearch('プチプチ 緩衝材 ロール 幅30cm') },
 ];
 
 export function getAmazonKit() {
@@ -64,9 +64,9 @@ export function getAmazonBoxPrice(boxName) {
   const prefix = /ポケモンカード|カードゲーム/.test(name) ? '' : 'ポケモンカードゲーム ';
   const suffix = /BOX|ボックス/.test(name) ? '' : ' BOX';
   return {
-    name: `${name}の出品価格`,
+    name,
     icon: 'tag',
-    note: '売値の参考に。売れた価格ではありません',
+    note: '出品価格を見る。売れた価格とは違います',
     url: amazonSearch(`${prefix}${name}${suffix}`),
   };
 }

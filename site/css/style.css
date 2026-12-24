@@ -1836,6 +1836,9 @@ ul.kit-list {
 .kit-name,
 .kit-note {
   display: block;
+  /* 句読点と空白で折り返す。1行に収まらない長い名前だけ、途中で折り返す */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .kit-name {
