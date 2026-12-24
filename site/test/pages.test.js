@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
+import { AMAZON_TRACKING_ID, getAmazonBoxPrice, getAmazonKit, hasActiveAffiliateLinks } from '../js/monetization.js';
 
 const BASE = 'https://keyanbaitian6-cell.github.io/pokeca-price-compare/';
 const TOOL_SITE_URL = 'https://keyanbaitian6-cell.github.io/tcg-profit-lab/';
@@ -60,7 +61,10 @@ for (const [file, path] of Object.entries(PAGES)) {
   });
 
   test(`${file}: PR表記の置き場所と、運営者情報・プライバシーへのリンクがある`, () => {
-    assert.match(html, /id="prDisclosureBar"/);
+    // 広告があるときは、JavaScriptの読み込みを待たずに見えるよう、最初から出しておく
+    assert.match(html, /<aside id="prDisclosureBar"[^>]*>/);
+    if (hasActiveAffiliateLinks()) assert.doesNotMatch(html, /<aside id="prDisclosureBar"[^>]*\shidden/);
+    assert.match(html, /アフィリエイト広告を含み、文章の作成にAIを使っています/);
     assert.match(html, /href="[^"]*privacy\.html"/);
     assert.match(html, /href="[^"]*about\.html"/);
     assert.match(html, /data-contact-link/);
@@ -91,6 +95,24 @@ for (const file of Object.keys(TOOL_PAGES)) {
     );
   });
 }
+
+test('Amazonのリンクは、トラッキングIDとアイコンがそろい、価格や評価を書いていない', { skip: AMAZON_TRACKING_ID === '' }, () => {
+  assert.match(AMAZON_TRACKING_ID, /^[a-z0-9-]+-22$/);
+  const icons = read('assets/kit-icons.svg');
+  const links = [...getAmazonKit(), getAmazonBoxPrice('メガブレイブ')];
+  assert.equal(links.length, 4);
+  for (const { name, note, icon, url } of links) {
+    const { origin, searchParams } = new URL(url);
+    assert.equal(origin, 'https://www.amazon.co.jp', name);
+    assert.deepEqual(searchParams.getAll('tag'), [AMAZON_TRACKING_ID], name);
+    assert.ok(icons.includes(`<symbol id="${icon}"`), name);
+    assert.doesNotMatch(note, /円|★|星|レビュー|口コミ|最安|人気|No\.?1|おすすめ/, name);
+  }
+  const keyword = (name) => new URL(getAmazonBoxPrice(name).url).searchParams.get('k');
+  assert.equal(keyword('メガブレイブ'), 'ポケモンカードゲーム メガブレイブ BOX');
+  assert.equal(keyword('ポケモンカード151'), 'ポケモンカード151 BOX');
+  assert.equal(getAmazonBoxPrice(''), null);
+});
 
 test('sitemap.xml が公開ページと一致する', () => {
   const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);

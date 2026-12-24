@@ -796,6 +796,10 @@
   font-size: 0.84rem;
 }
 
+.modal-panel .rec-box {
+  margin: 0 0 14px;
+}
+
 .detail-actions {
   display: flex;
   align-items: center;

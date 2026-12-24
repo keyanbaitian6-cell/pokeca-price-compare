@@ -5,6 +5,7 @@
  */
 
 import { initCommonChrome, buildPageUrl, buildXShareUrl, renderContextualRecommendation, scrollToEl } from '../js/common.js';
+import { getAmazonBoxPrice, getAmazonKit } from '../js/monetization.js';
 import { MARKET_HOLDINGS_KEY as HOLDINGS_STORAGE_KEY, findMarketItem, normalizeBoxName } from '../js/market-data.js';
 
 const DATA_URL = './data/market_index.json';
@@ -687,6 +688,10 @@ function openDetailModal(itemId) {
     ・<strong>Yahoo!フリマ（手数料5%・送料+梱包640円）:</strong> <span class="num" style="font-weight:700;">${fmtYen(item.yahoo_break_even_yen)}</span> 以上で売れるならYahoo!フリマ有利
   `;
 
+  const amazonPrice = getAmazonBoxPrice(item.name);
+  els.detailAmazon.hidden = !amazonPrice;
+  if (amazonPrice) renderContextualRecommendation(els.detailAmazon, { title: 'フリマで売る前に', kit: [amazonPrice] });
+
   els.detailSellCompareLink.href = sellCompareUrl(item);
   const weekText = item.week_diff_yen ? `（7日前比 ${fmtSignedYen(item.week_diff_yen)}）` : '';
   els.detailShareBtn.href = buildXShareUrl(
@@ -757,6 +762,8 @@ function renderRecommendation() {
   renderContextualRecommendation(els.marketRecBox, {
     category: 'buyback',
     title: '相場を見たあとの売り方',
+    kit: getAmazonKit(),
+    kitTitle: '売るまで・送るときに使うもの',
     fallbackTip:
       '参考高値は、集計した店の中でいちばん高い買取価格です。同じBOXでも店によって差があるため、査定に出す前に複数の店の条件を確かめましょう。フリマの方が得になる価格は、各BOXの「詳細」で確認できます。',
     links: [
@@ -931,6 +938,7 @@ async function init() {
     'detailChartRange',
     'detailChartContainer',
     'detailBreakEven',
+    'detailAmazon',
     'detailSellCompareLink',
     'detailShareBtn',
     'detailCloseBtn',

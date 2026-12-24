@@ -6,7 +6,8 @@
  *    提携した案件のURLを下の AFFILIATE_OFFERS の `url` に貼り付けてください。
  * 2. `url` を設定した項目だけ自動でボタンが表示され、景品表示法（ステマ規制）対応の
  *    「PR（広告）」表記も自動で有効化されます。
- * 3. Google AdSense 審査通過後は ADSENSE_CONFIG.enabled を true にして
+ * 3. Amazonの用品リンクは、下の AMAZON_TRACKING_ID と AMAZON_SUPPLIES で管理します。
+ * 4. Google AdSense 審査通過後は ADSENSE_CONFIG.enabled を true にして
  *    clientId と各 slotId を入力するだけで広告枠が表示されます。
  *
  * 詳しい手順はリポジトリ直下の MONETIZATION_GUIDE.md を参照してください。
@@ -33,11 +34,51 @@ export const ADSENSE_CONFIG = {
 };
 
 /**
+ * Amazonアソシエイトのトラッキング ID
+ * - 空にすると、相場ページのAmazonのリンクとPR表記はすべて消える
+ * - このサイトのURLを、アソシエイト・セントラルの「ウェブサイトとモバイルアプリの一覧」に
+ *   登録してから公開する（登録していないサイトには掲載できない）
+ */
+export const AMAZON_TRACKING_ID = 'pokeadd-22';
+
+/** 商品ページへのリンク */
+const amazonProduct = (asin) => `https://www.amazon.co.jp/dp/${asin}/ref=nosim?tag=${AMAZON_TRACKING_ID}`;
+/** 検索結果へのリンク。商品の入れ替わりや在庫切れがあっても、リンク切れにならない */
+const amazonSearch = (keyword) => `https://www.amazon.co.jp/s?k=${encodeURIComponent(keyword)}&tag=${AMAZON_TRACKING_ID}`;
+
+/** 相場表の下に出す、BOXの保管と発送に使う用品。価格・レビュー・星の数は載せない */
+const AMAZON_SUPPLIES = [
+  { name: '未開封BOX用ケース', icon: 'box', note: '売るまでの保管に。拡張パックなどのBOX用', url: amazonProduct('B0BS226SYW') },
+  { name: 'トレカドライボックス', icon: 'dry', note: '湿度計と、くり返し使える乾燥剤つき', url: amazonSearch('ナカバヤシ トレカドライボックス 27L TKB-27L') },
+  { name: '緩衝材（プチプチ）', icon: 'bubble', note: '送るときに、角とシュリンクを守る', url: amazonSearch('プチプチ 緩衝材 ロール 幅30cm') },
+];
+
+export function getAmazonKit() {
+  return AMAZON_TRACKING_ID ? AMAZON_SUPPLIES : [];
+}
+
+/** 選んだBOXの、Amazonでの出品価格を確かめるリンク */
+export function getAmazonBoxPrice(boxName) {
+  const name = String(boxName || '').trim();
+  if (!AMAZON_TRACKING_ID || !name) return null;
+  const prefix = /ポケモンカード|カードゲーム/.test(name) ? '' : 'ポケモンカードゲーム ';
+  const suffix = /BOX|ボックス/.test(name) ? '' : ' BOX';
+  return {
+    name: `${name}の出品価格`,
+    icon: 'tag',
+    note: '売値の参考に。売れた価格ではありません',
+    url: amazonSearch(`${prefix}${name}${suffix}`),
+  };
+}
+
+/**
  * 文脈連動アフィリエイト案件設定
  * ユーザーの計算結果（「買取店が得」「フリマが得」「PSA提出が得」等）に応じて
  * 最も成約率の高いカテゴリのカードを自動表示します。
  *
  * url が空文字（''）の間はアフィリエイトリンクを出さず、クリーンな実用ガイドのみ表示します。
+ * A8.net の広告コードは、<a> の href を url に、<img> の src を pixelUrl に貼ります。
+ * 広告コードはサイトごとに発行されるため、本サイト（tcg-profit-lab）のものを使い回しません。
  */
 export const AFFILIATE_OFFERS = {
   buyback: [
@@ -121,9 +162,7 @@ export const AFFILIATE_OFFERS = {
  * 設定済みの有効なアフィリエイト案件が存在するか判定（ステマ規制のPR表記自動制御に使用）
  */
 export function hasActiveAffiliateLinks() {
-  return Object.values(AFFILIATE_OFFERS).some((list) =>
-    list.some((offer) => typeof offer.url === 'string' && offer.url.trim().startsWith('http'))
-  );
+  return Boolean(AMAZON_TRACKING_ID) || Object.keys(AFFILIATE_OFFERS).some((category) => getActiveOffers(category).length > 0);
 }
 
 /**
@@ -132,4 +171,10 @@ export function hasActiveAffiliateLinks() {
 export function getActiveOffers(category) {
   const list = AFFILIATE_OFFERS[category] || [];
   return list.filter((offer) => typeof offer.url === 'string' && offer.url.trim().startsWith('http'));
+}
+
+/** 計測用 1x1 画像の URL。https のみ許可し、未設定・不正な値は空文字を返す */
+export function getTrackingPixelUrl(offer) {
+  const raw = offer && typeof offer.pixelUrl === 'string' ? offer.pixelUrl.trim() : '';
+  return raw.startsWith('https://') ? raw : '';
 }

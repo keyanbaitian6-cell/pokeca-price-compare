@@ -143,6 +143,12 @@ for (const viewport of [PHONE, PC]) {
       await name.click();
       assert.ok(await page.locator('#detailModal').isVisible());
       assert.equal(await page.locator('#detailTitle').textContent(), target.name);
+      const amazon = page.locator('#detailAmazon');
+      assert.ok(await amazon.locator('.pr-tag').isVisible());
+      assert.match(await amazon.textContent(), /売れた価格ではありません[\s\S]*Amazon のアソシエイトとして/);
+      const priceLink = new URL(await amazon.locator('a').getAttribute('href'));
+      assert.equal(priceLink.searchParams.get('k'), `ポケモンカードゲーム ${target.name} BOX`);
+      assert.equal(await amazon.locator('a').getAttribute('rel'), 'sponsored nofollow noopener');
       await page.keyboard.press('Escape');
       assert.ok(await page.locator('#detailModal').isHidden());
       assert.ok(await name.evaluate((el) => el === document.activeElement), '閉じたあと元のボタンに戻る');
@@ -154,6 +160,19 @@ for (const viewport of [PHONE, PC]) {
       assert.equal(Number(params.get('buyback')), target.high_yen);
     }));
 }
+
+check('相場: 広告にはPR表記と表示文があり、本サイトへのリンクも残る', () =>
+  withPage('market/', {}, async (page) => {
+    const box = page.locator('#marketRecBox');
+    await box.locator('.kit-item').first().waitFor();
+    assert.ok(await page.locator('#prDisclosureBar').isVisible());
+    assert.ok(await box.locator('.pr-tag').isVisible());
+    assert.match(await box.textContent(), /複数の店の条件を確かめましょう[\s\S]*Amazon のアソシエイトとして/);
+    const hrefs = await box.locator('.kit-item').evaluateAll((els) => els.map((a) => a.href));
+    assert.equal(hrefs.length, 3);
+    for (const href of hrefs) assert.match(href, /^https:\/\/www\.amazon\.co\.jp\/.*[?&]tag=[a-z0-9-]+-22$/);
+    assert.equal(await box.locator(`.rec-links a[href^="${TOOL_SITE}"]`).count(), 2);
+  }));
 
 check('相場: 見つからない検索は案内を出し、続きを見るで件数が増える', () =>
   withPage('market/', {}, async (page) => {

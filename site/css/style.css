@@ -1376,8 +1376,20 @@ table.data-table {
   gap: 10px;
 }
 
+/* ASP計測用1x1画像：レイアウトに影響させない（display:none だと計測されないため使わない） */
+.aff-pixel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .rec-item {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -1385,6 +1397,15 @@ table.data-table {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+}
+
+.rec-item > .btn {
+  flex-shrink: 0;
+}
+
+.rec-item-body {
+  flex: 1 1 280px;
+  min-width: 0;
 }
 
 .rec-item-body h4 {
@@ -1752,6 +1773,100 @@ table.data-table {
 .content-section dd a,
 .data-table a {
   text-decoration: underline;
+}
+
+/* ==========================================================================
+   Amazonの用品リンク（買取サービスの案件より控えめな、1行ずつの一覧）
+   - 行のどこを押しても商品を開ける
+   ========================================================================== */
+
+.rec-tip + .kit-list {
+  margin-top: 10px;
+}
+
+ul.kit-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit-list > li {
+  margin: 0;
+  min-width: 0;
+}
+
+.kit-list a.kit-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.kit-list a.kit-item:hover {
+  background: var(--brand-tint);
+  border-color: var(--brand-border);
+}
+
+.kit-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kit-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.kit-name,
+.kit-note {
+  display: block;
+}
+
+.kit-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.kit-note {
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+.kit-cta {
+  flex: none;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--brand);
+  white-space: nowrap;
+}
+
+p.kit-title {
+  margin: 14px 0 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+p.kit-disclosure {
+  margin: 8px 0 0;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
 }
 
 .content-page {
@@ -2171,9 +2286,8 @@ table.data-table {
     justify-content: flex-start;
   }
 
-  .rec-item {
-    flex-direction: column;
-    align-items: flex-start;
+  .kit-cta-verb {
+    display: none;
   }
 
   .content-section {
@@ -2192,6 +2306,10 @@ table.data-table {
 
 /* 幅320px前後の小さいスマホ */
 @media (max-width: 359px) {
+  .kit-icon {
+    display: none;
+  }
+
   .verified-pill {
     display: none;
   }
