@@ -66,6 +66,11 @@ for (const [file, path] of Object.entries(PAGES)) {
     assert.match(html, /data-contact-link/);
   });
 
+  test(`${file}: 文字の表示に外部のフォントを読み込まない`, () => {
+    assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com/);
+    assert.match(html, /<link rel="preload" href="\.\.\/assets\/fonts\/[^"]+\.woff2" as="font"/);
+  });
+
   test(`${file}: 改定前の料金や日付が残っていない`, () => {
     assert.doesNotMatch(html, /2026年11月|5,980円|5980|楽天ROOM/);
   });

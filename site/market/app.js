@@ -292,8 +292,8 @@ function renderSummary() {
   // Movers
   const gainers = payload.highlights?.week_gainers || [];
   const losers = payload.highlights?.week_losers || [];
-  if (gainers.length || losers.length) {
-    els.moversSection.hidden = false;
+  els.moversSection.hidden = gainers.length + losers.length === 0;
+  if (!els.moversSection.hidden) {
     els.weekGainersList.innerHTML = gainers.length
       ? gainers
           .map(
@@ -969,6 +969,9 @@ async function init() {
     const msg = `相場データを読み込めませんでした（${err.message}）。時間をおいて、ページを再読み込みしてください。`;
     els.marketTableBody.innerHTML = `<tr><td colspan="9" class="empty-state">${escapeHtml(msg)}</td></tr>`;
     els.mobileCards.innerHTML = `<div class="empty-state">${escapeHtml(msg)}</div>`;
+    els.moversSection.hidden = true;
+  } finally {
+    document.getElementById('main').classList.remove('is-loading');
   }
 }
 

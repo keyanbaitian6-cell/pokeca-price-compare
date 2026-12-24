@@ -193,6 +193,25 @@
   gap: 6px;
 }
 
+/* 相場データが届く前から、届いたあとに近い高さを取っておく。検索欄や一覧が後から下へずれるのを防ぐ */
+.is-loading .mover-chips {
+  min-height: 78px;
+}
+
+.is-loading .series-pills {
+  min-height: 47px;
+}
+
+.is-loading .table-card,
+.is-loading .mobile-cards {
+  min-height: 100vh;
+}
+
+.mover-chip.is-placeholder {
+  color: var(--ink-muted);
+  cursor: default;
+}
+
 .mover-chip {
   display: inline-flex;
   align-items: center;
@@ -951,6 +970,10 @@ body:has(.portfolio-dock:not([hidden])) .site-footer {
     order: -1;
     margin: 0 4px 0 0;
     white-space: nowrap;
+  }
+
+  .is-loading .mover-chips {
+    min-height: 0;
   }
 
   .mover-chips {

@@ -3,6 +3,17 @@
    Instant Above-the-Fold Calculators / Progressive Disclosure / High Readability
    ========================================================================== */
 
+/* 数字と英字だけに使う書体（SIL Open Font License。assets/fonts/OFL.txt）。
+   日本語は端末に入っている書体で表示し、文字データのダウンロードをなくしている */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('../assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+2191, U+2193, U+2212;
+}
+
 :root {
   --bg-canvas: #f6f4ef;
   --bg-surface: #ffffff;
@@ -37,7 +48,7 @@
   --shadow-md: 0 10px 26px -10px rgba(21, 24, 28, 0.10), 0 2px 6px rgba(21, 24, 28, 0.04);
   --shadow-sticky: 0 -6px 20px rgba(21, 24, 28, 0.12);
 
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic UI', Meiryo, sans-serif;
   --container-max: 1080px;
 }
 

@@ -18,7 +18,7 @@ const PREFIX = '/pokeca-price-compare/';
 const TOOL_SITE = 'https://keyanbaitian6-cell.github.io/tcg-profit-lab/';
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webmanifest': 'application/manifest+json',
+  '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webmanifest': 'application/manifest+json',
 };
 
 const server = createServer(async (req, res) => {
@@ -181,7 +181,36 @@ check('相場で入れた箱数が保存され、BOX管理の取り込みへ進�
 check('相場データを読めない日は、読み込めないと知らせる', () =>
   withPage('market/', { blockMarket: true }, async (page) => {
     await page.waitForFunction(() => /読み込めませんでした/.test(document.getElementById('mobileCards').textContent));
+    // 値動きの欄に「読込中」を残さない
+    assert.ok(await page.locator('#moversSection').isHidden());
   }));
+
+for (const viewport of [PHONE, PC]) {
+  check(`相場データが遅れて届いても、検索欄と一覧が大きくずれない（幅${viewport.width}px）`, async () => {
+    const context = await browser.newContext({ viewport, isMobile: viewport.width < 900, locale: 'ja-JP' });
+    try {
+      await context.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+      await context.route('**/market_index.json', async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        await route.continue();
+      });
+      await context.addInitScript(() => {
+        window.shift = 0;
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) window.shift += entry.value;
+        }).observe({ type: 'layout-shift', buffered: true });
+      });
+      const page = await context.newPage();
+      await page.goto(`${base}market/`);
+      await page.waitForFunction(() => !document.getElementById('main').classList.contains('is-loading'));
+      await page.waitForTimeout(300);
+      const shift = await page.evaluate(() => window.shift);
+      assert.ok(shift < 0.1, `ずれの量 ${shift.toFixed(3)}`);
+    } finally {
+      await context.close();
+    }
+  });
+}
 
 check('公開中の相場データで、BOX名が別の商品に一致しない', async () => {
   for (const item of market.items) assert.equal(findMarketItem(market.items, item.name).id, item.id, item.name);
