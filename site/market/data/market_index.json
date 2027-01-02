@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "as_of_date": "2027-01-01",
-  "fetched_at": "2027-01-01T14:15:44+09:00",
+  "as_of_date": "2027-01-02",
+  "fetched_at": "2027-01-02T14:16:09+09:00",
   "anonymized": true,
   "monitored_store_count": 6,
   "summary": {
@@ -9,18 +9,18 @@
     "multi_store_boxes": 75,
     "three_plus_store_boxes": 56,
     "no_shrink_compared_boxes": 41,
-    "history_days": 107,
-    "mood_label": "やや強気（上昇優勢）",
-    "mood_summary": "前回比は上昇1銘柄・下落0銘柄・横ばい135銘柄／7日前比は上昇54銘柄・下落4銘柄・横ばい78銘柄で、相場全体は「やや強気（上昇優勢）」の地合いです。",
-    "prev_up_count": 1,
+    "history_days": 108,
+    "mood_label": "強気（上昇優勢）",
+    "mood_summary": "前回比は上昇15銘柄・下落0銘柄・横ばい121銘柄／7日前比は上昇49銘柄・下落1銘柄・横ばい86銘柄で、相場全体は「強気（上昇優勢）」の地合いです。",
+    "prev_up_count": 15,
     "prev_down_count": 0,
-    "prev_flat_count": 135,
-    "week_up_count": 54,
-    "week_down_count": 4,
+    "prev_flat_count": 121,
+    "week_up_count": 49,
+    "week_down_count": 1,
     "median_spread_rate": 0.1045,
     "max_spread_rate": 0.3667,
     "max_spread_yen": 300000,
-    "high_spread_box_count": 41,
+    "high_spread_box_count": 42,
     "series_counts": {
       "MEGA": 10,
       "SV": 27,
@@ -34,87 +34,95 @@
   "highlights": {
     "prev_gainers": [
       {
-        "product_name": "熱風のアリーナ",
-        "latest_price_yen": 16200,
-        "reference_price_yen": 16000,
-        "reference_date": "2026-12-31",
+        "product_name": "スペシャル ポケモンセンターヒロシマ",
+        "latest_price_yen": 10500,
+        "reference_price_yen": 10000,
+        "reference_date": "2027-01-01",
+        "diff_yen": 500,
+        "diff_rate": 0.05
+      },
+      {
+        "product_name": "スペースジャグラー",
+        "latest_price_yen": 14000,
+        "reference_price_yen": 13500,
+        "reference_date": "2027-01-01",
+        "diff_yen": 500,
+        "diff_rate": 0.037
+      },
+      {
+        "product_name": "スペシャル ポケモンセンタートウホク",
+        "latest_price_yen": 9800,
+        "reference_price_yen": 9500,
+        "reference_date": "2027-01-01",
+        "diff_yen": 300,
+        "diff_rate": 0.0316
+      },
+      {
+        "product_name": "スペシャル ポケモンセンターフクオカ",
+        "latest_price_yen": 8000,
+        "reference_price_yen": 7800,
+        "reference_date": "2027-01-01",
         "diff_yen": 200,
-        "diff_rate": 0.0125
+        "diff_rate": 0.0256
+      },
+      {
+        "product_name": "メガシンフォニア",
+        "latest_price_yen": 6800,
+        "reference_price_yen": 6700,
+        "reference_date": "2027-01-01",
+        "diff_yen": 100,
+        "diff_rate": 0.0149
       }
     ],
     "prev_losers": [],
     "week_gainers": [
       {
         "product_name": "スペシャル ポケモンセンタートウホク",
-        "latest_price_yen": 9500,
+        "latest_price_yen": 9800,
         "reference_price_yen": 8000,
-        "reference_date": "2026-12-25",
-        "diff_yen": 1500,
-        "diff_rate": 0.1875
+        "reference_date": "2026-12-26",
+        "diff_yen": 1800,
+        "diff_rate": 0.225
       },
       {
         "product_name": "スペシャル ポケモンセンターヒロシマ",
-        "latest_price_yen": 10000,
+        "latest_price_yen": 10500,
         "reference_price_yen": 9000,
-        "reference_date": "2026-12-25",
-        "diff_yen": 1000,
-        "diff_rate": 0.1111
-      },
-      {
-        "product_name": "変幻の仮面",
-        "latest_price_yen": 11000,
-        "reference_price_yen": 10000,
-        "reference_date": "2026-12-25",
-        "diff_yen": 1000,
-        "diff_rate": 0.1
+        "reference_date": "2026-12-26",
+        "diff_yen": 1500,
+        "diff_rate": 0.1667
       },
       {
         "product_name": "メガブレイブ",
         "latest_price_yen": 8000,
         "reference_price_yen": 7000,
-        "reference_date": "2026-12-25",
-        "diff_yen": 700,
-        "diff_rate": 0.1
+        "reference_date": "2026-12-26",
+        "diff_yen": 800,
+        "diff_rate": 0.1143
+      },
+      {
+        "product_name": "変幻の仮面",
+        "latest_price_yen": 11100,
+        "reference_price_yen": 10000,
+        "reference_date": "2026-12-26",
+        "diff_yen": 1100,
+        "diff_rate": 0.11
       },
       {
         "product_name": "クリムゾンヘイズ",
-        "latest_price_yen": 10500,
-        "reference_price_yen": 9600,
-        "reference_date": "2026-12-25",
-        "diff_yen": 900,
-        "diff_rate": 0.0938
+        "latest_price_yen": 10600,
+        "reference_price_yen": 9650,
+        "reference_date": "2026-12-26",
+        "diff_yen": 950,
+        "diff_rate": 0.0984
       }
     ],
     "week_losers": [
       {
-        "product_name": "サイバージャッジ",
-        "latest_price_yen": 8500,
-        "reference_price_yen": 9300,
-        "reference_date": "2026-12-25",
-        "diff_yen": -800,
-        "diff_rate": -0.086
-      },
-      {
-        "product_name": "ニンジャスピナー",
-        "latest_price_yen": 6400,
-        "reference_price_yen": 7000,
-        "reference_date": "2026-12-25",
-        "diff_yen": -600,
-        "diff_rate": -0.0857
-      },
-      {
-        "product_name": "古代の咆哮",
-        "latest_price_yen": 8900,
-        "reference_price_yen": 9500,
-        "reference_date": "2026-12-25",
-        "diff_yen": -600,
-        "diff_rate": -0.0632
-      },
-      {
         "product_name": "未来の一閃",
         "latest_price_yen": 8800,
         "reference_price_yen": 8900,
-        "reference_date": "2026-12-25",
+        "reference_date": "2026-12-26",
         "diff_yen": -100,
         "diff_rate": -0.0112
       }
@@ -131,7 +139,7 @@
       "msrp_ratio": 1.0,
       "msrp_diff_yen": 0,
       "high_yen": 6000,
-      "median_yen": 5750,
+      "median_yen": 6000,
       "low_yen": 5500,
       "second_best_yen": 6000,
       "top_lead_yen": 0,
@@ -143,14 +151,10 @@
       "no_shrink_gap_yen": 300,
       "no_shrink_gap_rate": 0.05,
       "prev_diff_yen": 0,
-      "week_diff_yen": 100,
+      "week_diff_yen": 200,
       "mercari_break_even_yen": 7377,
       "yahoo_break_even_yen": 6989,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 6500
-        },
         {
           "date": "2026-12-03",
           "price": 6800
@@ -266,6 +270,10 @@
         {
           "date": "2027-01-01",
           "price": 6000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 6000
         }
       ]
     },
@@ -295,10 +303,6 @@
       "mercari_break_even_yen": 19599,
       "yahoo_break_even_yen": 18568,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 15500
-        },
         {
           "date": "2026-12-03",
           "price": 16600
@@ -414,6 +418,10 @@
         {
           "date": "2027-01-01",
           "price": 17000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 17000
         }
       ]
     },
@@ -443,10 +451,6 @@
       "mercari_break_even_yen": 8155,
       "yahoo_break_even_yen": 7726,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 7000
-        },
         {
           "date": "2026-12-03",
           "price": 6700
@@ -562,6 +566,10 @@
         {
           "date": "2027-01-01",
           "price": 6700
+        },
+        {
+          "date": "2027-01-02",
+          "price": 6700
         }
       ]
     },
@@ -587,14 +595,10 @@
       "no_shrink_gap_yen": 900,
       "no_shrink_gap_rate": 0.125,
       "prev_diff_yen": 0,
-      "week_diff_yen": 200,
+      "week_diff_yen": 400,
       "mercari_break_even_yen": 8711,
       "yahoo_break_even_yen": 8252,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 6500
-        },
         {
           "date": "2026-12-03",
           "price": 6500
@@ -710,6 +714,10 @@
         {
           "date": "2027-01-01",
           "price": 7200
+        },
+        {
+          "date": "2027-01-02",
+          "price": 7200
         }
       ]
     },
@@ -735,14 +743,10 @@
       "no_shrink_gap_yen": 900,
       "no_shrink_gap_rate": 0.1406,
       "prev_diff_yen": 0,
-      "week_diff_yen": -600,
+      "week_diff_yen": 0,
       "mercari_break_even_yen": 7822,
       "yahoo_break_even_yen": 7410,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 6800
-        },
         {
           "date": "2026-12-03",
           "price": 6500
@@ -858,6 +862,10 @@
         {
           "date": "2027-01-01",
           "price": 6400
+        },
+        {
+          "date": "2027-01-02",
+          "price": 6400
         }
       ]
     },
@@ -887,10 +895,6 @@
       "mercari_break_even_yen": 8155,
       "yahoo_break_even_yen": 7726,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 7000
-        },
         {
           "date": "2026-12-03",
           "price": 7000
@@ -1006,6 +1010,10 @@
         {
           "date": "2027-01-01",
           "price": 6700
+        },
+        {
+          "date": "2027-01-02",
+          "price": 6700
         }
       ]
     },
@@ -1016,29 +1024,25 @@
       "set_code": "M2a",
       "release_date": "2025-11-28",
       "msrp_yen": 5500,
-      "msrp_ratio": 1.91,
-      "msrp_diff_yen": 5000,
-      "high_yen": 10500,
+      "msrp_ratio": 1.93,
+      "msrp_diff_yen": 5100,
+      "high_yen": 10600,
       "median_yen": 10250,
       "low_yen": 10000,
       "second_best_yen": 10400,
-      "top_lead_yen": 100,
-      "spread_yen": 500,
-      "spread_rate": 0.0476,
+      "top_lead_yen": 200,
+      "spread_yen": 600,
+      "spread_rate": 0.0566,
       "store_count": 5,
       "condition_inferred": false,
       "no_shrink_high_yen": 9500,
-      "no_shrink_gap_yen": 1000,
-      "no_shrink_gap_rate": 0.0952,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 0,
-      "mercari_break_even_yen": 12377,
-      "yahoo_break_even_yen": 11726,
+      "no_shrink_gap_yen": 1100,
+      "no_shrink_gap_rate": 0.1038,
+      "prev_diff_yen": 100,
+      "week_diff_yen": 100,
+      "mercari_break_even_yen": 12488,
+      "yahoo_break_even_yen": 11831,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 10000
-        },
         {
           "date": "2026-12-03",
           "price": 10000
@@ -1154,6 +1158,10 @@
         {
           "date": "2027-01-01",
           "price": 10500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 10600
         }
       ]
     },
@@ -1164,29 +1172,25 @@
       "set_code": "M2",
       "release_date": "2025-09-26",
       "msrp_yen": 5400,
-      "msrp_ratio": 2.5,
-      "msrp_diff_yen": 8100,
-      "high_yen": 13500,
+      "msrp_ratio": 2.52,
+      "msrp_diff_yen": 8200,
+      "high_yen": 13600,
       "median_yen": 13150,
       "low_yen": 12000,
       "second_best_yen": 13400,
-      "top_lead_yen": 100,
-      "spread_yen": 1500,
-      "spread_rate": 0.1111,
+      "top_lead_yen": 200,
+      "spread_yen": 1600,
+      "spread_rate": 0.1176,
       "store_count": 5,
       "condition_inferred": false,
-      "no_shrink_high_yen": 12800,
+      "no_shrink_high_yen": 12900,
       "no_shrink_gap_yen": 700,
-      "no_shrink_gap_rate": 0.0519,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 350,
-      "mercari_break_even_yen": 15711,
-      "yahoo_break_even_yen": 14884,
+      "no_shrink_gap_rate": 0.0515,
+      "prev_diff_yen": 100,
+      "week_diff_yen": 450,
+      "mercari_break_even_yen": 15822,
+      "yahoo_break_even_yen": 14989,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 14000
-        },
         {
           "date": "2026-12-03",
           "price": 14000
@@ -1302,6 +1306,10 @@
         {
           "date": "2027-01-01",
           "price": 13500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 13600
         }
       ]
     },
@@ -1317,8 +1325,8 @@
       "high_yen": 8000,
       "median_yen": 7300,
       "low_yen": 6100,
-      "second_best_yen": 7700,
-      "top_lead_yen": 300,
+      "second_best_yen": 7800,
+      "top_lead_yen": 200,
       "spread_yen": 1900,
       "spread_rate": 0.2375,
       "store_count": 6,
@@ -1327,14 +1335,10 @@
       "no_shrink_gap_yen": 1500,
       "no_shrink_gap_rate": 0.1875,
       "prev_diff_yen": 0,
-      "week_diff_yen": 700,
+      "week_diff_yen": 800,
       "mercari_break_even_yen": 9599,
       "yahoo_break_even_yen": 9094,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 6500
-        },
         {
           "date": "2026-12-03",
           "price": 6500
@@ -1450,6 +1454,10 @@
         {
           "date": "2027-01-01",
           "price": 8000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 8000
         }
       ]
     },
@@ -1460,29 +1468,25 @@
       "set_code": "M1S",
       "release_date": "2025-08-01",
       "msrp_yen": 5400,
-      "msrp_ratio": 1.24,
-      "msrp_diff_yen": 1300,
-      "high_yen": 6700,
+      "msrp_ratio": 1.26,
+      "msrp_diff_yen": 1400,
+      "high_yen": 6800,
       "median_yen": 6400,
       "low_yen": 5900,
       "second_best_yen": 6600,
-      "top_lead_yen": 100,
-      "spread_yen": 800,
-      "spread_rate": 0.1194,
+      "top_lead_yen": 200,
+      "spread_yen": 900,
+      "spread_rate": 0.1324,
       "store_count": 6,
       "condition_inferred": false,
       "no_shrink_high_yen": 5600,
-      "no_shrink_gap_yen": 1100,
-      "no_shrink_gap_rate": 0.1642,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 200,
-      "mercari_break_even_yen": 8155,
-      "yahoo_break_even_yen": 7726,
+      "no_shrink_gap_yen": 1200,
+      "no_shrink_gap_rate": 0.1765,
+      "prev_diff_yen": 100,
+      "week_diff_yen": 300,
+      "mercari_break_even_yen": 8266,
+      "yahoo_break_even_yen": 7831,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 6000
-        },
         {
           "date": "2026-12-03",
           "price": 6000
@@ -1598,6 +1602,10 @@
         {
           "date": "2027-01-01",
           "price": 6700
+        },
+        {
+          "date": "2027-01-02",
+          "price": 6800
         }
       ]
     },
@@ -1627,10 +1635,6 @@
       "mercari_break_even_yen": 24822,
       "yahoo_break_even_yen": 23515,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 23000
-        },
         {
           "date": "2026-12-03",
           "price": 21000
@@ -1746,6 +1750,10 @@
         {
           "date": "2027-01-01",
           "price": 21700
+        },
+        {
+          "date": "2027-01-02",
+          "price": 21700
         }
       ]
     },
@@ -1756,29 +1764,25 @@
       "set_code": "SV11B",
       "release_date": "2025-06-06",
       "msrp_yen": 5800,
-      "msrp_ratio": 3.62,
-      "msrp_diff_yen": 15200,
-      "high_yen": 21000,
+      "msrp_ratio": 3.66,
+      "msrp_diff_yen": 15400,
+      "high_yen": 21200,
       "median_yen": 20700,
       "low_yen": 18500,
       "second_best_yen": 21000,
-      "top_lead_yen": 0,
-      "spread_yen": 2500,
-      "spread_rate": 0.119,
+      "top_lead_yen": 200,
+      "spread_yen": 2700,
+      "spread_rate": 0.1274,
       "store_count": 5,
       "condition_inferred": false,
       "no_shrink_high_yen": 18300,
-      "no_shrink_gap_yen": 2700,
-      "no_shrink_gap_rate": 0.1286,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 300,
-      "mercari_break_even_yen": 24044,
-      "yahoo_break_even_yen": 22778,
+      "no_shrink_gap_yen": 2900,
+      "no_shrink_gap_rate": 0.1368,
+      "prev_diff_yen": 200,
+      "week_diff_yen": 500,
+      "mercari_break_even_yen": 24266,
+      "yahoo_break_even_yen": 22989,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 22000
-        },
         {
           "date": "2026-12-03",
           "price": 21700
@@ -1894,6 +1898,10 @@
         {
           "date": "2027-01-01",
           "price": 21000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 21200
         }
       ]
     },
@@ -1919,14 +1927,10 @@
       "no_shrink_gap_yen": 2500,
       "no_shrink_gap_rate": 0.122,
       "prev_diff_yen": 0,
-      "week_diff_yen": 500,
+      "week_diff_yen": 300,
       "mercari_break_even_yen": 23488,
       "yahoo_break_even_yen": 22252,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 19850
-        },
         {
           "date": "2026-12-03",
           "price": 19600
@@ -2042,6 +2046,10 @@
         {
           "date": "2027-01-01",
           "price": 20500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 20500
         }
       ]
     },
@@ -2071,10 +2079,6 @@
       "mercari_break_even_yen": 21377,
       "yahoo_break_even_yen": 20252,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 19000
-        },
         {
           "date": "2026-12-03",
           "price": 19000
@@ -2190,6 +2194,10 @@
         {
           "date": "2027-01-01",
           "price": 18600
+        },
+        {
+          "date": "2027-01-02",
+          "price": 18600
         }
       ]
     },
@@ -2200,29 +2208,25 @@
       "set_code": "SV10",
       "release_date": "2025-04-18",
       "msrp_yen": 5400,
-      "msrp_ratio": 3.43,
-      "msrp_diff_yen": 13100,
-      "high_yen": 18500,
+      "msrp_ratio": 3.44,
+      "msrp_diff_yen": 13200,
+      "high_yen": 18600,
       "median_yen": 18050,
       "low_yen": 17500,
       "second_best_yen": 18400,
-      "top_lead_yen": 100,
-      "spread_yen": 1000,
-      "spread_rate": 0.0541,
+      "top_lead_yen": 200,
+      "spread_yen": 1100,
+      "spread_rate": 0.0591,
       "store_count": 6,
       "condition_inferred": false,
       "no_shrink_high_yen": 17000,
-      "no_shrink_gap_yen": 1500,
-      "no_shrink_gap_rate": 0.0811,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 400,
-      "mercari_break_even_yen": 21266,
-      "yahoo_break_even_yen": 20147,
+      "no_shrink_gap_yen": 1600,
+      "no_shrink_gap_rate": 0.086,
+      "prev_diff_yen": 100,
+      "week_diff_yen": 500,
+      "mercari_break_even_yen": 21377,
+      "yahoo_break_even_yen": 20252,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 19000
-        },
         {
           "date": "2026-12-03",
           "price": 18850
@@ -2338,6 +2342,10 @@
         {
           "date": "2027-01-01",
           "price": 18500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 18600
         }
       ]
     },
@@ -2348,29 +2356,25 @@
       "set_code": "SV9a",
       "release_date": "2025-03-14",
       "msrp_yen": 5400,
-      "msrp_ratio": 3.0,
-      "msrp_diff_yen": 10800,
-      "high_yen": 16200,
+      "msrp_ratio": 3.04,
+      "msrp_diff_yen": 11000,
+      "high_yen": 16400,
       "median_yen": 15400,
       "low_yen": 15000,
-      "second_best_yen": 16000,
+      "second_best_yen": 16200,
       "top_lead_yen": 200,
-      "spread_yen": 1200,
-      "spread_rate": 0.0741,
+      "spread_yen": 1400,
+      "spread_rate": 0.0854,
       "store_count": 5,
       "condition_inferred": false,
       "no_shrink_high_yen": 13000,
-      "no_shrink_gap_yen": 3200,
-      "no_shrink_gap_rate": 0.1975,
+      "no_shrink_gap_yen": 3400,
+      "no_shrink_gap_rate": 0.2073,
       "prev_diff_yen": 200,
-      "week_diff_yen": 750,
-      "mercari_break_even_yen": 18711,
-      "yahoo_break_even_yen": 17726,
+      "week_diff_yen": 1000,
+      "mercari_break_even_yen": 18933,
+      "yahoo_break_even_yen": 17936,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 17000
-        },
         {
           "date": "2026-12-03",
           "price": 16600
@@ -2486,6 +2490,10 @@
         {
           "date": "2027-01-01",
           "price": 16200
+        },
+        {
+          "date": "2027-01-02",
+          "price": 16400
         }
       ]
     },
@@ -2515,10 +2523,6 @@
       "mercari_break_even_yen": 11822,
       "yahoo_break_even_yen": 11199,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 8500
-        },
         {
           "date": "2026-12-03",
           "price": 8600
@@ -2634,6 +2638,10 @@
         {
           "date": "2027-01-01",
           "price": 10000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 10000
         }
       ]
     },
@@ -2644,29 +2652,25 @@
       "set_code": "SV8a",
       "release_date": "2024-12-06",
       "msrp_yen": 5500,
-      "msrp_ratio": 2.95,
-      "msrp_diff_yen": 10700,
-      "high_yen": 16200,
+      "msrp_ratio": 2.96,
+      "msrp_diff_yen": 10800,
+      "high_yen": 16300,
       "median_yen": 15100,
       "low_yen": 14500,
       "second_best_yen": 16100,
-      "top_lead_yen": 100,
-      "spread_yen": 1700,
-      "spread_rate": 0.1049,
+      "top_lead_yen": 200,
+      "spread_yen": 1800,
+      "spread_rate": 0.1104,
       "store_count": 6,
       "condition_inferred": false,
       "no_shrink_high_yen": 14500,
-      "no_shrink_gap_yen": 1700,
-      "no_shrink_gap_rate": 0.1049,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 1100,
-      "mercari_break_even_yen": 18711,
-      "yahoo_break_even_yen": 17726,
+      "no_shrink_gap_yen": 1800,
+      "no_shrink_gap_rate": 0.1104,
+      "prev_diff_yen": 100,
+      "week_diff_yen": 1200,
+      "mercari_break_even_yen": 18822,
+      "yahoo_break_even_yen": 17831,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 15000
-        },
         {
           "date": "2026-12-03",
           "price": 15000
@@ -2782,6 +2786,10 @@
         {
           "date": "2027-01-01",
           "price": 16200
+        },
+        {
+          "date": "2027-01-02",
+          "price": 16300
         }
       ]
     },
@@ -2811,10 +2819,6 @@
       "mercari_break_even_yen": 26266,
       "yahoo_break_even_yen": 24884,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 26000
-        },
         {
           "date": "2026-12-03",
           "price": 26000
@@ -2930,6 +2934,10 @@
         {
           "date": "2027-01-01",
           "price": 23000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 23000
         }
       ]
     },
@@ -2959,10 +2967,6 @@
       "mercari_break_even_yen": 17377,
       "yahoo_break_even_yen": 16463,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 15000
-        },
         {
           "date": "2026-12-03",
           "price": 15000
@@ -3078,6 +3082,10 @@
         {
           "date": "2027-01-01",
           "price": 15000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 15000
         }
       ]
     },
@@ -3107,10 +3115,6 @@
       "mercari_break_even_yen": 11822,
       "yahoo_break_even_yen": 11199,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 11000
-        },
         {
           "date": "2026-12-03",
           "price": 11000
@@ -3226,6 +3230,10 @@
         {
           "date": "2027-01-01",
           "price": 10000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 10000
         }
       ]
     },
@@ -3255,10 +3263,6 @@
       "mercari_break_even_yen": 11822,
       "yahoo_break_even_yen": 11199,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 10050
-        },
         {
           "date": "2026-12-03",
           "price": 9850
@@ -3374,6 +3378,10 @@
         {
           "date": "2027-01-01",
           "price": 10000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 10000
         }
       ]
     },
@@ -3384,29 +3392,25 @@
       "set_code": "SV6",
       "release_date": "2024-04-26",
       "msrp_yen": 5400,
-      "msrp_ratio": 2.04,
-      "msrp_diff_yen": 5600,
-      "high_yen": 11000,
+      "msrp_ratio": 2.06,
+      "msrp_diff_yen": 5700,
+      "high_yen": 11100,
       "median_yen": 10000,
       "low_yen": 9500,
       "second_best_yen": 10900,
-      "top_lead_yen": 100,
-      "spread_yen": 1500,
-      "spread_rate": 0.1364,
+      "top_lead_yen": 200,
+      "spread_yen": 1600,
+      "spread_rate": 0.1441,
       "store_count": 5,
       "condition_inferred": false,
       "no_shrink_high_yen": 8500,
-      "no_shrink_gap_yen": 2500,
-      "no_shrink_gap_rate": 0.2273,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 1000,
-      "mercari_break_even_yen": 12933,
-      "yahoo_break_even_yen": 12252,
+      "no_shrink_gap_yen": 2600,
+      "no_shrink_gap_rate": 0.2342,
+      "prev_diff_yen": 100,
+      "week_diff_yen": 1100,
+      "mercari_break_even_yen": 13044,
+      "yahoo_break_even_yen": 12357,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 10500
-        },
         {
           "date": "2026-12-03",
           "price": 10500
@@ -3522,6 +3526,10 @@
         {
           "date": "2027-01-01",
           "price": 11000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 11100
         }
       ]
     },
@@ -3532,29 +3540,25 @@
       "set_code": "SV5a",
       "release_date": "2024-03-22",
       "msrp_yen": 5400,
-      "msrp_ratio": 1.94,
-      "msrp_diff_yen": 5100,
-      "high_yen": 10500,
+      "msrp_ratio": 1.96,
+      "msrp_diff_yen": 5200,
+      "high_yen": 10600,
       "median_yen": 9650,
       "low_yen": 8500,
       "second_best_yen": 10400,
-      "top_lead_yen": 100,
-      "spread_yen": 2000,
-      "spread_rate": 0.1905,
+      "top_lead_yen": 200,
+      "spread_yen": 2100,
+      "spread_rate": 0.1981,
       "store_count": 5,
       "condition_inferred": false,
       "no_shrink_high_yen": 9000,
-      "no_shrink_gap_yen": 1500,
-      "no_shrink_gap_rate": 0.1429,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 900,
-      "mercari_break_even_yen": 12377,
-      "yahoo_break_even_yen": 11726,
+      "no_shrink_gap_yen": 1600,
+      "no_shrink_gap_rate": 0.1509,
+      "prev_diff_yen": 100,
+      "week_diff_yen": 950,
+      "mercari_break_even_yen": 12488,
+      "yahoo_break_even_yen": 11831,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 11000
-        },
         {
           "date": "2026-12-03",
           "price": 11000
@@ -3670,6 +3674,10 @@
         {
           "date": "2027-01-01",
           "price": 10500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 10600
         }
       ]
     },
@@ -3685,8 +3693,8 @@
       "high_yen": 11600,
       "median_yen": 11000,
       "low_yen": 8200,
-      "second_best_yen": 11400,
-      "top_lead_yen": 200,
+      "second_best_yen": 11500,
+      "top_lead_yen": 100,
       "spread_yen": 3400,
       "spread_rate": 0.2931,
       "store_count": 5,
@@ -3699,10 +3707,6 @@
       "mercari_break_even_yen": 13599,
       "yahoo_break_even_yen": 12884,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 10500
-        },
         {
           "date": "2026-12-03",
           "price": 10500
@@ -3818,6 +3822,10 @@
         {
           "date": "2027-01-01",
           "price": 11600
+        },
+        {
+          "date": "2027-01-02",
+          "price": 11600
         }
       ]
     },
@@ -3843,14 +3851,10 @@
       "no_shrink_gap_yen": 1000,
       "no_shrink_gap_rate": 0.1176,
       "prev_diff_yen": 0,
-      "week_diff_yen": -800,
+      "week_diff_yen": 0,
       "mercari_break_even_yen": 10155,
       "yahoo_break_even_yen": 9621,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 9900
-        },
         {
           "date": "2026-12-03",
           "price": 9800
@@ -3966,6 +3970,10 @@
         {
           "date": "2027-01-01",
           "price": 8500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 8500
         }
       ]
     },
@@ -3995,10 +4003,6 @@
       "mercari_break_even_yen": 18599,
       "yahoo_break_even_yen": 17621,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 14500
-        },
         {
           "date": "2026-12-03",
           "price": 14500
@@ -4114,6 +4118,10 @@
         {
           "date": "2027-01-01",
           "price": 16100
+        },
+        {
+          "date": "2027-01-02",
+          "price": 16100
         }
       ]
     },
@@ -4139,14 +4147,10 @@
       "no_shrink_gap_yen": 1900,
       "no_shrink_gap_rate": 0.2135,
       "prev_diff_yen": 0,
-      "week_diff_yen": -600,
+      "week_diff_yen": 200,
       "mercari_break_even_yen": 10599,
       "yahoo_break_even_yen": 10042,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 9400
-        },
         {
           "date": "2026-12-03",
           "price": 9400
@@ -4262,6 +4266,10 @@
         {
           "date": "2027-01-01",
           "price": 8900
+        },
+        {
+          "date": "2027-01-02",
+          "price": 8900
         }
       ]
     },
@@ -4291,10 +4299,6 @@
       "mercari_break_even_yen": 10488,
       "yahoo_break_even_yen": 9936,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 9000
-        },
         {
           "date": "2026-12-03",
           "price": 9000
@@ -4410,6 +4414,10 @@
         {
           "date": "2027-01-01",
           "price": 8800
+        },
+        {
+          "date": "2027-01-02",
+          "price": 8800
         }
       ]
     },
@@ -4435,14 +4443,10 @@
       "no_shrink_gap_yen": 1700,
       "no_shrink_gap_rate": 0.1241,
       "prev_diff_yen": 0,
-      "week_diff_yen": 900,
+      "week_diff_yen": 700,
       "mercari_break_even_yen": 15933,
       "yahoo_break_even_yen": 15094,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 13600
-        },
         {
           "date": "2026-12-03",
           "price": 13300
@@ -4558,6 +4562,10 @@
         {
           "date": "2027-01-01",
           "price": 13700
+        },
+        {
+          "date": "2027-01-02",
+          "price": 13700
         }
       ]
     },
@@ -4587,10 +4595,6 @@
       "mercari_break_even_yen": 19377,
       "yahoo_break_even_yen": 18357,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 17500
-        },
         {
           "date": "2026-12-03",
           "price": 17500
@@ -4706,6 +4710,10 @@
         {
           "date": "2027-01-01",
           "price": 16800
+        },
+        {
+          "date": "2027-01-02",
+          "price": 16800
         }
       ]
     },
@@ -4735,10 +4743,6 @@
       "mercari_break_even_yen": 46822,
       "yahoo_break_even_yen": 44357,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 40000
-        },
         {
           "date": "2026-12-03",
           "price": 38850
@@ -4854,6 +4858,10 @@
         {
           "date": "2027-01-01",
           "price": 41500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 41500
         }
       ]
     },
@@ -4883,10 +4891,6 @@
       "mercari_break_even_yen": 11822,
       "yahoo_break_even_yen": 11199,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 9700
-        },
         {
           "date": "2026-12-03",
           "price": 9500
@@ -5002,6 +5006,10 @@
         {
           "date": "2027-01-01",
           "price": 10000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 10000
         }
       ]
     },
@@ -5027,14 +5035,10 @@
       "no_shrink_gap_yen": 1100,
       "no_shrink_gap_rate": 0.1122,
       "prev_diff_yen": 0,
-      "week_diff_yen": 700,
+      "week_diff_yen": 600,
       "mercari_break_even_yen": 11599,
       "yahoo_break_even_yen": 10989,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 9100
-        },
         {
           "date": "2026-12-03",
           "price": 9000
@@ -5150,6 +5154,10 @@
         {
           "date": "2027-01-01",
           "price": 9800
+        },
+        {
+          "date": "2027-01-02",
+          "price": 9800
         }
       ]
     },
@@ -5160,29 +5168,25 @@
       "set_code": "SV1a",
       "release_date": "2023-03-10",
       "msrp_yen": 5400,
-      "msrp_ratio": 2.98,
-      "msrp_diff_yen": 10700,
-      "high_yen": 16100,
+      "msrp_ratio": 3.0,
+      "msrp_diff_yen": 10800,
+      "high_yen": 16200,
       "median_yen": 15750,
       "low_yen": 13000,
       "second_best_yen": 16000,
-      "top_lead_yen": 100,
-      "spread_yen": 3100,
-      "spread_rate": 0.1925,
+      "top_lead_yen": 200,
+      "spread_yen": 3200,
+      "spread_rate": 0.1975,
       "store_count": 5,
       "condition_inferred": false,
       "no_shrink_high_yen": 15000,
-      "no_shrink_gap_yen": 1100,
-      "no_shrink_gap_rate": 0.0683,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 250,
-      "mercari_break_even_yen": 18599,
-      "yahoo_break_even_yen": 17621,
+      "no_shrink_gap_yen": 1200,
+      "no_shrink_gap_rate": 0.0741,
+      "prev_diff_yen": 100,
+      "week_diff_yen": 450,
+      "mercari_break_even_yen": 18711,
+      "yahoo_break_even_yen": 17726,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 17000
-        },
         {
           "date": "2026-12-03",
           "price": 17000
@@ -5298,6 +5302,10 @@
         {
           "date": "2027-01-01",
           "price": 16100
+        },
+        {
+          "date": "2027-01-02",
+          "price": 16200
         }
       ]
     },
@@ -5327,10 +5335,6 @@
       "mercari_break_even_yen": 17377,
       "yahoo_break_even_yen": 16463,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 13000
-        },
         {
           "date": "2026-12-03",
           "price": 13000
@@ -5446,6 +5450,10 @@
         {
           "date": "2027-01-01",
           "price": 15000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 15000
         }
       ]
     },
@@ -5456,29 +5464,25 @@
       "set_code": "SV1V",
       "release_date": "2023-01-20",
       "msrp_yen": 5400,
-      "msrp_ratio": 1.76,
-      "msrp_diff_yen": 4100,
-      "high_yen": 9500,
+      "msrp_ratio": 1.78,
+      "msrp_diff_yen": 4200,
+      "high_yen": 9600,
       "median_yen": 8800,
       "low_yen": 6400,
       "second_best_yen": 9400,
-      "top_lead_yen": 100,
-      "spread_yen": 3100,
-      "spread_rate": 0.3263,
+      "top_lead_yen": 200,
+      "spread_yen": 3200,
+      "spread_rate": 0.3333,
       "store_count": 5,
       "condition_inferred": false,
       "no_shrink_high_yen": 8300,
-      "no_shrink_gap_yen": 1200,
-      "no_shrink_gap_rate": 0.1263,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 200,
-      "mercari_break_even_yen": 11266,
-      "yahoo_break_even_yen": 10673,
+      "no_shrink_gap_yen": 1300,
+      "no_shrink_gap_rate": 0.1354,
+      "prev_diff_yen": 100,
+      "week_diff_yen": 500,
+      "mercari_break_even_yen": 11377,
+      "yahoo_break_even_yen": 10778,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 8600
-        },
         {
           "date": "2026-12-03",
           "price": 8600
@@ -5594,6 +5598,10 @@
         {
           "date": "2027-01-01",
           "price": 9500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 9600
         }
       ]
     },
@@ -5604,29 +5612,25 @@
       "set_code": "PC",
       "release_date": "2025-08-01",
       "msrp_yen": 2090,
-      "msrp_ratio": 4.78,
-      "msrp_diff_yen": 7910,
-      "high_yen": 10000,
-      "median_yen": 8750,
+      "msrp_ratio": 5.02,
+      "msrp_diff_yen": 8410,
+      "high_yen": 10500,
+      "median_yen": 9000,
       "low_yen": 7500,
       "second_best_yen": 7500,
-      "top_lead_yen": 2500,
-      "spread_yen": 2500,
-      "spread_rate": 0.25,
+      "top_lead_yen": 3000,
+      "spread_yen": 3000,
+      "spread_rate": 0.2857,
       "store_count": 2,
       "condition_inferred": false,
       "no_shrink_high_yen": null,
       "no_shrink_gap_yen": null,
       "no_shrink_gap_rate": null,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 1000,
-      "mercari_break_even_yen": 11822,
-      "yahoo_break_even_yen": 11199,
+      "prev_diff_yen": 500,
+      "week_diff_yen": 1500,
+      "mercari_break_even_yen": 12377,
+      "yahoo_break_even_yen": 11726,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 10500
-        },
         {
           "date": "2026-12-03",
           "price": 10200
@@ -5742,6 +5746,10 @@
         {
           "date": "2027-01-01",
           "price": 10000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 10500
         }
       ]
     },
@@ -5752,29 +5760,25 @@
       "set_code": "PC",
       "release_date": "2025-08-01",
       "msrp_yen": 2090,
-      "msrp_ratio": 4.55,
-      "msrp_diff_yen": 7410,
-      "high_yen": 9500,
-      "median_yen": 8250,
+      "msrp_ratio": 4.69,
+      "msrp_diff_yen": 7710,
+      "high_yen": 9800,
+      "median_yen": 8400,
       "low_yen": 7000,
       "second_best_yen": 7000,
-      "top_lead_yen": 2500,
-      "spread_yen": 2500,
-      "spread_rate": 0.2632,
+      "top_lead_yen": 2800,
+      "spread_yen": 2800,
+      "spread_rate": 0.2857,
       "store_count": 2,
       "condition_inferred": false,
       "no_shrink_high_yen": null,
       "no_shrink_gap_yen": null,
       "no_shrink_gap_rate": null,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 1500,
-      "mercari_break_even_yen": 11266,
-      "yahoo_break_even_yen": 10673,
+      "prev_diff_yen": 300,
+      "week_diff_yen": 1800,
+      "mercari_break_even_yen": 11599,
+      "yahoo_break_even_yen": 10989,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 7500
-        },
         {
           "date": "2026-12-03",
           "price": 9100
@@ -5890,6 +5894,10 @@
         {
           "date": "2027-01-01",
           "price": 9500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 9800
         }
       ]
     },
@@ -5900,29 +5908,25 @@
       "set_code": "PC",
       "release_date": "2025-08-01",
       "msrp_yen": 2090,
-      "msrp_ratio": 3.73,
-      "msrp_diff_yen": 5710,
-      "high_yen": 7800,
-      "median_yen": 7150,
+      "msrp_ratio": 3.83,
+      "msrp_diff_yen": 5910,
+      "high_yen": 8000,
+      "median_yen": 7250,
       "low_yen": 6500,
       "second_best_yen": 6500,
-      "top_lead_yen": 1300,
-      "spread_yen": 1300,
-      "spread_rate": 0.1667,
+      "top_lead_yen": 1500,
+      "spread_yen": 1500,
+      "spread_rate": 0.1875,
       "store_count": 2,
       "condition_inferred": false,
       "no_shrink_high_yen": null,
       "no_shrink_gap_yen": null,
       "no_shrink_gap_rate": null,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 300,
-      "mercari_break_even_yen": 9377,
-      "yahoo_break_even_yen": 8884,
+      "prev_diff_yen": 200,
+      "week_diff_yen": 500,
+      "mercari_break_even_yen": 9599,
+      "yahoo_break_even_yen": 9094,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 8000
-        },
         {
           "date": "2026-12-03",
           "price": 9100
@@ -6038,6 +6042,10 @@
         {
           "date": "2027-01-01",
           "price": 7800
+        },
+        {
+          "date": "2027-01-02",
+          "price": 8000
         }
       ]
     },
@@ -6067,10 +6075,6 @@
       "mercari_break_even_yen": 8488,
       "yahoo_break_even_yen": 8042,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 8800
-        },
         {
           "date": "2026-12-03",
           "price": 8800
@@ -6186,6 +6190,10 @@
         {
           "date": "2027-01-01",
           "price": 7000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 7000
         }
       ]
     },
@@ -6211,14 +6219,10 @@
       "no_shrink_gap_yen": 4300,
       "no_shrink_gap_rate": 0.1604,
       "prev_diff_yen": 0,
-      "week_diff_yen": 700,
+      "week_diff_yen": 600,
       "mercari_break_even_yen": 30488,
       "yahoo_break_even_yen": 28884,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 25100
-        },
         {
           "date": "2026-12-03",
           "price": 25000
@@ -6334,6 +6338,10 @@
         {
           "date": "2027-01-01",
           "price": 26800
+        },
+        {
+          "date": "2027-01-02",
+          "price": 26800
         }
       ]
     },
@@ -6363,10 +6371,6 @@
       "mercari_break_even_yen": 23488,
       "yahoo_break_even_yen": 22252,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 19000
-        },
         {
           "date": "2026-12-02",
           "price": 19000
@@ -6482,6 +6486,10 @@
         {
           "date": "2027-01-01",
           "price": 20500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 20500
         }
       ]
     },
@@ -6495,10 +6503,10 @@
       "msrp_ratio": 1.83,
       "msrp_diff_yen": 4300,
       "high_yen": 9500,
-      "median_yen": 9300,
+      "median_yen": 9400,
       "low_yen": 8000,
-      "second_best_yen": 9300,
-      "top_lead_yen": 200,
+      "second_best_yen": 9500,
+      "top_lead_yen": 0,
       "spread_yen": 1500,
       "spread_rate": 0.1579,
       "store_count": 4,
@@ -6511,10 +6519,6 @@
       "mercari_break_even_yen": 11266,
       "yahoo_break_even_yen": 10673,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 9900
-        },
         {
           "date": "2026-12-02",
           "price": 9600
@@ -6630,6 +6634,10 @@
         {
           "date": "2027-01-01",
           "price": 9500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 9500
         }
       ]
     },
@@ -6655,14 +6663,10 @@
       "no_shrink_gap_yen": 13100,
       "no_shrink_gap_rate": 0.3039,
       "prev_diff_yen": 0,
-      "week_diff_yen": 100,
+      "week_diff_yen": 0,
       "mercari_break_even_yen": 48599,
       "yahoo_break_even_yen": 46042,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 40500
-        },
         {
           "date": "2026-12-03",
           "price": 40000
@@ -6778,6 +6782,10 @@
         {
           "date": "2027-01-01",
           "price": 43100
+        },
+        {
+          "date": "2027-01-02",
+          "price": 43100
         }
       ]
     },
@@ -6807,10 +6815,6 @@
       "mercari_break_even_yen": 23155,
       "yahoo_break_even_yen": 21936,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 18900
-        },
         {
           "date": "2026-12-03",
           "price": 18650
@@ -6926,6 +6930,10 @@
         {
           "date": "2027-01-01",
           "price": 20200
+        },
+        {
+          "date": "2027-01-02",
+          "price": 20200
         }
       ]
     },
@@ -6955,10 +6963,6 @@
       "mercari_break_even_yen": 22933,
       "yahoo_break_even_yen": 21726,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 18800
-        },
         {
           "date": "2026-12-03",
           "price": 18500
@@ -7074,6 +7078,10 @@
         {
           "date": "2027-01-01",
           "price": 19000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 19000
         }
       ]
     },
@@ -7103,10 +7111,6 @@
       "mercari_break_even_yen": 20155,
       "yahoo_break_even_yen": 19094,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 17500
-        },
         {
           "date": "2026-12-03",
           "price": 17250
@@ -7222,6 +7226,10 @@
         {
           "date": "2027-01-01",
           "price": 17500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 17500
         }
       ]
     },
@@ -7232,29 +7240,25 @@
       "set_code": "S10P",
       "release_date": "2022-04-08",
       "msrp_yen": 4950,
-      "msrp_ratio": 2.73,
-      "msrp_diff_yen": 8550,
-      "high_yen": 13500,
+      "msrp_ratio": 2.83,
+      "msrp_diff_yen": 9050,
+      "high_yen": 14000,
       "median_yen": 13100,
       "low_yen": 11500,
       "second_best_yen": 13100,
-      "top_lead_yen": 400,
-      "spread_yen": 2000,
-      "spread_rate": 0.1481,
+      "top_lead_yen": 900,
+      "spread_yen": 2500,
+      "spread_rate": 0.1786,
       "store_count": 3,
       "condition_inferred": true,
       "no_shrink_high_yen": null,
       "no_shrink_gap_yen": null,
       "no_shrink_gap_rate": null,
-      "prev_diff_yen": 0,
-      "week_diff_yen": 400,
-      "mercari_break_even_yen": 15711,
-      "yahoo_break_even_yen": 14884,
+      "prev_diff_yen": 500,
+      "week_diff_yen": 900,
+      "mercari_break_even_yen": 16266,
+      "yahoo_break_even_yen": 15410,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 14350
-        },
         {
           "date": "2026-12-03",
           "price": 13750
@@ -7370,6 +7374,10 @@
         {
           "date": "2027-01-01",
           "price": 13500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 14000
         }
       ]
     },
@@ -7399,10 +7407,6 @@
       "mercari_break_even_yen": 17933,
       "yahoo_break_even_yen": 16989,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 12400
-        },
         {
           "date": "2026-12-03",
           "price": 12250
@@ -7518,6 +7522,10 @@
         {
           "date": "2027-01-01",
           "price": 15500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 15500
         }
       ]
     },
@@ -7547,10 +7555,6 @@
       "mercari_break_even_yen": 26266,
       "yahoo_break_even_yen": 24884,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 20600
-        },
         {
           "date": "2026-12-03",
           "price": 20000
@@ -7666,6 +7670,10 @@
         {
           "date": "2027-01-01",
           "price": 23000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 23000
         }
       ]
     },
@@ -7691,14 +7699,10 @@
       "no_shrink_gap_yen": null,
       "no_shrink_gap_rate": null,
       "prev_diff_yen": 0,
-      "week_diff_yen": 400,
+      "week_diff_yen": 200,
       "mercari_break_even_yen": 33155,
       "yahoo_break_even_yen": 31410,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 27000
-        },
         {
           "date": "2026-12-03",
           "price": 27000
@@ -7814,6 +7818,10 @@
         {
           "date": "2027-01-01",
           "price": 29200
+        },
+        {
+          "date": "2027-01-02",
+          "price": 29200
         }
       ]
     },
@@ -7843,10 +7851,6 @@
       "mercari_break_even_yen": 55711,
       "yahoo_break_even_yen": 52778,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 50000
-        },
         {
           "date": "2026-12-02",
           "price": 47500
@@ -7962,6 +7966,10 @@
         {
           "date": "2027-01-01",
           "price": 49500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 49500
         }
       ]
     },
@@ -7991,10 +7999,6 @@
       "mercari_break_even_yen": 55155,
       "yahoo_break_even_yen": 52252,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 52000
-        },
         {
           "date": "2026-12-02",
           "price": 50000
@@ -8110,6 +8114,10 @@
         {
           "date": "2027-01-01",
           "price": 49000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 49000
         }
       ]
     },
@@ -8139,10 +8147,6 @@
       "mercari_break_even_yen": 240711,
       "yahoo_break_even_yen": 228042,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 210000
-        },
         {
           "date": "2026-12-02",
           "price": 205500
@@ -8258,6 +8262,10 @@
         {
           "date": "2027-01-01",
           "price": 216000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 216000
         }
       ]
     },
@@ -8287,10 +8295,6 @@
       "mercari_break_even_yen": 21266,
       "yahoo_break_even_yen": 20147,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 17000
-        },
         {
           "date": "2026-12-03",
           "price": 16750
@@ -8406,6 +8410,10 @@
         {
           "date": "2027-01-01",
           "price": 18500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 18500
         }
       ]
     },
@@ -8435,10 +8443,6 @@
       "mercari_break_even_yen": 131822,
       "yahoo_break_even_yen": 124884,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 116500
-        },
         {
           "date": "2026-12-02",
           "price": 115000
@@ -8554,6 +8558,10 @@
         {
           "date": "2027-01-01",
           "price": 118000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 118000
         }
       ]
     },
@@ -8579,14 +8587,10 @@
       "no_shrink_gap_yen": null,
       "no_shrink_gap_rate": null,
       "prev_diff_yen": 0,
-      "week_diff_yen": 50,
+      "week_diff_yen": 0,
       "mercari_break_even_yen": 20599,
       "yahoo_break_even_yen": 19515,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 19350
-        },
         {
           "date": "2026-12-03",
           "price": 18500
@@ -8702,6 +8706,10 @@
         {
           "date": "2027-01-01",
           "price": 17900
+        },
+        {
+          "date": "2027-01-02",
+          "price": 17900
         }
       ]
     },
@@ -8727,14 +8735,10 @@
       "no_shrink_gap_yen": null,
       "no_shrink_gap_rate": null,
       "prev_diff_yen": 0,
-      "week_diff_yen": 50,
+      "week_diff_yen": 0,
       "mercari_break_even_yen": 18488,
       "yahoo_break_even_yen": 17515,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 16850
-        },
         {
           "date": "2026-12-03",
           "price": 16250
@@ -8850,6 +8854,10 @@
         {
           "date": "2027-01-01",
           "price": 15750
+        },
+        {
+          "date": "2027-01-02",
+          "price": 15750
         }
       ]
     },
@@ -8879,10 +8887,6 @@
       "mercari_break_even_yen": 35155,
       "yahoo_break_even_yen": 33305,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 36500
-        },
         {
           "date": "2026-12-03",
           "price": 35000
@@ -8998,6 +9002,10 @@
         {
           "date": "2027-01-01",
           "price": 31000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 31000
         }
       ]
     },
@@ -9027,10 +9035,6 @@
       "mercari_break_even_yen": 47377,
       "yahoo_break_even_yen": 44884,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 38000
-        },
         {
           "date": "2026-12-03",
           "price": 36000
@@ -9145,6 +9149,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 36000
+        },
+        {
+          "date": "2027-01-02",
           "price": 36000
         }
       ]
@@ -9176,10 +9184,6 @@
       "yahoo_break_even_yen": 44884,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 36500
-        },
-        {
           "date": "2026-12-03",
           "price": 35000
         },
@@ -9294,6 +9298,10 @@
         {
           "date": "2027-01-01",
           "price": 33000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 33000
         }
       ]
     },
@@ -9319,14 +9327,10 @@
       "no_shrink_gap_yen": null,
       "no_shrink_gap_rate": null,
       "prev_diff_yen": 0,
-      "week_diff_yen": 300,
+      "week_diff_yen": 200,
       "mercari_break_even_yen": 23488,
       "yahoo_break_even_yen": 22252,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 20000
-        },
         {
           "date": "2026-12-03",
           "price": 19250
@@ -9442,6 +9446,10 @@
         {
           "date": "2027-01-01",
           "price": 20500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 20500
         }
       ]
     },
@@ -9471,10 +9479,6 @@
       "mercari_break_even_yen": 51266,
       "yahoo_break_even_yen": 48568,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 45000
-        },
         {
           "date": "2026-12-03",
           "price": 42500
@@ -9589,6 +9593,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 45500
+        },
+        {
+          "date": "2027-01-02",
           "price": 45500
         }
       ]
@@ -9620,10 +9628,6 @@
       "yahoo_break_even_yen": 30673,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 28000
-        },
-        {
           "date": "2026-12-03",
           "price": 26500
         },
@@ -9737,6 +9741,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 28500
+        },
+        {
+          "date": "2027-01-02",
           "price": 28500
         }
       ]
@@ -9768,10 +9776,6 @@
       "yahoo_break_even_yen": 42778,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 31500
-        },
-        {
           "date": "2026-12-02",
           "price": 30500
         },
@@ -9885,6 +9889,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 40000
+        },
+        {
+          "date": "2027-01-02",
           "price": 40000
         }
       ]
@@ -9916,10 +9924,6 @@
       "yahoo_break_even_yen": 39621,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 34000
-        },
-        {
           "date": "2026-12-02",
           "price": 32500
         },
@@ -10033,6 +10037,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 37000
+        },
+        {
+          "date": "2027-01-02",
           "price": 37000
         }
       ]
@@ -10064,10 +10072,6 @@
       "yahoo_break_even_yen": 49094,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 38500
-        },
-        {
           "date": "2026-12-02",
           "price": 38500
         },
@@ -10182,6 +10186,10 @@
         {
           "date": "2027-01-01",
           "price": 46000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 46000
         }
       ]
     },
@@ -10211,10 +10219,6 @@
       "mercari_break_even_yen": 111822,
       "yahoo_break_even_yen": 105936,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 87500
-        },
         {
           "date": "2026-12-03",
           "price": 87500
@@ -10330,6 +10334,10 @@
         {
           "date": "2027-01-01",
           "price": 100000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 100000
         }
       ]
     },
@@ -10359,10 +10367,6 @@
       "mercari_break_even_yen": 55155,
       "yahoo_break_even_yen": 52252,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 49000
-        },
         {
           "date": "2026-12-03",
           "price": 47000
@@ -10478,6 +10482,10 @@
         {
           "date": "2027-01-01",
           "price": 49000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 49000
         }
       ]
     },
@@ -10507,10 +10515,6 @@
       "mercari_break_even_yen": 33488,
       "yahoo_break_even_yen": 31726,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 31500
-        },
         {
           "date": "2026-12-03",
           "price": 29500
@@ -10626,6 +10630,10 @@
         {
           "date": "2027-01-01",
           "price": 29500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 29500
         }
       ]
     },
@@ -10639,12 +10647,12 @@
       "msrp_ratio": 31.73,
       "msrp_diff_yen": 169000,
       "high_yen": 174500,
-      "median_yen": 173250,
-      "low_yen": 172000,
-      "second_best_yen": 172000,
-      "top_lead_yen": 2500,
-      "spread_yen": 2500,
-      "spread_rate": 0.0143,
+      "median_yen": 173350,
+      "low_yen": 172200,
+      "second_best_yen": 172200,
+      "top_lead_yen": 2300,
+      "spread_yen": 2300,
+      "spread_rate": 0.0132,
       "store_count": 2,
       "condition_inferred": false,
       "no_shrink_high_yen": null,
@@ -10655,10 +10663,6 @@
       "mercari_break_even_yen": 194599,
       "yahoo_break_even_yen": 184357,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 175000
-        },
         {
           "date": "2026-12-03",
           "price": 172500
@@ -10774,6 +10778,10 @@
         {
           "date": "2027-01-01",
           "price": 174500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 174500
         }
       ]
     },
@@ -10803,10 +10811,6 @@
       "mercari_break_even_yen": 70711,
       "yahoo_break_even_yen": 66989,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 55500
-        },
         {
           "date": "2026-12-03",
           "price": 55000
@@ -10922,6 +10926,10 @@
         {
           "date": "2027-01-01",
           "price": 63000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 63000
         }
       ]
     },
@@ -10951,10 +10959,6 @@
       "mercari_break_even_yen": 172933,
       "yahoo_break_even_yen": 163831,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 145000
-        },
         {
           "date": "2026-12-03",
           "price": 142500
@@ -11070,6 +11074,10 @@
         {
           "date": "2027-01-01",
           "price": 155000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 155000
         }
       ]
     },
@@ -11095,14 +11103,10 @@
       "no_shrink_gap_yen": null,
       "no_shrink_gap_rate": null,
       "prev_diff_yen": 0,
-      "week_diff_yen": 2000,
+      "week_diff_yen": 0,
       "mercari_break_even_yen": 125155,
       "yahoo_break_even_yen": 118568,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 115000
-        },
         {
           "date": "2026-12-02",
           "price": 110500
@@ -11218,6 +11222,10 @@
         {
           "date": "2027-01-01",
           "price": 112000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 112000
         }
       ]
     },
@@ -11247,10 +11255,6 @@
       "mercari_break_even_yen": 198488,
       "yahoo_break_even_yen": 188042,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 170000
-        },
         {
           "date": "2026-12-02",
           "price": 167500
@@ -11366,6 +11370,10 @@
         {
           "date": "2027-01-01",
           "price": 178000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 178000
         }
       ]
     },
@@ -11395,10 +11403,6 @@
       "mercari_break_even_yen": 128488,
       "yahoo_break_even_yen": 121726,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 118000
-        },
         {
           "date": "2026-12-02",
           "price": 115000
@@ -11514,6 +11518,10 @@
         {
           "date": "2027-01-01",
           "price": 115000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 115000
         }
       ]
     },
@@ -11543,10 +11551,6 @@
       "mercari_break_even_yen": 96266,
       "yahoo_break_even_yen": 91199,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 85000
-        },
         {
           "date": "2026-12-02",
           "price": 83000
@@ -11661,6 +11665,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 86000
+        },
+        {
+          "date": "2027-01-02",
           "price": 86000
         }
       ]
@@ -11692,10 +11700,6 @@
       "yahoo_break_even_yen": 111199,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 110000
-        },
-        {
           "date": "2026-12-02",
           "price": 100000
         },
@@ -11809,6 +11813,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 105000
+        },
+        {
+          "date": "2027-01-02",
           "price": 105000
         }
       ]
@@ -11835,14 +11843,10 @@
       "no_shrink_gap_yen": null,
       "no_shrink_gap_rate": null,
       "prev_diff_yen": 0,
-      "week_diff_yen": 1000,
+      "week_diff_yen": 0,
       "mercari_break_even_yen": 48488,
       "yahoo_break_even_yen": 45936,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 42000
-        },
         {
           "date": "2026-12-02",
           "price": 38500
@@ -11957,6 +11961,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 43000
+        },
+        {
+          "date": "2027-01-02",
           "price": 43000
         }
       ]
@@ -11987,10 +11995,6 @@
       "mercari_break_even_yen": 108488,
       "yahoo_break_even_yen": 102778,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 90000
-        },
         {
           "date": "2026-12-02",
           "price": 88500
@@ -12106,6 +12110,10 @@
         {
           "date": "2027-01-01",
           "price": 96000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 96000
         }
       ]
     },
@@ -12135,10 +12143,6 @@
       "mercari_break_even_yen": 478488,
       "yahoo_break_even_yen": 453305,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 415000
-        },
         {
           "date": "2026-12-03",
           "price": 405000
@@ -12254,6 +12258,10 @@
         {
           "date": "2027-01-01",
           "price": 430000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 430000
         }
       ]
     },
@@ -12283,10 +12291,6 @@
       "mercari_break_even_yen": 209599,
       "yahoo_break_even_yen": 198568,
       "trend": [
-        {
-          "date": "2026-12-02",
-          "price": 170000
-        },
         {
           "date": "2026-12-03",
           "price": 170000
@@ -12402,6 +12406,10 @@
         {
           "date": "2027-01-01",
           "price": 188000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 188000
         }
       ]
     },
@@ -12431,10 +12439,6 @@
       "mercari_break_even_yen": 40711,
       "yahoo_break_even_yen": 38568,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 35000
-        },
         {
           "date": "2026-12-02",
           "price": 32500
@@ -12549,6 +12553,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 36000
+        },
+        {
+          "date": "2027-01-02",
           "price": 36000
         }
       ]
@@ -12580,10 +12588,6 @@
       "yahoo_break_even_yen": 126989,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 112500
-        },
-        {
           "date": "2026-12-02",
           "price": 112500
         },
@@ -12697,6 +12701,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 120000
+        },
+        {
+          "date": "2027-01-02",
           "price": 120000
         }
       ]
@@ -12728,10 +12736,6 @@
       "yahoo_break_even_yen": 53305,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 49000
-        },
-        {
           "date": "2026-12-02",
           "price": 46500
         },
@@ -12845,6 +12849,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 50000
+        },
+        {
+          "date": "2027-01-02",
           "price": 50000
         }
       ]
@@ -12876,10 +12884,6 @@
       "yahoo_break_even_yen": 76463,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 62500
-        },
-        {
           "date": "2026-12-02",
           "price": 62500
         },
@@ -12993,6 +12997,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 72000
+        },
+        {
+          "date": "2027-01-02",
           "price": 72000
         }
       ]
@@ -13024,10 +13032,6 @@
       "yahoo_break_even_yen": 379621,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 360000
-        },
-        {
           "date": "2026-12-02",
           "price": 360000
         },
@@ -13141,6 +13145,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 360000
+        },
+        {
+          "date": "2027-01-02",
           "price": 360000
         }
       ]
@@ -13172,10 +13180,6 @@
       "yahoo_break_even_yen": 84884,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 80000
-        },
-        {
           "date": "2026-12-02",
           "price": 80000
         },
@@ -13289,6 +13293,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 80000
+        },
+        {
+          "date": "2027-01-02",
           "price": 80000
         }
       ]
@@ -13320,10 +13328,6 @@
       "yahoo_break_even_yen": 121726,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 105000
-        },
-        {
           "date": "2026-12-02",
           "price": 105000
         },
@@ -13437,6 +13441,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 115000
+        },
+        {
+          "date": "2027-01-02",
           "price": 115000
         }
       ]
@@ -13463,14 +13471,10 @@
       "no_shrink_gap_yen": null,
       "no_shrink_gap_rate": null,
       "prev_diff_yen": 0,
-      "week_diff_yen": 3000,
+      "week_diff_yen": 0,
       "mercari_break_even_yen": 65155,
       "yahoo_break_even_yen": 61726,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 58000
-        },
         {
           "date": "2026-12-02",
           "price": 56500
@@ -13585,6 +13589,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 58000
+        },
+        {
+          "date": "2027-01-02",
           "price": 58000
         }
       ]
@@ -13611,14 +13619,10 @@
       "no_shrink_gap_yen": null,
       "no_shrink_gap_rate": null,
       "prev_diff_yen": 0,
-      "week_diff_yen": 2000,
+      "week_diff_yen": 0,
       "mercari_break_even_yen": 98488,
       "yahoo_break_even_yen": 93305,
       "trend": [
-        {
-          "date": "2026-12-01",
-          "price": 92000
-        },
         {
           "date": "2026-12-02",
           "price": 92000
@@ -13733,6 +13737,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 88000
+        },
+        {
+          "date": "2027-01-02",
           "price": 88000
         }
       ]
@@ -13764,10 +13772,6 @@
       "yahoo_break_even_yen": 126989,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 120000
-        },
-        {
           "date": "2026-12-02",
           "price": 120000
         },
@@ -13881,6 +13885,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 120000
+        },
+        {
+          "date": "2027-01-02",
           "price": 120000
         }
       ]
@@ -13912,10 +13920,6 @@
       "yahoo_break_even_yen": 74357,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 70000
-        },
-        {
           "date": "2026-12-02",
           "price": 70000
         },
@@ -14029,6 +14033,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 70000
+        },
+        {
+          "date": "2027-01-02",
           "price": 70000
         }
       ]
@@ -14060,10 +14068,6 @@
       "yahoo_break_even_yen": 1263831,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 1200000
-        },
-        {
           "date": "2026-12-02",
           "price": 1200000
         },
@@ -14177,6 +14181,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 1200000
+        },
+        {
+          "date": "2027-01-02",
           "price": 1200000
         }
       ]
@@ -14208,10 +14216,6 @@
       "yahoo_break_even_yen": 263831,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 260000
-        },
-        {
           "date": "2026-12-02",
           "price": 260000
         },
@@ -14325,6 +14329,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 250000
+        },
+        {
+          "date": "2027-01-02",
           "price": 250000
         }
       ]
@@ -14356,10 +14364,6 @@
       "yahoo_break_even_yen": 200673,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 190000
-        },
-        {
           "date": "2026-12-02",
           "price": 190000
         },
@@ -14473,6 +14477,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 190000
+        },
+        {
+          "date": "2027-01-02",
           "price": 190000
         }
       ]
@@ -14504,10 +14512,6 @@
       "yahoo_break_even_yen": 842778,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 750000
-        },
-        {
           "date": "2026-12-02",
           "price": 750000
         },
@@ -14621,6 +14625,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 750000
+        },
+        {
+          "date": "2027-01-02",
           "price": 750000
         }
       ]
@@ -14652,10 +14660,6 @@
       "yahoo_break_even_yen": 621726,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 590000
-        },
-        {
           "date": "2026-12-02",
           "price": 590000
         },
@@ -14769,6 +14773,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 590000
+        },
+        {
+          "date": "2027-01-02",
           "price": 590000
         }
       ]
@@ -14800,10 +14808,6 @@
       "yahoo_break_even_yen": 232252,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 220000
-        },
-        {
           "date": "2026-12-02",
           "price": 220000
         },
@@ -14917,6 +14921,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 220000
+        },
+        {
+          "date": "2027-01-02",
           "price": 220000
         }
       ]
@@ -14948,10 +14956,6 @@
       "yahoo_break_even_yen": 611199,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 580000
-        },
-        {
           "date": "2026-12-02",
           "price": 580000
         },
@@ -15065,6 +15069,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 580000
+        },
+        {
+          "date": "2027-01-02",
           "price": 580000
         }
       ]
@@ -15096,10 +15104,6 @@
       "yahoo_break_even_yen": 242778,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 230000
-        },
-        {
           "date": "2026-12-02",
           "price": 230000
         },
@@ -15213,6 +15217,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 230000
+        },
+        {
+          "date": "2027-01-02",
           "price": 230000
         }
       ]
@@ -15244,10 +15252,6 @@
       "yahoo_break_even_yen": 126989,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 135000
-        },
-        {
           "date": "2026-12-02",
           "price": 135000
         },
@@ -15361,6 +15365,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 120000
+        },
+        {
+          "date": "2027-01-02",
           "price": 120000
         }
       ]
@@ -15392,10 +15400,6 @@
       "yahoo_break_even_yen": 684884,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 680000
-        },
-        {
           "date": "2026-12-02",
           "price": 680000
         },
@@ -15509,6 +15513,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 650000
+        },
+        {
+          "date": "2027-01-02",
           "price": 650000
         }
       ]
@@ -15540,10 +15548,6 @@
       "yahoo_break_even_yen": 263831,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 250000
-        },
-        {
           "date": "2026-12-02",
           "price": 250000
         },
@@ -15657,6 +15661,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 250000
+        },
+        {
+          "date": "2027-01-02",
           "price": 250000
         }
       ]
@@ -15688,10 +15696,6 @@
       "yahoo_break_even_yen": 2105936,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 2000000
-        },
-        {
           "date": "2026-12-02",
           "price": 2000000
         },
@@ -15805,6 +15809,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 2000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 2000000
         }
       ]
@@ -15836,10 +15844,6 @@
       "yahoo_break_even_yen": 1790147,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 1700000
-        },
-        {
           "date": "2026-12-02",
           "price": 1700000
         },
@@ -15953,6 +15957,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 1700000
+        },
+        {
+          "date": "2027-01-02",
           "price": 1700000
         }
       ]
@@ -15984,10 +15992,6 @@
       "yahoo_break_even_yen": 842778,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 800000
-        },
-        {
           "date": "2026-12-02",
           "price": 800000
         },
@@ -16101,6 +16105,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 800000
+        },
+        {
+          "date": "2027-01-02",
           "price": 800000
         }
       ]
@@ -16132,10 +16140,6 @@
       "yahoo_break_even_yen": 421726,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 400000
-        },
-        {
           "date": "2026-12-02",
           "price": 400000
         },
@@ -16249,6 +16253,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 400000
+        },
+        {
+          "date": "2027-01-02",
           "price": 400000
         }
       ]
@@ -16280,10 +16288,6 @@
       "yahoo_break_even_yen": 5053305,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 5000000
-        },
-        {
           "date": "2026-12-03",
           "price": 5000000
         },
@@ -16397,6 +16401,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 4800000
+        },
+        {
+          "date": "2027-01-02",
           "price": 4800000
         }
       ]
@@ -16428,10 +16436,6 @@
       "yahoo_break_even_yen": 400673,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 380000
-        },
-        {
           "date": "2026-12-02",
           "price": 380000
         },
@@ -16545,6 +16549,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 380000
+        },
+        {
+          "date": "2027-01-02",
           "price": 380000
         }
       ]
@@ -16576,10 +16584,6 @@
       "yahoo_break_even_yen": 1495410,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 1420000
-        },
-        {
           "date": "2026-12-02",
           "price": 1420000
         },
@@ -16693,6 +16697,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 1420000
+        },
+        {
+          "date": "2027-01-02",
           "price": 1420000
         }
       ]
@@ -16724,10 +16732,6 @@
       "yahoo_break_even_yen": 474357,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 450000
-        },
-        {
           "date": "2026-12-02",
           "price": 450000
         },
@@ -16841,6 +16845,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 450000
+        },
+        {
+          "date": "2027-01-02",
           "price": 450000
         }
       ]
@@ -16872,10 +16880,6 @@
       "yahoo_break_even_yen": 674357,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 640000
-        },
-        {
           "date": "2026-12-02",
           "price": 640000
         },
@@ -16989,6 +16993,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 640000
+        },
+        {
+          "date": "2027-01-02",
           "price": 640000
         }
       ]
@@ -17020,10 +17028,6 @@
       "yahoo_break_even_yen": 716463,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 680000
-        },
-        {
           "date": "2026-12-02",
           "price": 680000
         },
@@ -17137,6 +17141,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 680000
+        },
+        {
+          "date": "2027-01-02",
           "price": 680000
         }
       ]
@@ -17168,10 +17176,6 @@
       "yahoo_break_even_yen": 1053305,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 1000000
-        },
-        {
           "date": "2026-12-02",
           "price": 1000000
         },
@@ -17285,6 +17289,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 1000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 1000000
         }
       ]
@@ -17316,10 +17324,6 @@
       "yahoo_break_even_yen": 263831,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 250000
-        },
-        {
           "date": "2026-12-02",
           "price": 250000
         },
@@ -17433,6 +17437,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 250000
+        },
+        {
+          "date": "2027-01-02",
           "price": 250000
         }
       ]
@@ -17464,10 +17472,6 @@
       "yahoo_break_even_yen": 948042,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 900000
-        },
-        {
           "date": "2026-12-02",
           "price": 900000
         },
@@ -17581,6 +17585,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 900000
+        },
+        {
+          "date": "2027-01-02",
           "price": 900000
         }
       ]
@@ -17612,10 +17620,6 @@
       "yahoo_break_even_yen": 421726,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 400000
-        },
-        {
           "date": "2026-12-02",
           "price": 400000
         },
@@ -17729,6 +17733,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 400000
+        },
+        {
+          "date": "2027-01-02",
           "price": 400000
         }
       ]
@@ -17760,10 +17768,6 @@
       "yahoo_break_even_yen": 1158568,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 1100000
-        },
-        {
           "date": "2026-12-02",
           "price": 1100000
         },
@@ -17877,6 +17881,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 1100000
+        },
+        {
+          "date": "2027-01-02",
           "price": 1100000
         }
       ]
@@ -17908,10 +17916,6 @@
       "yahoo_break_even_yen": 379621,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 360000
-        },
-        {
           "date": "2026-12-02",
           "price": 360000
         },
@@ -18025,6 +18029,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 360000
+        },
+        {
+          "date": "2027-01-02",
           "price": 360000
         }
       ]
@@ -18056,10 +18064,6 @@
       "yahoo_break_even_yen": 358568,
       "trend": [
         {
-          "date": "2026-12-01",
-          "price": 340000
-        },
-        {
           "date": "2026-12-02",
           "price": 340000
         },
@@ -18173,6 +18177,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 340000
+        },
+        {
+          "date": "2027-01-02",
           "price": 340000
         }
       ]
@@ -18204,10 +18212,6 @@
       "yahoo_break_even_yen": 45263831,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 43000000
-        },
-        {
           "date": "2026-12-03",
           "price": 43000000
         },
@@ -18321,6 +18325,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 43000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 43000000
         }
       ]
@@ -18352,10 +18360,6 @@
       "yahoo_break_even_yen": 25790147,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 24500000
-        },
-        {
           "date": "2026-12-03",
           "price": 24500000
         },
@@ -18469,6 +18473,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 24500000
+        },
+        {
+          "date": "2027-01-02",
           "price": 24500000
         }
       ]
@@ -18500,10 +18508,6 @@
       "yahoo_break_even_yen": 22105936,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 21000000
-        },
-        {
           "date": "2026-12-03",
           "price": 21000000
         },
@@ -18617,6 +18621,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 21000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 21000000
         }
       ]
@@ -18648,10 +18656,6 @@
       "yahoo_break_even_yen": 21053305,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 20000000
-        },
-        {
           "date": "2026-12-03",
           "price": 20000000
         },
@@ -18765,6 +18769,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 20000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 20000000
         }
       ]
@@ -18796,10 +18804,6 @@
       "yahoo_break_even_yen": 20000673,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 19000000
-        },
-        {
           "date": "2026-12-03",
           "price": 19000000
         },
@@ -18913,6 +18917,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 19000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 19000000
         }
       ]
@@ -18944,10 +18952,6 @@
       "yahoo_break_even_yen": 18948042,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 18000000
-        },
-        {
           "date": "2026-12-03",
           "price": 18000000
         },
@@ -19061,6 +19065,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 18000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 18000000
         }
       ]
@@ -19092,10 +19100,6 @@
       "yahoo_break_even_yen": 16316463,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 15500000
-        },
-        {
           "date": "2026-12-03",
           "price": 15500000
         },
@@ -19209,6 +19213,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 15500000
+        },
+        {
+          "date": "2027-01-02",
           "price": 15500000
         }
       ]
@@ -19240,10 +19248,6 @@
       "yahoo_break_even_yen": 15790147,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 15000000
-        },
-        {
           "date": "2026-12-03",
           "price": 15000000
         },
@@ -19357,6 +19361,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 15000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 15000000
         }
       ]
@@ -19388,10 +19396,6 @@
       "yahoo_break_even_yen": 15790147,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 15000000
-        },
-        {
           "date": "2026-12-03",
           "price": 15000000
         },
@@ -19505,6 +19509,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 15000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 15000000
         }
       ]
@@ -19536,10 +19544,6 @@
       "yahoo_break_even_yen": 13684884,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 13000000
-        },
-        {
           "date": "2026-12-03",
           "price": 13000000
         },
@@ -19653,6 +19657,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 13000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 13000000
         }
       ]
@@ -19684,10 +19692,6 @@
       "yahoo_break_even_yen": 11579621,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 11000000
-        },
-        {
           "date": "2026-12-03",
           "price": 11000000
         },
@@ -19801,6 +19805,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 11000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 11000000
         }
       ]
@@ -19832,10 +19840,6 @@
       "yahoo_break_even_yen": 10526989,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 10000000
-        },
-        {
           "date": "2026-12-03",
           "price": 10000000
         },
@@ -19949,6 +19953,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 10000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 10000000
         }
       ]
@@ -19980,10 +19988,6 @@
       "yahoo_break_even_yen": 9474357,
       "trend": [
         {
-          "date": "2026-12-02",
-          "price": 9000000
-        },
-        {
           "date": "2026-12-03",
           "price": 9000000
         },
@@ -20097,6 +20101,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 9000000
+        },
+        {
+          "date": "2027-01-02",
           "price": 9000000
         }
       ]
@@ -20209,6 +20217,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 42000
+        },
+        {
+          "date": "2027-01-02",
           "price": 42000
         }
       ]
